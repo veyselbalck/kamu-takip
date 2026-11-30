@@ -50,6 +50,21 @@ depolarını sırayla kullanır; kota veya hız sınırına takılan anahtar/mod
 ayrı bir yedektir; Gemini kotasının dolması tek başına Groq kotalarının da
 dolduğu anlamına gelmez.
 
+## Araştırma / öğretim görevlisi kadroları (birinci profil)
+
+Akademik ilanlar (başlıkta öğretim elemanı, araştırma görevlisi vb.) genel analize girmez. Metninde
+bilgisayar/yazılım/bilişim alanında araştırma görevlisi veya öğretim görevlisi kadrosu geçenler ayrı bir
+yapay zekâ okumasından geçer (`analiz_akademik`, kategori `ARS_GOR`) ve ana raporda **"Araştırma görevlisi &
+öğretim görevlisi (ALES + YDS)"** başlığı altında listelenir. Kartta KPSS yerine ALES, yabancı dil ve lisansüstü
+şartı gösterilir. Yüksek lisans/doktora *mezuniyeti* zorunlu kadrolar ve yalnız öğretim üyesi kadroları elenir.
+Bir çalıştırmada en çok `ARSGOR_MAX_ANALIZ` akademik ilan analiz edilir. Akademik ilan metinleri uzun tablolar
+olduğu için 8.000 yerine 40.000 karaktere kadar saklanır.
+
+`data/profiles.json` içindeki `ales` ve `yds` alanları doldurulursa (ör. `"ales": 78, "yds": 62`) taban puanı bunları
+aşan akademik kadrolar "Profilinle uyuşmadığı için gizlenen ilanlar" paneline taşınır; `null` bırakılırsa hiçbiri
+gizlenmez. Genel (akademik olmayan) ilanlarda ALES veya YDS istenmesi eleme nedeni değildir; bu puanlar KPSS taban
+puanı olarak okunmaz.
+
 ## Tekrarlı ilanların birleştirilmesi
 
 Aynı ilan birçok kaynakta yayımlanır (ör. Kariyer Kapısı, İlan.gov.tr, Memurlar.net, SBB). Raporda her ilan tek

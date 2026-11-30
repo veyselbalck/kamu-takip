@@ -152,8 +152,27 @@ ADAY_ANAHTAR = re.compile(
     r"(?:4|dört) yıllık lisans|lisans programlarının.{0,60}birinden mezun", re.I | re.S)
 AKADEMIK_BASLIK = re.compile(
     r"öğretim\s+(?:üyesi|görevlisi|elemanı)|öğr\.?\s*(?:üyesi|görevlisi|gör\b)|"
-    r"araştırma\s+görevlisi|okutman|profesör|doçent", re.I)
+    r"araştırma\s+görevlisi|okutman|profesör|doçent|akademik\s+personel", re.I)
 PROMPT_VERSION = 2
+
+# ---- Birinci profil: akademik kadrolar (araştırma görevlisi / uygulamalı birim öğretim görevlisi; ALES + yabancı dil).
+# Akademik ilanlar genel analize girmez; bilgisayar/yazılım alanında arş. gör. / öğr. gör. kadrosu geçenler ayrı
+# analiz edilir ve raporda ayrı bölümde gösterilir.
+ARSGOR_VERSION = 1
+ARSGOR_MAX_ANALIZ = 40      # bir çalıştırmada akademik kadro için en çok bu kadar yapay zekâ analizi
+ARSGOR_UNVAN = re.compile(r"araştırma\s+görevlisi|\bar[şs]?\.?\s*gör\b|öğretim\s+görevlisi|\böğr\.?\s*gör\b", re.I)
+ARSGOR_ALAN = re.compile(r"bilgisayar|yazılım|bilişim|yapay\s+zek", re.I)
+METIN_SINIR, AKADEMIK_METIN_SINIR = 8000, 40000   # akademik ilanlar uzun tablolar; ilgili satır sonda olabilir
+
+
+def metin_siniri(baslik):
+    return AKADEMIK_METIN_SINIR if AKADEMIK_BASLIK.search(baslik or "") else METIN_SINIR
+
+
+def akademik_aday(baslik, metin):
+    """Akademik ilanda bilgisayar/yazılım alanında araştırma/öğretim görevlisi kadrosu geçiyor mu (ucuz ön süzgeç)."""
+    t = f"{baslik} {metin}"
+    return bool(ARSGOR_UNVAN.search(t) and ARSGOR_ALAN.search(t))
 
 # ---- İkinci profil (önlisans mezunu, engelli kadro/EKPSS) — ayrı rapor sayfası: docs/onlisans.html ----
 P2_VERSION = 2
@@ -1683,6 +1702,10 @@ def uyum_puani(a, profile=None):
         return s
     profile = profile or PROFIL
     poz = f"{poz_adi(a)} {a.get('_baslik') or ''}"
+    if a.get("kategori") == "ARS_GOR":         # bölüme özel akademik kadro; KPSS/tecrübe ölçütleri uygulanmaz
+        s = 2 + (2 if re.search(r"bilgisayar|yazılım", poz_adi(a), re.I) else 0)
+        s -= 2 if (a.get("_kanit_ok") is False or kanit_zayif(a)) else 0
+        return s
     s = 2 if a.get("kategori") == "BOLUM" else 0
     if BILISIM_POZ.search(poz) or re.search(r"yazılım|bilgisayar|mühendis", poz, re.I):
         s += 2
@@ -1728,7 +1751,10 @@ def tecrube_yili(a):
 def uygunluk(a, profile=None):
     """Kişisel profile göre kesin elenen ilan için neden (yoksa None). Emin olunmayan durumda None döner."""
     profile = profile or PROFIL
-    kt = str(a.get("kpssTuru") or "")
+    if a.get("kategori") == "ARS_GOR":
+        return uygunluk_akademik(a, profile)
+    # ALES / yabancı dil puanı KPSS taban puanı sanılmasın
+    kt = re.sub(r"(?:ALES|e-?YDS|YDS|YÖKDİL|yabancı\s+dil)[^;,|]*", " ", str(a.get("kpssTuru") or ""), flags=re.I)
     ek = " ".join(str(a.get(x) or "") for x in ("ekSartlar", "kisaOzet", "kpssTuru"))
     if re.search(r"\(\s*[BC]\s*\)\s*grubu|\b[BC]\s*grubu", kt, re.I):
         return "KPSS (B/C) grubu — önlisans/lise düzeyi"
@@ -1750,6 +1776,26 @@ def uygunluk(a, profile=None):
     y = re.search(r"(\d{2})\s*yaş\w*\s+(?:\w+\s+){0,2}?(?:doldurmamış|aşmamış)", ek, re.I)
     if y and profile["yas"] >= int(y.group(1)):
         return f"yaş sınırı ({y.group(1)}) aşılmış"
+    return None
+
+
+def _sart_puani(s):
+    """'SAY 70', 'SAY/70', 'en az 55' gibi şarttan taban puanı (yoksa/muafsa None)."""
+    s = str(s or "")
+    if re.search(r"muaf|aranmaz|belirtilmemiş", s, re.I) and not re.search(r"\d", s):
+        return None
+    puanlar = [int(x) for x in re.findall(r"(?<![\d.,])(\d{2,3})(?![\d])", s) if 30 <= int(x) <= 100]
+    return min(puanlar) if puanlar else None
+
+
+def uygunluk_akademik(a, profile=None):
+    """Akademik kadro (ARS_GOR): profilde ALES / YDS puanı girilmişse ilanın taban puanıyla karşılaştırır.
+    Puan girilmemişse (null) ilan gizlenmez; kartta şart olarak görünür."""
+    profile = profile or PROFIL
+    for alan, anahtar, ad in (("alesSarti", "ales", "ALES"), ("yabanciDilSarti", "yds", "yabancı dil (YDS)")):
+        benim, istenen = profile.get(anahtar), _sart_puani(a.get(alan))
+        if isinstance(benim, (int, float)) and istenen and istenen > benim:
+            return f"{ad} puanın ({benim:g}) yetmez — en az {istenen} isteniyor"
     return None
 
 
@@ -2225,6 +2271,8 @@ KATEGORI_KURALI = (
     "kişilere açık yeterlik sınavı / iç terfi ilanları; yüksek lisans veya doktora zorunlu ilanlar. "
     "Bu durumlarda bilgisayar mühendisi lisans mezunu başvuramaz.\n"
     "Bir metinde birden çok kadro varsa bilgisayar mühendisinin başvurabildiği kadroyu esas al.\n"
+    "ALES puanı veya yabancı dil puanı (YDS/e-YDS/YÖKDİL) istenmesi ILGISIZ sebebi DEĞİLDİR (adayın bu sınavları var); "
+    "bu şartları 'ekSinavDetay' ve 'ekSartlar' alanlarına puanıyla yaz, KPSS alanlarına karıştırma.\n"
 )
 
 
@@ -2258,8 +2306,9 @@ KIRP_GUCLU = re.compile(
     r"mezun olmak|KPSS|ikamet|oturan|tecrübe|deneyim", re.I | re.S)
 
 
-def kirp_metin(metin, limit=3500, bas=900):
-    """Groq token tüketimini düşürmek için: ilan başı + önce güçlü, sonra genel anahtar kelime pasajları."""
+def kirp_metin(metin, limit=3500, bas=900, desenler=None):
+    """Groq token tüketimini düşürmek için: ilan başı + önce güçlü, sonra genel anahtar kelime pasajları.
+    desenler: [(regex, önce, sonra)] — verilmezse genel ilan desenleri kullanılır."""
     metin = re.sub(r"[ \t]+", " ", metin)
     metin = re.sub(r"\n{2,}", "\n", metin)
     if len(metin) <= limit:
@@ -2268,7 +2317,7 @@ def kirp_metin(metin, limit=3500, bas=900):
     for i in range(min(bas, len(metin))):
         secili[i] = 1
     butce = limit - min(bas, len(metin))
-    for rx, once, sonra in ((KIRP_GUCLU, 150, 450), (KIRP_ANAHTAR, 100, 250)):
+    for rx, once, sonra in (desenler or ((KIRP_GUCLU, 150, 450), (KIRP_ANAHTAR, 100, 250))):
         for m in rx.finditer(metin):
             for i in range(max(0, m.start() - once), min(len(metin), m.end() + sonra)):
                 if butce <= 0:
@@ -2318,6 +2367,66 @@ def analiz(baslik, metin):
     if isinstance(res, dict):
         res["_pv"] = PROMPT_VERSION
         res["_kanit_ok"] = kanit_metinde(res.get("kanit"), metin)
+        return res
+    return None
+
+
+AKADEMIK_KURALI = (
+    "Aday: Bilgisayar Mühendisliği LİSANS mezunu; ALES ve yabancı dil (YDS) puanı var; henüz yüksek lisans mezunu DEĞİL.\n"
+    "KATEGORİLER:\n"
+    "- ARS_GOR: ilanda bu adayın başvurabildiği en az bir ARAŞTIRMA GÖREVLİSİ ya da ÖĞRETİM GÖREVLİSİ kadrosu var: "
+    "kadronun özel şartı Bilgisayar/Yazılım/Bilişim Sistemleri/Yapay Zekâ mühendisliği (veya 'Bilgisayar Bilimleri') "
+    "lisans mezuniyetini kabul ediyor. 'Tezli yüksek lisans yapıyor olmak / öğrencisi olmak' şartı kabul edilebilir "
+    "(lisansustuSarti alanına yaz).\n"
+    "- ILGISIZ: bilgisayar alanında arş. gör./öğr. gör. kadrosu yok; ya da kadro yalnız başka bölümlere açık; ya da "
+    "yüksek lisans/doktora MEZUNU olmak zorunlu (ör. 'tezli yüksek lisans mezunu olmak', 'doktora yapmış olmak'); "
+    "ya da yalnız öğretim üyesi (Prof., Doç., Dr. Öğr. Üyesi) kadrosu var; iptal/düzeltme ilanı.\n"
+    "Birden çok uygun kadro varsa hepsini 'pozisyon' alanında kısaca say (unvan — bölüm/birim).\n"
+    "Tablolarda sütun başlıklarına dikkat et: 'SAY/70', '70 (SAY)' ALES şartıdır; yanındaki 50/55/70 gibi sayı "
+    "genellikle yabancı dil puanıdır; 'Muaf' yabancı dil muafiyetidir.\n"
+)
+
+AKADEMIK_SEMA = """{
+  "kategori": "ARS_GOR" | "ILGISIZ",
+  "kanit": "uygun kadronun özel şartından METİNDEN birebir kısa alıntı (max 200 karakter)",
+  "kurum": string,
+  "pozisyon": "örn: Araştırma Görevlisi — Bilgisayar Mühendisliği Bölümü",
+  "kadroSayisi": number | null,
+  "basvuruBaslangic": string | null,
+  "basvuruBitis": string | null,
+  "alesSarti": "örn: SAY 70 | Muaf | Belirtilmemiş",
+  "yabanciDilSarti": "örn: YDS/e-YDS/YÖKDİL en az 50 | Muaf | Belirtilmemiş",
+  "lisansustuSarti": "örn: Bilgisayar Mühendisliği ABD'de tezli yüksek lisans yapıyor olmak | Yok | Belirtilmemiş",
+  "degerlendirmeSekli": "örn: Ön değerlendirme (ALES %30, lisans notu %30, yabancı dil %10) + giriş sınavı | belirtilmemiş",
+  "gorevYeri": "il/ilçe; yazmıyorsa 'Belirtilmemiş'",
+  "ekSartlar": "diğer özel şartlar (alan, deneyim, ortalama vb.); yoksa 'Yok'",
+  "kisaOzet": "en fazla 2 cümle"
+}"""
+
+KIRP_AKADEMIK_GUCLU = re.compile(r"bilgisayar|yazılım|bilişim|yapay\s+zek", re.I)
+KIRP_AKADEMIK_ANAHTAR = re.compile(r"başvuru|son\s+gün|tarih|ALES|yabancı\s+dil|YDS|YÖKDİL|ön\s+değerlendirme|"
+                                   r"giriş\s+sınavı", re.I)
+
+
+def analiz_akademik(baslik, metin):
+    """Akademik ilanı birinci profil (bilgisayar mühendisi, ALES/YDS'li) açısından okur: ARS_GOR | ILGISIZ."""
+    prompt = ("Aşağıda bir Türkiye üniversitesi/yükseköğretim kurumu öğretim elemanı alım ilanı var. Adayın başvurabileceği "
+              "araştırma/öğretim görevlisi kadrosunu bul ve bilgileri çıkar. SADECE geçerli JSON döndür.\n"
+              + AKADEMIK_KURALI +
+              "\nKESİN KURALLAR: Metinde yazmayan bilgiyi UYDURMA; yoksa null / 'Belirtilmemiş' yaz. "
+              "'kanit' metinden birebir alıntı olmalı. Bilgileri UYGUN kadronun satırından al.\n\nJSON ŞEMASI:\n"
+              + AKADEMIK_SEMA + "\n\nBAŞLIK: " + baslik + "\n\nMETİN (ilgili bölümler):\n"
+              + kirp_metin(metin, limit=5000, bas=900,
+                           desenler=((KIRP_AKADEMIK_GUCLU, 400, 700), (KIRP_AKADEMIK_ANAHTAR, 80, 220))))
+    res = groq_zincir(prompt)
+    if isinstance(res, dict):
+        if res.get("kategori") not in ("ARS_GOR", "ILGISIZ"):
+            res["kategori"] = "ILGISIZ"
+        res["_pv"] = ARSGOR_VERSION
+        res["_kanit_ok"] = kanit_metinde(res.get("kanit"), metin)
+        # kart/birleştirme kodu genel alanları bekler: KPSS akademik kadroda aranmaz
+        res.setdefault("kpssDurumu", "Aranmıyor")
+        res.setdefault("ikametSarti", "Yok")
         return res
     return None
 
@@ -2619,11 +2728,21 @@ def card_html(a):
     ozet = f'<p class="sum">{E(a.get("kisaOzet"))}</p>' if a.get("kisaOzet") else ""
     baslik = poz_adi(a) or a.get("_baslik")
     arama = _tr_kucuk(" ".join(str(x or "") for x in (baslik, a.get("kurum"), a.get("_kaynak"), a.get("kisaOzet"),
-                                           a.get("kpssTuru"), a.get("ekSartlar"), a.get("_il"))))
+                                           a.get("kpssTuru"), a.get("ekSartlar"), a.get("_il"),
+                                           a.get("alesSarti"), a.get("yabanciDilSarti"))))
     il = a.get("_il") or ""
     yer_html = (f'<div class="yer">{I("pin")}<b>{E(il)}</b></div>' if il
                 else f'<div class="yer yok">{I("pin")}Şehir ilanda belirtilmemiş</div>')
     link = E(a.get("link"))
+    if a.get("kategori") == "ARS_GOR":
+        sart_html = (f"<div><dt>ALES</dt><dd>{E(a.get('alesSarti') or 'Belirtilmemiş')}</dd></div>"
+                     f"<div><dt>Yabancı dil</dt><dd>{E(a.get('yabanciDilSarti') or 'Belirtilmemiş')}</dd></div>"
+                     f"<div><dt>Lisansüstü</dt><dd>{E(a.get('lisansustuSarti') or 'Belirtilmemiş')}</dd></div>")
+    else:
+        ikamet_cls = ' class="bad"' if ikamet_var else ""
+        sart_html = (f"<div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>"
+                     f"<div><dt>Ek sınav</dt><dd>{E(ek_sinav)}</dd></div>"
+                     f"<div><dt>İkamet</dt><dd{ikamet_cls}>{E(ikamet)}</dd></div>")
     return f"""<article class="card" data-urg="{urg}" data-days="{gun}" data-new="{1 if a.get('_yeni') else 0}" data-warn="{1 if uyarilar else 0}" data-fit="{1 if guclu else 0}" data-q="{E(arama)}">
   <div class="top">
     <div class="main">{flags_html}<a class="ttl" href="{link}" target="_blank" rel="noopener">{E(baslik)}</a>
@@ -2634,9 +2753,7 @@ def card_html(a):
   <dl class="facts">
     {f'<div><dt>Başvuru</dt><dd>{I("calendar")} {tarih}</dd></div>' if tarih else ''}
     <div><dt>Değerlendirme</dt><dd>{E(a.get('degerlendirmeSekli')) or 'Belirtilmemiş'}</dd></div>
-    <div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>
-    <div><dt>Ek sınav</dt><dd>{E(ek_sinav)}</dd></div>
-    <div><dt>İkamet</dt><dd{' class="bad"' if ikamet_var else ''}>{E(ikamet)}</dd></div>
+    {sart_html}
   </dl>
   {f'<div class="meta-tags">{"".join(etiket)}</div>' if etiket else ''}
   {ek_html}{ozet}{kanit}
@@ -2683,7 +2800,7 @@ def _ozet_satiri(zaman, n, yeni, acil):
 
 
 def build_report(bolum, tum, log_rows, yeni_sayisi, okunanlar, groq_notu, dolmus=(), elle=(), yetmeyen=(),
-                 butunluk=(), denetim=None, run_metrics=None):
+                 butunluk=(), denetim=None, run_metrics=None, akademik=()):
     I = report_ui.ic
     cards = lambda items: _kartlar(items, sira_anahtari)
     P = report_ui.panel
@@ -2723,8 +2840,12 @@ def build_report(bolum, tum, log_rows, yeni_sayisi, okunanlar, groq_notu, dolmus
         satirlar = "".join(
             f'<li><a href="{E(a.get("link"))}" target="_blank" rel="noopener">{E(poz_adi(a) or a.get("_baslik"))}</a>'
             f' — {E(a.get("kurum"))} <span class="tag red">{E(a.get("_uygunsuz"))}</span></li>' for a in yetmeyen)
+        puanlar = f'KPSS {PROFIL["kpss"]} ({PROFIL["kpss_turu"]}), {PROFIL["yas"]} yaş'
+        for anahtar, ad in (("ales", "ALES"), ("yds", "YDS")):
+            if isinstance(PROFIL.get(anahtar), (int, float)):
+                puanlar += f', {ad} {PROFIL[anahtar]:g}'
         paneller.append(P(f'<b>Profilinle uyuşmadığı için gizlenen ilanlar</b> <small>{len(yetmeyen)} ilan · '
-                          f'KPSS {PROFIL["kpss"]} ({PROFIL["kpss_turu"]}), {PROFIL["yas"]} yaş</small>',
+                          f'{puanlar}</small>',
                           f"<ul>{satirlar}</ul>", icon="ban"))
     if dolmus:
         satirlar = "".join(
@@ -2764,16 +2885,23 @@ def build_report(bolum, tum, log_rows, yeni_sayisi, okunanlar, groq_notu, dolmus
     paneller.append(P(f'<b>Bugün listede görülen tüm ilanlar</b> <small>{len(okunanlar)} ilan: okundu mu, sonuç ne?</small>',
                       okunan_html, icon="list"))
 
-    n_esles = len(bolum) + len(tum)
+    n_esles = len(bolum) + len(tum) + len(akademik)
     zaman = TR_NOW.strftime('%d.%m.%Y %H:%M')
+    akademik_notu = ('<p class="note">Üniversitelerin bilgisayar/yazılım alanındaki araştırma görevlisi ve öğretim '
+                     'görevlisi kadroları. KPSS aranmaz; ALES ve yabancı dil (YDS/e-YDS/YÖKDİL) şartı kartta yazar. '
+                     'Yüksek lisans/doktora mezuniyeti zorunlu kadrolar gösterilmez.</p>')
     govde = (
-        report_ui.toolbar([("bolum", PROFIL["education"]), ("tum", "Tüm lisans mezunlarına açık")])
+        report_ui.toolbar([("bolum", PROFIL["education"]), ("tum", "Tüm lisans mezunlarına açık"),
+                           ("akademik", "Araştırma / öğretim görevlisi")])
         + report_ui.section("bolum", f'{E(PROFIL["name"])}: {E(PROFIL["education"])}', len(bolum), cards(bolum), icon="target")
         + report_ui.section("tum", f'{E(PROFIL["name"])} için tüm lisans mezunlarına açık', len(tum_n), cards(tum_n), icon="cap")
+        + report_ui.section("akademik", f'{E(PROFIL["name"])}: Araştırma görevlisi &amp; öğretim görevlisi (ALES + YDS)',
+                            len(akademik), akademik_notu + cards(akademik), icon="flask")
         + _kosu_ozeti(run_metrics) + "".join(paneller))
     return report_ui.page(
         "Günlük Kamu İlan Raporu", govde, "index",
-        report_ui.hero("Günlük Kamu İlan Raporu", _ozet_satiri(zaman, n_esles, yeni_sayisi, _acil_sayisi(bolum + tum)),
+        report_ui.hero("Günlük Kamu İlan Raporu",
+                       _ozet_satiri(zaman, n_esles, yeni_sayisi, _acil_sayisi(list(bolum) + list(tum) + list(akademik))),
                        E(groq_notu).lstrip("— ").strip()), zaman)
 
 
@@ -2795,7 +2923,7 @@ def butunluk_satirlari(okunanlar, ads, kanit_sorunlu):
             sat[kay]["eleme"] += 1
         elif sn.startswith("SBB"):
             sat[kay]["sadece_liste"] += 1
-        elif sn.startswith(("ILGISIZ", "BOLUM", "TUM_LISANS", "SÜRESİ", "KANIT YOK")):
+        elif sn.startswith(("ILGISIZ", "BOLUM", "TUM_LISANS", "ARS_GOR", "SÜRESİ", "KANIT YOK")):
             sat[kay]["analiz"] += 1
         else:
             sat[kay]["aciklanamayan"] += 1
@@ -3069,7 +3197,7 @@ def main():
         ctx.on("response", on_resp)
         list_page, detail_page = ctx.new_page(), ctx.new_page()
         source_batches = []
-        analiz_kuyrugu, log_by_name, analiz2_kuyrugu = [], {}, []
+        analiz_kuyrugu, log_by_name, analiz2_kuyrugu, akademik_kuyrugu = [], {}, [], []
         havuz_eleme, havuz_ilgisiz = [], []      # ikinci yapay zekânın denetleyeceği elenmiş ilanlar (bu çalıştırmada işlenenler)
 
         # Stage 1: collect every source before spending time or quota on analysis.
@@ -3115,7 +3243,7 @@ def main():
                 if e.get("url_gercek"):
                     k["url_gercek"] = e["url_gercek"]
                 if e.get("content") and not k.get("metin"):
-                    k["metin"] = e["content"][:8000]
+                    k["metin"] = e["content"][:metin_siniri(k.get("baslik"))]
                     fresh_content_keys.add(key)
                 k["detail_checked"] = bool(k.get("metin") or k.get("p2metin") or kayitli_analiz_var(k)) or (
                     name == SBB_ADI and bool(k.get("metin_hash")))
@@ -3192,7 +3320,7 @@ def main():
                 metin_hash = ilan_hash(baslik, metin)
                 degisti = k.get("metin_hash") != metin_hash
                 k.update({"last_seen": TODAY, "metin_len": len(metin), "metin_hash": metin_hash,
-                          "detail_checked": True, "metin": metin[:8000]})
+                          "detail_checked": True, "metin": metin[:metin_siniri(baslik)]})
                 k.pop("detail_error", None)
                 k.pop("hata", None)
                 k.pop("okuma_deneme", None)
@@ -3207,15 +3335,26 @@ def main():
                 if p2.get("aday") and not p2.get("analiz"):
                     k["p2metin"] = metin[:8000]
                     analiz2_kuyrugu.append((oncelik2(baslik, metin), key, baslik, metin))
-                if not degisti and (k.get("bitti") or k.get("analiz")):
+                akademik = bool(AKADEMIK_BASLIK.search(baslik))
+                # akademik ilanlar eskiden analizsiz eleniyordu: yeni sürümle bir kez yeniden değerlendirilir
+                akademik_eski = akademik and k.get("ag_v") != ARSGOR_VERSION and not (
+                    (k.get("analiz") or {}).get("_pv") == ARSGOR_VERSION
+                    and (k.get("analiz") or {}).get("kategori") in ("ARS_GOR", "ILGISIZ"))
+                if not degisti and (k.get("bitti") or k.get("analiz")) and not akademik_eski:
                     continue
                 k.pop("analiz", None)
                 k.pop("bitti", None)
                 k.pop("sonuc", None)
                 ads[key] = k
 
-                if AKADEMIK_BASLIK.search(baslik):
-                    k.update(bitti=True, sonuc="ILGISIZ (akademik kadro)")
+                if akademik:
+                    k["ag_v"] = ARSGOR_VERSION
+                    if akademik_aday(baslik, metin):
+                        akademik_kuyrugu.append((0 if re.search(r"araştırma\s+görevlisi|\bar[şs]?\.?\s*gör\b",
+                                                                 metin + " " + baslik, re.I) else 1,
+                                                 key, baslik, metin, name))
+                    else:
+                        k.update(bitti=True, sonuc="ILGISIZ (akademik kadro)")
                     continue
                 if not ADAY_ANAHTAR.search(metin + " " + e.get("title", "")):
                     if len(metin) < 300 and not e.get("content"):
@@ -3265,6 +3404,29 @@ def main():
                     save_state(state)
             save_state(state)
 
+        # Stage 3a: akademik kadrolar (araştırma / öğretim görevlisi) — birinci profil, ayrı bölüm
+        ag_denenen = 0
+        if GROQ_API_KEY:
+            akademik_kuyrugu.sort(key=lambda x: x[0])
+            print(f"Akademik kadro analiz kuyruğu: {len(akademik_kuyrugu)} ilan")
+            for _, key, baslik, metin, name in akademik_kuyrugu:
+                if GROQ_DEAD or zaman_doldu() or ag_denenen >= ARSGOR_MAX_ANALIZ:
+                    break
+                ag_denenen += 1
+                sonuc = analiz_akademik(baslik, metin)
+                if not GROQ_DEAD:
+                    time.sleep(GROQ_SLEEP_SEC)
+                if not sonuc:
+                    run_metrics["analysis_errors"] += 1
+                    continue
+                ads[key]["analiz"] = sonuc
+                ads[key]["bitti"] = True
+                if sonuc.get("kategori") == "ARS_GOR" and name in log_by_name:
+                    log_by_name[name][4] += 1
+                if ag_denenen % 10 == 0:
+                    save_state(state)
+            save_state(state)
+
         # Stage 3b: ikinci profil analizi (birinci profilden artan kotayla)
         p2_denenen = 0
         if GROQ_API_KEY:
@@ -3298,6 +3460,7 @@ def main():
 
     # Rapor verileri
     bolum, tum, dolmus, yeni_sayisi, okunanlar = [], [], [], 0, []
+    akademik = []                           # araştırma / öğretim görevlisi kadroları (ARS_GOR)
     kanitsiz = []
     ilgili_say = {}
     bugun_tarih = TR_NOW.date()
@@ -3312,7 +3475,7 @@ def main():
         sonuc = sonuc_metni(k)
         if neden:
             sonuc = f"ILGISIZ ({neden})"
-        ilgili = bool(an and an.get("kategori") in ("BOLUM", "TUM_LISANS"))
+        ilgili = bool(an and an.get("kategori") in ("BOLUM", "TUM_LISANS", "ARS_GOR"))
         bitis = tarih_ayrisir(an.get("basvuruBitis")) if ilgili else None
         sure_doldu = bool(bitis and bitis < bugun_tarih)
         if ilgili and sure_doldu:
@@ -3338,21 +3501,23 @@ def main():
                 dolmus.append(a)
             else:
                 ilgili_say[k.get("kaynak")] = ilgili_say.get(k.get("kaynak"), 0) + 1
-                (bolum if a["kategori"] == "BOLUM" else tum).append(a)
+                {"BOLUM": bolum, "ARS_GOR": akademik}.get(a["kategori"], tum).append(a)
     # BOLUM ve TUM_LISANS birlikte birleştirilir: aynı ilanı iki kaynak farklı kategoriye koyabiliyor
     kartlar = birlestir(bolum + tum, ("BOLUM", "TUM_LISANS"))
     bolum = [c for c in kartlar if c["kategori"] == "BOLUM"]
     tum = [c for c in kartlar if c["kategori"] != "BOLUM"]
     dolmus = birlestir(dolmus, ("BOLUM", "TUM_LISANS"))
-    for c in bolum + tum:      # "yeni": kartın en eski kaynağı bugün görülmüşse; sayı da kartlar üzerinden
+    akademik = birlestir(akademik, ("ARS_GOR",))
+    for c in bolum + tum + akademik:      # "yeni": kartın en eski kaynağı bugün görülmüşse; sayı da kartlar üzerinden
         c["_yeni"] = c.get("_ilk") == TODAY and TODAY != state.get("first_run")
         c["_tecrube"] = tecrube_yili(c)
         c["_uygunsuz"] = uygunluk(c, PROFIL)
         c["_uyum"] = uyum_puani(c, PROFIL)
-    yetmeyen = [c for c in bolum + tum if c["_uygunsuz"]]
+    yetmeyen = [c for c in bolum + tum + akademik if c["_uygunsuz"]]
+    akademik = [c for c in akademik if not c["_uygunsuz"]]
     bolum = [c for c in bolum if not c["_uygunsuz"]]
     tum = [c for c in tum if not c["_uygunsuz"]]
-    yeni_sayisi = sum(1 for c in bolum + tum if c["_yeni"])
+    yeni_sayisi = sum(1 for c in bolum + tum + akademik if c["_yeni"])
     elle = sbb_yalniz(ads, bugun) + kisa_metinliler(ads, bugun) + kanitsiz
     for u in RG_OKUNAMAYAN:
         elle.append({"kaynak": "Resmî Gazete", "baslik": u.rsplit("/", 1)[-1], "link": u,
@@ -3381,14 +3546,14 @@ def main():
             w.writerow([TODAY] + r)
 
     kanit_sorunlu = {}
-    for c in bolum + tum + yetmeyen + dolmus:
+    for c in bolum + tum + akademik + yetmeyen + dolmus:
         if c.get("_kanit_ok") is False:
             kanit_sorunlu[c.get("_kaynak")] = kanit_sorunlu.get(c.get("_kaynak"), 0) + 1
     butunluk = butunluk_satirlari(okunanlar, ads, kanit_sorunlu)
     run_metrics["total_ads"] = len(ads)
     with open("docs/index.html", "w", encoding="utf-8") as f:
         f.write(build_report(bolum, tum, log_rows, yeni_sayisi, okunanlar, groq_notu, dolmus, elle, yetmeyen,
-                           butunluk, denetim, run_metrics))
+                           butunluk, denetim, run_metrics, akademik))
     if DIAGNOSE:
         with open("docs/debug.html", "w", encoding="utf-8") as f:
             f.write(build_debug())
@@ -3404,7 +3569,7 @@ def main():
     )
     print(f"İkinci rapor: engelli {len(p2_bolumler['ENGELLI_KADRO'])}, sağlık {len(p2_bolumler['ANESTEZI_SAGLIK'])}, "
           f"önlisans {len(p2_bolumler['ONLISANS'])}, beklemede {p2_bekleyen}")
-    print(f"Bitti. Bölüm: {len(bolum)}, Tüm lisans: {len(tum)}, Süresi dolmuş: {len(dolmus)}, Yeni: {yeni_sayisi}, Elle kontrol: {len(elle)}, Beklemede: {bekleyen}")
+    print(f"Bitti. Bölüm: {len(bolum)}, Tüm lisans: {len(tum)}, Arş./Öğr. Gör.: {len(akademik)}, Süresi dolmuş: {len(dolmus)}, Yeni: {yeni_sayisi}, Elle kontrol: {len(elle)}, Beklemede: {bekleyen}")
 
 
 if __name__ == "__main__":

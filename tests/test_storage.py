@@ -287,6 +287,65 @@ class ReportUiTests(unittest.TestCase):
         self.assertNotIn("http://fonts", report)
 
 
+class AcademicPositionTests(unittest.TestCase):
+    """Birinci profil: araştırma / öğretim görevlisi (ALES + YDS) kadroları ayrı bölümde."""
+
+    def _akademik(self, **extra):
+        ad = {"kategori": "ARS_GOR", "pozisyon": "Araştırma Görevlisi — Bilgisayar Mühendisliği",
+              "kurum": "Test Üniversitesi", "link": "https://example.test/ag", "_kaynak": "Test", "_baslik": "b",
+              "alesSarti": "SAY 70", "yabanciDilSarti": "YDS en az 50",
+              "lisansustuSarti": "Tezli yüksek lisans yapıyor olmak", "kanit": "Bilgisayar Mühendisliği lisans mezunu",
+              "ekSartlar": "Yok", "ikametSarti": "Yok"}
+        ad.update(extra)
+        return ad
+
+    def test_research_assistant_in_computer_department_is_a_candidate(self):
+        metin = "2026/19 MÜHENDİSLİK Bilgisayar Mühendisliği SAY/70 70 1 Ar.Gör. 5 Bilgisayar Mühendisliği lisans"
+        self.assertTrue(scraper.akademik_aday("Üniversite Öğretim Elemanı Alım İlanı", metin))
+
+    def test_academic_ad_without_computer_department_is_not_a_candidate(self):
+        metin = "Tarih Bölümü Arş. Gör. 1 kadro; tarih lisans mezunu olmak."
+        self.assertFalse(scraper.akademik_aday("Öğretim Elemanı Alım İlanı", metin))
+        self.assertFalse(scraper.akademik_aday("Öğretim Üyesi Alım İlanı", "Bilgisayar Mühendisliği Prof. Dr. kadrosu"))
+
+    def test_academic_titles_store_longer_text(self):
+        self.assertEqual(scraper.metin_siniri("Rektörlüğünden Öğretim Elemanı Alım İlanı"), scraper.AKADEMIK_METIN_SINIR)
+        self.assertEqual(scraper.metin_siniri("Sözleşmeli Bilişim Personeli"), scraper.METIN_SINIR)
+
+    def test_threshold_parsing(self):
+        self.assertEqual(scraper._sart_puani("SAY/70"), 70)
+        self.assertEqual(scraper._sart_puani("YDS/e-YDS/YÖKDİL en az 55"), 55)
+        self.assertIsNone(scraper._sart_puani("Muaf"))
+        self.assertIsNone(scraper._sart_puani("Belirtilmemiş"))
+
+    def test_academic_post_is_shown_when_scores_are_unknown(self):
+        profil = dict(scraper.PROFIL, ales=None, yds=None)
+        self.assertIsNone(scraper.uygunluk(self._akademik(), profil))
+
+    def test_academic_post_ignores_kpss_and_checks_ales_yds(self):
+        ad = self._akademik(kpssTuru="KPSS-P3 en az 90")      # akademik kadroda KPSS taban puanı uygulanmaz
+        self.assertIsNone(scraper.uygunluk(ad, dict(scraper.PROFIL, kpss=50, ales=75, yds=60)))
+        self.assertIn("ALES", scraper.uygunluk(ad, dict(scraper.PROFIL, ales=65, yds=60)))
+        self.assertIn("yabancı dil", scraper.uygunluk(ad, dict(scraper.PROFIL, ales=75, yds=40)))
+
+    def test_ales_or_yds_score_is_not_read_as_kpss_threshold(self):
+        listing = {"kpssTuru": "KPSS-P3; YDS en az 90 puan"}
+        self.assertIsNone(scraper.uygunluk(listing, dict(scraper.PROFIL, kpss=71)))
+
+    def test_academic_card_shows_ales_and_language_instead_of_kpss(self):
+        card = scraper.card_html(self._akademik())
+        self.assertIn("ALES", card)
+        self.assertIn("SAY 70", card)
+        self.assertIn("Yabancı dil", card)
+        self.assertNotIn("<dt>KPSS", card)
+
+    def test_report_has_a_separate_research_assistant_section(self):
+        report = scraper.build_report([], [], [], 0, [], "", akademik=[self._akademik()])
+        self.assertIn('id="akademik"', report)
+        self.assertIn("Araştırma görevlisi", report)
+        self.assertIn("Test Üniversitesi", report)
+
+
 class IskurMapSourceTests(unittest.TestCase):
     def test_map_crawl_visits_only_active_cities(self):
         class FakeLocator:
