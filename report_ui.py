@@ -390,8 +390,22 @@ def section(sec_id, title, n, inner, icon=None):
 
 
 # Üyelik ve başvuru takibi (docs/ayarlar.js + docs/uygulama.js). <head> içinde yüklenir: oturum yoksa
-# sayfa çizilmeden giriş sayfasına yönlendirir.
-APP_SCRIPTS = '<script src="ayarlar.js"></script><script src="uygulama.js"></script>'
+# sayfa çizilmeden giriş sayfasına yönlendirir. Adresteki ?v= dosya içeriğinin özetidir: dosya değişince adres de
+# değişir, tarayıcı/GitHub Pages önbelleğindeki eski sürüm kullanılmaz.
+def _surum(ad, klasor=None):
+    import hashlib
+    import os
+    yol = os.path.join(klasor or os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs"), ad)
+    try:
+        with open(yol, "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:10]
+    except OSError:
+        return "0"
+
+
+def app_scripts():
+    return (f'<script src="ayarlar.js?v={_surum("ayarlar.js")}"></script>'
+            f'<script src="uygulama.js?v={_surum("uygulama.js")}"></script>')
 
 
 def page(title, body, active="index", hero="", updated=""):
@@ -413,7 +427,7 @@ def page(title, body, active="index", hero="", updated=""):
             f'<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E'
             f'%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%233a56d4%27/%3E%3Cpath d=%27M9 10h14M9 16h14M9 22h9%27 '
             f'stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">'
-            f'<title>{esc(title)}</title><style>{STYLE}</style>{APP_SCRIPTS}</head><body>{_sprite()}'
+            f'<title>{esc(title)}</title><style>{STYLE}</style>{app_scripts()}</head><body>{_sprite()}'
             f'<header class="topbar"><div class="in"><div class="brand"><span class="mark">{ic("list")}</span><span>Kamu İlan Takip</span></div>'
             f'<nav class="tabs" aria-label="Sayfalar">{tabs}</nav>'
             f'<button class="iconbtn" id="tema" aria-label="Tema değiştir" title="Açık/koyu tema">{ic("moon", "i-moon")}{ic("sun", "i-sun")}</button></div></header>'

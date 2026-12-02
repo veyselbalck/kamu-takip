@@ -11,7 +11,7 @@ class UygulamaSayfalariTest(unittest.TestCase):
     def test_her_sayfa_uyelik_betiklerini_headde_yukler(self):
         html = report_ui.page("t", "<p>x</p>", "index", updated="bugün")
         head = html.split("</head>")[0]
-        self.assertIn('<script src="ayarlar.js"></script><script src="uygulama.js"></script>', head)
+        self.assertRegex(head, r'<script src="ayarlar\.js\?v=[0-9a-f]{10}"></script><script src="uygulama\.js\?v=[0-9a-f]{10}"></script>')
         self.assertLess(head.index("ayarlar.js"), head.index("uygulama.js"))
         self.assertIn('href="basvurular.html"', html)
         self.assertIn("Son güncelleme: bugün.", html)
