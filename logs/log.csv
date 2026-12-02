@@ -972,3 +972,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-11-30,23:04:58,İŞKUR Kamu Memur Alım İlanları,39,39,8,OK,"sitede toplam: 39, okunan: 39 (haritada ilan bulunan il: 19, tekil PDF: 39)"
 2026-11-30,23:05:25,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,79,79,3,OK,"sitede toplam: 79, okunan: 79 (haritada ilan bulunan il: 31, tekil PDF: 79)"
 2026-11-30,23:07:03,Memurlar.net İlan,57,31,18,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-02,11:18:09,İlan.gov.tr,150,141,14,OK,"sitede toplam: 149, okunan: 150, sayfalama: currentPage"
+2026-12-02,11:18:58,Resmî Gazete,19,8,1,OK,"sitede toplam: 19, okunan: 19, personel ilanı: 8, PDF bulma: dizin linkleri"
+2026-12-02,11:19:10,Kariyer Kapısı,28,27,9,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 28, okunan: 28, harici siteye giden (İlana Git): 2"
+2026-12-02,11:19:19,SBB Kamu İlan,163,135,32,OK,"sitede toplam: 123, okunan: 163 (ham bağlantı: 163, tekrarlar elendi) — detay metni okunan: 16/150 — veritabanından tekrar kullanılan: 134 (+13 ilgisiz başlık atlandı)"
+2026-12-02,11:19:49,ÇŞB Yerel Yönetimler,42,12,0,OK,"sitede toplam: 42, okunan: 42 (yalnız ilan/alım başlıklı duyurular; 4 sayfa gezildi)"
+2026-12-02,11:20:09,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-02,11:20:20,İŞKUR Kamu Memur Alım İlanları,42,42,10,OK,"sitede toplam: 42, okunan: 42 (haritada ilan bulunan il: 19, tekil PDF: 42)"
+2026-12-02,11:20:44,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,103,103,3,OK,"sitede toplam: 103, okunan: 103 (haritada ilan bulunan il: 36, tekil PDF: 103)"
+2026-12-02,11:22:42,Memurlar.net İlan,65,46,20,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
