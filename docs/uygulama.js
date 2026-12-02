@@ -85,6 +85,25 @@
     '.giris h1{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}',
     '.giris form{grid-template-columns:1fr;margin-top:16px}',
     '.giris .btn{justify-content:center;min-height:44px}',
+    'dialog.sonuc-dlg{border:0;border-radius:20px;background:var(--surface);color:var(--text);padding:0;',
+    ' width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 60px rgba(0,0,0,.35)}',
+    'dialog.sonuc-dlg::backdrop{background:rgba(10,12,24,.6)}',
+    '.sonuc-dlg .bas{background:var(--brand);color:var(--on-brand);padding:26px 24px 22px;text-align:center}',
+    '.sonuc-dlg .zil{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin:0 auto 12px}',
+    '.sonuc-dlg .zil .ic{width:34px;height:34px;stroke-width:2;animation:sallan 1.2s ease-in-out 2}',
+    '@keyframes sallan{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}',
+    '.sonuc-dlg h2{margin:0;font-size:clamp(24px,6vw,30px);letter-spacing:-.02em;line-height:1.15}',
+    '.sonuc-dlg .bas p{margin:8px 0 0;font-size:15px;opacity:.92}',
+    '.sonuc-dlg .govde{padding:8px 20px 4px}',
+    '.sonuc-dlg .oge{padding:16px 0;border-bottom:1px solid var(--line)}',
+    '.sonuc-dlg .oge:last-child{border-bottom:0}',
+    '.sonuc-dlg .oge b{display:block;font-size:17px}',
+    '.sonuc-dlg .oge .ne{color:var(--muted);font-size:14px;margin-top:2px}',
+    '.sonuc-dlg .oge .ne.gecti{color:var(--bad);font-weight:600}',
+    '.sonuc-dlg .dg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}',
+    '.sonuc-dlg .dg .btn{min-height:40px}',
+    '.sonuc-dlg .alt{display:flex;justify-content:flex-end;padding:12px 20px 18px}',
+    '@media (prefers-reduced-motion:reduce){.sonuc-dlg .zil .ic{animation:none}}',
     '.kamu-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);',
     ' padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}',
     '@media (max-width:640px){.basv-dlg form{grid-template-columns:1fr}.kim{display:none}.basv-ust .btn{flex:1;justify-content:center}}',
@@ -399,7 +418,7 @@
       var g = gunFarki(k.sonuc_tarihi);
       return '<li class="' + (g < 0 ? 'gecti' : '') + '"><span class="zaman">' + esc(kalanMetni(g)) + ' (' + trTarih(k.sonuc_tarihi) + ')</span> · ' +
         '<a href="basvurular.html#b-' + esc(k.id) + '">' + esc(k.kurum) + (k.pozisyon ? ' – ' + esc(k.pozisyon) : '') + '</a>' +
-        (g < 0 ? ' · sonucu kontrol edip işaretle' : '') + '</li>';
+        (g < 0 ? ' · sonucu kontrol edip işaretle' : g === 0 ? ' · hadi sonucunu öğren!' : '') + '</li>';
     }).join('') + '</ul>';
     var main = document.querySelector('main.wrap'); if (!main) return;
     var bas = main.querySelector('.pagehead');
@@ -621,7 +640,63 @@
     if (el) { el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--brand)'; setTimeout(function () { el.style.outline = ''; }, 2500); }
   }
 
-  function degisti() { rozetCiz(); hatirlatmaCiz(); kartDugmeleri(); sayfaCiz(); }
+  /* ---------- sonuç günü: büyük uyarı penceresi ---------- */
+  // Sonuç tarihi bugün olan ya da geçmiş ama sonucu girilmemiş başvurular için. "Yarın hatırlat" o kaydı
+  // bir gün susturur; "Sonra" yalnız bu oturumda (sekme kapanınca yine çıkar).
+  var uyariGosterildi = false;
+  function ertelenmis(k) { return depo('kamu_ertele_' + k.id) === bugunISO(); }
+  function oturumdaKapali() { try { return sessionStorage.getItem('kamu_sonuc_sonra') === '1'; } catch (e) { return false; } }
+  function sonucGunuOlanlar() {
+    return (kayitlar || []).filter(function (k) {
+      return acikMi(k) && k.sonuc_tarihi && gunFarki(k.sonuc_tarihi) <= 0 && !ertelenmis(k);
+    }).sort(function (a, b) { return gunFarki(b.sonuc_tarihi) - gunFarki(a.sonuc_tarihi); });
+  }
+  function sonucOgrenLink(k) {
+    return k.ilan_link || ('https://www.google.com/search?q=' + encodeURIComponent(k.kurum + ' ' + (k.pozisyon || '') + ' sonuç'));
+  }
+  function buyukUyari() {
+    if (uyariGosterildi || GIRIS || oturumdaKapali() || document.querySelector('dialog[open]')) return;
+    var l = sonucGunuOlanlar(); if (!l.length) return;
+    uyariGosterildi = true;
+    var bugunku = l.filter(function (k) { return gunFarki(k.sonuc_tarihi) === 0; }).length;
+    var d = document.createElement('dialog');
+    d.className = 'sonuc-dlg'; d.setAttribute('aria-labelledby', 'sonuc-baslik');
+    function oge(k) {
+      var g = gunFarki(k.sonuc_tarihi);
+      return '<div class="oge" data-id="' + esc(k.id) + '"><b>' + esc(k.kurum) + '</b>' +
+        (k.pozisyon ? '<div class="ne">' + esc(k.pozisyon) + '</div>' : '') +
+        '<div class="ne' + (g < 0 ? ' gecti' : '') + '">' + (g === 0 ? 'Sonuç bugün açıklanıyor (' + trTarih(k.sonuc_tarihi) + ')'
+          : 'Sonuç tarihi ' + (-g) + ' gün önce geçti (' + trTarih(k.sonuc_tarihi) + '), sonucu girmedin') + '</div>' +
+        '<div class="dg"><a class="btn dolu" href="' + esc(sonucOgrenLink(k)) + '" target="_blank" rel="noopener">' + ik('dis') + 'Sonucu öğren</a>' +
+        '<button type="button" class="btn iyi" data-is="olumlu">' + ik('tik') + 'Olumlu</button>' +
+        '<button type="button" class="btn kotu" data-is="olumsuz">' + ik('carpi') + 'Olumsuz</button>' +
+        '<button type="button" class="btn sade" data-is="ertele">Henüz açıklanmadı · yarın hatırlat</button></div></div>';
+    }
+    d.innerHTML = '<div class="bas"><div class="zil">' + ik('zil') + '</div>' +
+      '<h2 id="sonuc-baslik">' + (bugunku ? 'Bugün sonuç günü!' : 'Sonucunu öğrendin mi?') + '</h2>' +
+      '<p>' + (bugunku ? 'Hadi sonucunu öğren' : 'Sonuç tarihi geçti') + (l.length > 1 ? ' · ' + l.length + ' başvuru' : '') + '</p></div>' +
+      '<div class="govde">' + l.map(oge).join('') + '</div>' +
+      '<div class="alt"><button type="button" class="btn sade" data-is="sonra">Sonra</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('close', function () { d.remove(); });
+    d.addEventListener('cancel', function () { try { sessionStorage.setItem('kamu_sonuc_sonra', '1'); } catch (e) {} });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-is]'); if (!b) return;
+      var is = b.getAttribute('data-is');
+      if (is === 'sonra') { try { sessionStorage.setItem('kamu_sonuc_sonra', '1'); } catch (e2) {} d.close(); return; }
+      var o = b.closest('.oge'), id = o && o.getAttribute('data-id');
+      function bitir() { o.remove(); if (!d.querySelector('.oge')) d.close(); }
+      if (is === 'ertele') { depo('kamu_ertele_' + id, bugunISO()); bitir(); toast('Tamam, yarın tekrar hatırlatırım.'); return; }
+      b.disabled = true;
+      kaydetKayit(id, { durum: is }).then(function () {
+        bitir();
+        toast(is === 'olumlu' ? 'Tebrikler! Olumlu olarak kaydedildi.' : 'Olumsuz olarak kaydedildi. Sıradakine!');
+      }, function (err) { b.disabled = false; toast('Kaydedilemedi: ' + err.message); });
+    });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  function degisti() { rozetCiz(); hatirlatmaCiz(); kartDugmeleri(); sayfaCiz(); buyukUyari(); }
 
   /* ---------- giriş sayfası ---------- */
   function girisSayfasi() {

@@ -95,7 +95,9 @@ Siteye `mrv` ve `bebi` kullanıcılarıyla girilir; her kullanıcı kendi raporu
 bebi → `onlisans.html`) yönlenir. İlan kartlarındaki **Başvurdum** düğmesi ya da **Başvurularım** sayfasındaki
 **Yeni başvuru** ile (rapora hiç düşmemiş ilanlar dahil, ör. İETT) başvuru kaydedilir. Her başvuruda başvuru tarihi,
 beklenen sonuç/sınav tarihi, durum (sonuç bekliyor, sınav/mülakat, olumlu, olumsuz, vazgeçildi) ve not tutulur.
-Sonuç tarihine 3 gün kala ya da tarih geçip sonuç işaretlenmediyse her sayfanın başında hatırlatma çıkar.
+Sonuç tarihine 3 gün kala her sayfanın başında hatırlatma çıkar. Sonuç günü gelince (ya da tarih geçip sonuç
+işaretlenmediyse) sayfa açılınca büyük bir "Bugün sonuç günü!" penceresi çıkar: Sonucu öğren, Olumlu, Olumsuz ve
+"yarın hatırlat" düğmeleriyle.
 **Takvime ekle** bir `.ics` dosyası indirir: telefon takvimi bir gün önce ve o gün sabah 09:00'da bildirim verir.
 
 Veriler Supabase'de (ücretsiz plan) durur; her kullanıcı satır düzeyi güvenlikle (RLS) yalnız kendi kayıtlarını
