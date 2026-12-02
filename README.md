@@ -112,3 +112,14 @@ Kurulum (bir kez):
 4. **Authentication → Sign In / Providers → Email**: "Allow new users to sign up" kapalı olsun (yabancılar hesap açamasın).
 5. **Project Settings → API**: Project URL ve `anon` / publishable anahtarını `docs/ayarlar.js` içine yaz,
    commit'le. `service_role` / secret anahtarını asla yazma.
+
+### Uygun değil, başvurulanlar ve arşiv
+
+- Kartlardaki **Uygun değil** düğmesi ilanı "Uygun değil" sekmesine, **Başvurdum** ise "Başvurduklarım" sekmesine
+  taşır. Bu sekmeler "Tümü" görünümünde gizlidir; arama yapınca ya da sekmesi seçilince görünür. **Geri al** ilanı
+  eski yerine döndürür. Bu işaretler `supabase/002_uygunsuz.sql` çalıştırılmış olmasını gerektirir.
+- **Başvurdum** formu sonuç tarihini kendisi doldurur: ilan metninde sınav/sonuç tarihi yazıyorsa o (`sonucTarihi`
+  analiz alanı, yalnız yeni okunan ilanlarda), yoksa ilanın son başvuru tarihi.
+- `docs/arsiv.html` veritabanındaki bütün ilgili ilanları (süresi dolanlar ve kaynak sitelerden kalkanlar dahil)
+  iki profil için aranabilir listeler. Günlük taramada yeniden yazılır; taramadan bağımsız üretmek için
+  `python scraper.py --arsiv`.

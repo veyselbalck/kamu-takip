@@ -11,7 +11,7 @@ create table if not exists public.basvurular (
   basvuru_tarihi    date not null default current_date,
   sonuc_tarihi      date,                                   -- beklenen sonuç / sınav / mülakat tarihi
   durum             text not null default 'bekliyor'
-                    check (durum in ('bekliyor', 'surecte', 'olumlu', 'olumsuz', 'vazgecildi')),
+                    check (durum in ('bekliyor', 'surecte', 'olumlu', 'olumsuz', 'vazgecildi', 'uygunsuz')),
   sonuclandi_tarihi date,                                   -- olumlu/olumsuz işaretlendiği gün
   notlar            text check (char_length(notlar) <= 4000),
   created_at        timestamptz not null default now(),

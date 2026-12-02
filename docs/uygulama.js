@@ -88,7 +88,8 @@
     '.kamu-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);',
     ' padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}',
     '@media (max-width:640px){.basv-dlg form{grid-template-columns:1fr}.kim{display:none}.basv-ust .btn{flex:1;justify-content:center}}',
-    '@media print{.hesap,.basv-btn,.hatirlat,.basv .actions{display:none!important}}'
+    '.basv-dugmeler{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}',
+    '@media print{.hesap,.basv-dugmeler,.hatirlat,.basv .actions{display:none!important}}'
   ].join('\n');
   (function () { var s = document.createElement('style'); s.id = 'kamu-uygulama-css'; s.textContent = CSS; document.head.appendChild(s); })();
 
@@ -126,6 +127,7 @@
     return Math.round((a - b) / 864e5);
   }
   function toast(m) {
+    [].forEach.call(document.querySelectorAll('.kamu-toast'), function (x) { x.remove(); });
     var t = document.createElement('div'); t.className = 'kamu-toast'; t.setAttribute('role', 'status'); t.textContent = m;
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200);
   }
@@ -203,7 +205,9 @@
       if (r.status === 401) { cikis('sure'); throw new Error('Oturum süresi doldu.'); }
       return r.text().then(function (s) {
         var j = null; try { j = s ? JSON.parse(s) : null; } catch (e) {}
-        if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('Sunucu hatası (' + r.status + ')'));
+        var m = (j && (j.message || j.hint)) || ('Sunucu hatası (' + r.status + ')');
+        if (/durum_check/.test(m)) m = 'veritabanı güncellemesi gerekiyor: supabase/002_uygunsuz.sql dosyasını Supabase SQL Editor’da çalıştırın.';
+        if (!r.ok) throw new Error(m);
         return j;
       });
     });
@@ -215,7 +219,8 @@
     surecte:    { ad: 'Sınav / mülakat aşamasında', ton: 'brand', acik: true },
     olumlu:     { ad: 'Olumlu', ton: 'ok' },
     olumsuz:    { ad: 'Olumsuz', ton: 'bad' },
-    vazgecildi: { ad: 'Vazgeçildi', ton: 'muted' }
+    vazgecildi: { ad: 'Vazgeçildi', ton: 'muted' },
+    uygunsuz:   { ad: 'Başvurulamaz / uygun değil', ton: 'muted', disarida: true }
   };
   function acikMi(k) { return !!(DURUM[k.durum] || DURUM.bekliyor).acik; }
   var kayitlar = null, yukleniyor = null;
@@ -229,7 +234,7 @@
   }
   function kaydetKayit(id, v) {
     var once = id && kayitlar ? kayitlar.filter(function (k) { return k.id === id; })[0] : null;
-    if (DURUM[v.durum] && !DURUM[v.durum].acik && v.durum !== 'vazgecildi') {
+    if (v.durum === 'olumlu' || v.durum === 'olumsuz') {
       if (!(once && once.sonuclandi_tarihi && once.durum === v.durum)) v.sonuclandi_tarihi = bugunISO();
     } else if (v.durum) {
       v.sonuclandi_tarihi = null;
@@ -313,7 +318,8 @@
       '<label class="alan tam">Pozisyon / ilan başlığı<input name="pozisyon" maxlength="500" value="' + esc(v.pozisyon) + '" placeholder="ör. Sözleşmeli bilişim personeli"></label>' +
       '<label class="alan tam">İlan bağlantısı<input name="ilan_link" type="url" maxlength="2000" value="' + esc(v.ilan_link) + '" placeholder="https://"></label>' +
       '<label class="alan">Başvuru tarihi<input name="basvuru_tarihi" type="date" required value="' + esc(v.basvuru_tarihi || bugunISO()) + '"></label>' +
-      '<label class="alan">Sonuç / sınav tarihi<input name="sonuc_tarihi" type="date" value="' + esc(v.sonuc_tarihi) + '"></label>' +
+      '<label class="alan">Sonuç / sınav tarihi<input name="sonuc_tarihi" type="date" value="' + esc(v.sonuc_tarihi) + '">' +
+      (v._ipucu ? '<small>' + esc(v._ipucu) + '</small>' : '') + '</label>' +
       '<label class="alan tam">Durum<select name="durum">' + secenek + '</select>' +
       '<small>Sonuç tarihinden 3 gün önce her sayfada hatırlatılırsın; takvime ekleyerek telefon bildirimi de alabilirsin.</small></label>' +
       '<label class="alan tam">Not<textarea name="notlar" maxlength="4000" placeholder="ör. Mülakat Ankara’da, evraklar e-Devlet’ten yüklendi">' + esc(v.notlar) + '</textarea></label>' +
@@ -369,6 +375,11 @@
       a.innerHTML = ik('liste') + 'Başvurularım';
       nav.appendChild(a);
     }
+    if (!nav.querySelector('a[href="arsiv.html"]')) {
+      var ar = document.createElement('a'); ar.href = 'arsiv.html';
+      ar.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Arşiv';
+      nav.insertBefore(ar, a);
+    }
     return a;
   }
   function rozetCiz() {
@@ -399,35 +410,115 @@
     var s = c.querySelector('.kurum span');
     return s ? s.textContent.replace(/\s*·\s*\d+\s*kadro\s*$/i, '').trim() : '';
   }
+  function tamUrl(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }
+  function kartLinkleri(c) {
+    var t = c.querySelector('a.ttl'), l = (c.getAttribute('data-linkler') || '').split(/\s+/).filter(Boolean).map(tamUrl);
+    if (t) l.unshift(t.href);
+    return l;
+  }
+  function kartKaydi(c) {
+    var l = kartLinkleri(c);
+    return (kayitlar || []).filter(function (k) { return k.ilan_link && l.indexOf(tamUrl(k.ilan_link)) > -1; })[0] || null;
+  }
+  // Sonuç tarihi: ilan metninden okunduysa o; yoksa son başvuru tarihi (kullanıcı isteği).
+  function kartTarihi(c) {
+    var s = c.getAttribute('data-sonuc');
+    if (s) return { t: s, ipucu: 'Sınav/sonuç tarihi ilan metninden alındı; değişirse güncelle.' };
+    s = c.getAttribute('data-son');
+    if (!s) {
+      var sm = c.querySelector('.due small'), m = sm && sm.textContent.match(/(\d{2})\.(\d{2})\.(\d{4})/);
+      if (m) s = m[3] + '-' + m[2] + '-' + m[1];
+    }
+    return s ? { t: s, ipucu: 'İlanda sonuç tarihi yazmadığı için son başvuru tarihi yazıldı; sonuç günü belli olunca güncelle.' } : null;
+  }
+  function kartVerisi(c, ttl, durum) {
+    return { kurum: kartKurum(c) || ttl.textContent.trim(), pozisyon: ttl.textContent.trim(), ilan_link: ttl.href,
+      basvuru_tarihi: bugunISO(), durum: durum };
+  }
+
+  // İşaretlenen kartlar için ayrı bölümler: "Tümü"nde gizli (data-arsiv), aramada ve kendi sekmesinde görünür.
+  var BOLUMLER = {
+    basvurulan: { id: 'k-basvurulan', ad: 'Başvurduklarım', ikon: 'tik',
+      not: 'Başvurdum dediğin ilanlar. Sonuç takibi Başvurularım sayfasında.' },
+    uygunsuz: { id: 'k-uygunsuz', ad: 'Uygun değil', ikon: 'carpi',
+      not: 'Başvuramayacağın ya da ilgilenmediğin ilanlar. “Geri al” ile eski yerine döner.' }
+  };
+  function bolumHazirla(b) {
+    var s = document.getElementById(b.id); if (s) return s;
+    var secler = document.querySelectorAll('[data-sec]'); if (!secler.length) return null;
+    var son = secler[secler.length - 1];
+    s = document.createElement('section');
+    s.className = 'sec'; s.id = b.id; s.setAttribute('data-sec', ''); s.setAttribute('data-arsiv', '');
+    s.innerHTML = '<div class="sec-h"><h2>' + ik(b.ikon) + esc(b.ad) + '</h2><span class="count">0</span></div><p class="note">' + esc(b.not) + '</p>';
+    son.parentNode.insertBefore(s, son.nextSibling);
+    var toc = document.querySelector('.toc');
+    if (toc) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('data-sec-btn', b.id); d.setAttribute('aria-pressed', 'false');
+      d.innerHTML = esc(b.ad) + ' <span class="n"></span>';
+      toc.appendChild(d);
+    }
+    return s;
+  }
+  function dugmeleriCiz(c, kutu, k) {
+    if (!k) {
+      kutu.innerHTML = '<button type="button" class="btn sade" data-is="basvur" title="Bu ilana başvurduğunu kaydet">' + ik('arti') + 'Başvurdum</button>' +
+        '<button type="button" class="btn sade" data-is="uygunsuz" title="Başvuramıyorsun ya da ilgilenmiyorsun: ayrı bölüme taşınır">' + ik('carpi') + 'Uygun değil</button>';
+    } else if (k.durum === 'uygunsuz') {
+      kutu.innerHTML = '<span class="durum muted" style="margin:0">Uygun değil' + (k.notlar ? ': ' + esc(k.notlar) : '') + '</span>' +
+        '<button type="button" class="btn sade" data-is="geri">' + ik('geri') + 'Geri al</button>';
+    } else {
+      var d = DURUM[k.durum] || DURUM.bekliyor;
+      kutu.innerHTML = '<button type="button" class="btn on" data-is="git" title="Başvurularım sayfasında aç">' + ik('tik') +
+        (d.acik ? 'Başvuruldu · ' + trTarih(k.basvuru_tarihi) : esc(d.ad)) + '</button>';
+    }
+  }
+  function kartIslem(c, ttl, is, b) {
+    var k = kartKaydi(c);
+    if (is === 'git' && k) { location.href = 'basvurular.html#b-' + k.id; return; }
+    if (is === 'basvur') {
+      var v = kartVerisi(c, ttl, 'bekliyor'), t = kartTarihi(c);
+      if (t) { v.sonuc_tarihi = t.t; v._ipucu = t.ipucu; }
+      formAc(v);
+      return;
+    }
+    if (b) b.disabled = true;
+    var is_ = is === 'uygunsuz' ? kaydetKayit(null, kartVerisi(c, ttl, 'uygunsuz'))
+      : is === 'geri' && k ? silKayit(k.id) : null;
+    if (!is_) return;
+    is_.then(function () {
+      toast(is === 'uygunsuz' ? '“Uygun değil” bölümüne taşındı. Aramada ya da sekmesinde yine görünür.' : 'İlan eski yerine döndü.');
+    }, function (err) { if (b) b.disabled = false; toast('Kaydedilemedi: ' + err.message); });
+  }
   function kartDugmeleri() {
-    [].forEach.call(document.querySelectorAll('article.card:not(.basv)'), function (c) {
+    var kartlar = [].slice.call(document.querySelectorAll('article.card:not(.basv)'));
+    if (!kartlar.length) return;
+    var arac = !!document.getElementById('q');
+    var hedefB = arac ? bolumHazirla(BOLUMLER.basvurulan) : null, hedefU = arac ? bolumHazirla(BOLUMLER.uygunsuz) : null;
+    kartlar.forEach(function (c) {
       var act = c.querySelector('.actions'), ttl = c.querySelector('a.ttl');
       if (!act || !ttl) return;
-      var b = act.querySelector('.basv-btn');
-      if (!b) {
-        b = document.createElement('button'); b.type = 'button'; b.className = 'btn basv-btn';
-        act.insertBefore(b, act.children[1] || null);
-        b.addEventListener('click', function () {
-          var k = kartKaydi(ttl.href);
-          if (k) { location.href = 'basvurular.html#b-' + k.id; return; }
-          formAc({ kurum: kartKurum(c), pozisyon: ttl.textContent.trim(), ilan_link: ttl.href, basvuru_tarihi: bugunISO(), durum: 'bekliyor' });
+      if (!c._ev) c._ev = c.parentNode;
+      var kutu = act.querySelector('.basv-dugmeler');
+      if (!kutu) {
+        kutu = document.createElement('span'); kutu.className = 'basv-dugmeler';
+        act.insertBefore(kutu, act.children[1] || null);
+        kutu.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-is]'); if (b) kartIslem(c, ttl, b.getAttribute('data-is'), b);
         });
       }
-      var k = kartKaydi(ttl.href);
-      if (k) {
-        var d = DURUM[k.durum] || DURUM.bekliyor;
-        b.className = 'btn basv-btn on';
-        b.innerHTML = ik('tik') + (d.acik ? 'Başvuruldu · ' + trTarih(k.basvuru_tarihi) : d.ad);
-        b.title = 'Başvurularım sayfasında aç';
-      } else {
-        b.className = 'btn basv-btn sade';
-        b.innerHTML = ik('arti') + 'Başvurdum';
-        b.title = 'Bu ilana başvurduğunu kaydet';
+      var k = kayitlar ? kartKaydi(c) : null;
+      dugmeleriCiz(c, kutu, k);
+      var hedef = !k ? c._ev : (k.durum === 'uygunsuz' ? hedefU : hedefB) || c._ev;
+      if (hedef && c.parentNode !== hedef) hedef.appendChild(c);
+    });
+    [].forEach.call(document.querySelectorAll('[data-sec]'), function (s) {
+      var bos = s.querySelector(':scope > .js-bos'), var_ = !!s.querySelector('.card');
+      if (var_ && bos) bos.remove();
+      if (!var_ && !bos && !s.querySelector(':scope > .empty')) {
+        bos = document.createElement('p'); bos.className = 'empty js-bos'; bos.textContent = 'Bu bölümde ilan yok.'; s.appendChild(bos);
       }
     });
-  }
-  function kartKaydi(link) {
-    return (kayitlar || []).filter(function (k) { return k.ilan_link && k.ilan_link === link; })[0] || null;
+    document.dispatchEvent(new Event('kamu:yenile'));
   }
 
   /* ---------- Başvurularım sayfası ---------- */
@@ -444,7 +535,11 @@
     var baslik = k.ilan_link
       ? '<a class="ttl" href="' + esc(k.ilan_link) + '" target="_blank" rel="noopener">' + esc(k.kurum) + '</a>'
       : '<span class="ttl">' + esc(k.kurum) + '</span>';
-    var dugmeler = acik
+    var disarida = !!d.disarida;
+    if (disarida) due = '<div class="due" data-urg="none"><b>İşaretlendi: ' + trTarih(k.basvuru_tarihi) + '</b></div>';
+    var dugmeler = disarida
+      ? '<button type="button" class="btn kucuk sade" data-is="sil-geri">' + ik('geri') + 'Geri al (rapora dönsün)</button>'
+      : acik
       ? '<button type="button" class="btn kucuk iyi" data-is="olumlu">' + ik('tik') + 'Olumlu</button>' +
         '<button type="button" class="btn kucuk kotu" data-is="olumsuz">' + ik('carpi') + 'Olumsuz</button>' +
         (k.sonuc_tarihi
@@ -455,13 +550,13 @@
     return '<article class="card basv" id="b-' + esc(k.id) + '" data-urg="' + (acik ? aciliyet(g) : 'none') + '">' +
       '<div class="top"><div class="main"><span class="durum ' + d.ton + '">' + esc(d.ad) + '</span>' + baslik +
       (k.pozisyon ? '<div class="kurum"><span>' + esc(k.pozisyon) + '</span></div>' : '') + '</div>' + due + '</div>' +
-      '<dl class="facts"><div><dt>Başvuru tarihi</dt><dd>' + trTarih(k.basvuru_tarihi) + '</dd></div>' +
+      (disarida ? '' : '<dl class="facts"><div><dt>Başvuru tarihi</dt><dd>' + trTarih(k.basvuru_tarihi) + '</dd></div>' +
       '<div><dt>Sonuç / sınav tarihi</dt><dd>' + (k.sonuc_tarihi ? trTarih(k.sonuc_tarihi) : 'Girilmedi') + '</dd></div>' +
-      (k.sonuclandi_tarihi ? '<div><dt>Sonuçlandığı gün</dt><dd>' + trTarih(k.sonuclandi_tarihi) + '</dd></div>' : '') + '</dl>' +
+      (k.sonuclandi_tarihi ? '<div><dt>Sonuçlandığı gün</dt><dd>' + trTarih(k.sonuclandi_tarihi) + '</dd></div>' : '') + '</dl>') +
       (k.notlar ? '<p class="sum">' + esc(k.notlar).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div class="actions">' + dugmeler +
-      '<button type="button" class="btn kucuk sade" data-is="duzenle">' + ik('kalem') + 'Düzenle</button>' +
-      '<button type="button" class="btn kucuk sade" data-is="sil" aria-label="Sil">' + ik('cop') + 'Sil</button></div></article>';
+      '<button type="button" class="btn kucuk sade" data-is="duzenle">' + ik('kalem') + (disarida ? 'Neden ekle / düzenle' : 'Düzenle') + '</button>' +
+      (disarida ? '' : '<button type="button" class="btn kucuk sade" data-is="sil" aria-label="Sil">' + ik('cop') + 'Sil</button>') + '</div></article>';
   }
   function bolumHtml(id, baslik, liste, bos) {
     return '<section class="sec" id="' + id + '"><div class="sec-h"><h2>' + baslik + '</h2><span class="count">' + liste.length + '</span></div>' +
@@ -473,18 +568,23 @@
       var x = a.sonuc_tarihi || '9999', y = b.sonuc_tarihi || '9999';
       return x < y ? -1 : x > y ? 1 : (a.basvuru_tarihi < b.basvuru_tarihi ? 1 : -1);
     });
-    var biten = kayitlar.filter(function (k) { return !acikMi(k); }).sort(function (a, b) {
+    var disari = kayitlar.filter(function (k) { return k.durum === 'uygunsuz'; }).sort(function (a, b) {
+      return (a.created_at || '') < (b.created_at || '') ? 1 : -1;
+    });
+    var biten = kayitlar.filter(function (k) { return !acikMi(k) && k.durum !== 'uygunsuz'; }).sort(function (a, b) {
       var x = a.sonuclandi_tarihi || a.updated_at || '', y = b.sonuclandi_tarihi || b.updated_at || '';
       return x < y ? 1 : x > y ? -1 : 0;
     });
     var say = function (d) { return kayitlar.filter(function (k) { return k.durum === d; }).length; };
     kok.innerHTML = '<div class="basv-ust"><ul class="runstats">' +
-      '<li><b>' + kayitlar.length + '</b> başvuru</li><li><b>' + acik.length + '</b> sonuç bekliyor</li>' +
+      '<li><b>' + (kayitlar.length - disari.length) + '</b> başvuru</li><li><b>' + acik.length + '</b> sonuç bekliyor</li>' +
       '<li class="ok"><b>' + say('olumlu') + '</b> olumlu</li><li class="bad"><b>' + say('olumsuz') + '</b> olumsuz</li></ul>' +
       '<button type="button" class="btn dolu" id="yeni-basvuru">' + ik('arti') + 'Yeni başvuru</button></div>' +
       bolumHtml('bekleyen', 'Sonuç bekleyenler', acik,
         'Bekleyen başvurun yok. Rapordaki ilan kartlarında “Başvurdum” düğmesine bas ya da “Yeni başvuru” ile elle ekle (ör. İETT, Adli Tıp).') +
-      bolumHtml('sonuclanan', 'Sonuçlananlar', biten, 'Henüz sonuçlanan başvuru yok. Sonuç gelince kartta “Olumlu” ya da “Olumsuz”a bas.');
+      bolumHtml('sonuclanan', 'Sonuçlananlar', biten, 'Henüz sonuçlanan başvuru yok. Sonuç gelince kartta “Olumlu” ya da “Olumsuz”a bas.') +
+      bolumHtml('uygun-degil', 'Başvurulamayanlar / uygun değil', disari,
+        'Rapordaki kartlarda “Uygun değil”e bastığın ilanlar burada listelenir; ilan kaybolmaz, arşivde ve aramada da görünür.');
   }
   function sayfaBagla() {
     var kok = document.getElementById('basvuru-app'); if (!kok || kok.dataset.bagli) return;
@@ -497,6 +597,11 @@
       var is = b.getAttribute('data-is');
       if (is === 'duzenle') { formAc(k); return; }
       if (is === 'ics') { takvimIndir(k); return; }
+      if (is === 'sil-geri') {
+        b.disabled = true;
+        silKayit(id).then(function () { toast('İşaret kaldırıldı; ilan rapordaki yerine döndü.'); }, function (err) { b.disabled = false; toast('Kaydedilemedi: ' + err.message); });
+        return;
+      }
       if (is === 'sil') {
         if (!confirm('“' + k.kurum + '” başvurusu silinsin mi? Bu geri alınamaz.')) return;
         b.disabled = true;
@@ -548,6 +653,10 @@
     var sekme = sekmeCiz(), nav = sekme && sekme.parentNode, on = nav && nav.querySelector('a.on');
     if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 8;
     if (BASV) sayfaBagla();
+    if (dosya === 'arsiv.html') {         // arşivde kullanıcının kendi profil bölümü açılır
+      var benim = (KUL[oturum.kadi] || {}).rapor === 'onlisans.html' ? 'arsiv-b' : 'arsiv-v';
+      document.dispatchEvent(new CustomEvent('kamu:sekme', { detail: benim }));
+    }
     yukle().then(function () { degisti(); if (BASV) hedefeKaydir(); }, function (err) {
       kartDugmeleri();
       if (kok) {

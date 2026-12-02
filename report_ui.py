@@ -183,6 +183,10 @@ p.note{max-width:62ch}
 .warn{display:flex;gap:8px;background:var(--warn-soft);color:var(--warn);padding:8px 12px;border-radius:10px;font-size:13.5px;margin-top:10px}
 .warn .ic{margin-top:3px}
 .card p.sum{margin:10px 0 0;font-size:15px;line-height:1.6;max-width:72ch}
+.card.mini{padding:14px 18px 12px}
+.card.mini .ttl{font-size:16px}
+.card.mini p.sum{font-size:14px;color:var(--muted);margin-top:8px}
+.card.mini .actions{margin-top:10px}
 details.ev{margin-top:8px;font-size:13px;color:var(--muted)}
 details.ev summary{cursor:pointer;display:inline-block;color:var(--muted);font-weight:600}
 details.ev blockquote{margin:6px 0 0;padding:4px 12px;border-left:2px solid var(--line);font-style:italic;max-width:72ch}
@@ -269,42 +273,51 @@ SCRIPT = """
   if(tb)tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);store('tema',n);paint()});
   paint();
 
-  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),
-      secs=[].slice.call(document.querySelectorAll('[data-sec]')),shown=document.getElementById('shown'),
-      chips=[].slice.call(document.querySelectorAll('.chip')),mode='all',sel='all',
-      tabs=[].slice.call(document.querySelectorAll('[data-sec-btn]')),
-      listed=cards.filter(function(c){return c.closest('[data-sec]')});
-  function inSel(c){var s=c.closest('[data-sec]');return !!s&&(sel==='all'||s.id===sel)}
+  // data-arsiv bölümleri (başvurulanlar, uygun olmayanlar): "Tümü"nde gizli; arama yapılınca ya da sekmesi seçilince görünür.
+  // Bölümler sonradan eklenebilir: 'kamu:yenile' olayı kartları ve sekmeleri yeniden tarar.
+  var q=document.getElementById('q'),shown=document.getElementById('shown'),toc=document.querySelector('.toc'),
+      chips=[].slice.call(document.querySelectorAll('.chip')),mode='all',sel='all',cards,secs,tabs,listed;
+  function scan(){cards=[].slice.call(document.querySelectorAll('.card:not(.basv)'));
+    secs=[].slice.call(document.querySelectorAll('[data-sec]'));tabs=[].slice.call(document.querySelectorAll('[data-sec-btn]'));
+    listed=cards.filter(function(c){return c.closest('[data-sec]')})}
   function norm(s){return (s||'').toLocaleLowerCase('tr')}
+  function qv(){return norm(q&&q.value.trim())}
+  function arsiv(s){return s.hasAttribute('data-arsiv')}
+  function inSel(c){var s=c.closest('[data-sec]');if(!s)return false;
+    return sel==='all'?(!arsiv(s)||!!qv()):s.id===sel}
   function match(c,m){
     var d=c.getAttribute('data-days'),days=d===''||d===null?null:+d;
     if(m==='new')return c.getAttribute('data-new')==='1';
     if(m==='fit')return c.getAttribute('data-fit')==='1';
     if(m==='soon')return days!==null&&days<=7;
     if(m==='warn')return c.getAttribute('data-warn')==='1';
+    if(m==='aktif')return c.getAttribute('data-aktif')!=='0';
+    if(m==='bitti')return c.getAttribute('data-aktif')==='0';
     return true}
-  function ok(c){
+  function ok(c,t){
     if(!match(c,mode))return false;
-    var t=norm(q&&q.value.trim());
-    return !t||c.getAttribute('data-q').indexOf(t)>-1}
-  function chipCounts(){chips.forEach(function(b){var n=b.querySelector('.n'),m=b.getAttribute('data-mode');
-    if(n)n.textContent=listed.filter(function(c){return inSel(c)&&match(c,m)}).length})}
-  tabs.forEach(function(b){var id=b.getAttribute('data-sec-btn'),n=b.querySelector('.n');
-    if(n)n.textContent=listed.filter(function(c){var s=c.closest('[data-sec]');return id==='all'||s.id===id}).length});
+    return !t||(c.getAttribute('data-q')||'').indexOf(t)>-1}
+  function counts(){
+    chips.forEach(function(b){var n=b.querySelector('.n'),m=b.getAttribute('data-mode');
+      if(n)n.textContent=listed.filter(function(c){return inSel(c)&&match(c,m)}).length});
+    tabs.forEach(function(b){var id=b.getAttribute('data-sec-btn'),n=b.querySelector('.n');
+      if(n)n.textContent=listed.filter(function(c){var s=c.closest('[data-sec]');return id==='all'?!arsiv(s):s.id===id}).length})}
   function apply(){
-    var n=0,total=0,active=mode!=='all'||(q&&q.value.trim());
-    cards.forEach(function(c){var v=ok(c);c.classList.toggle('hide',!v);
+    var n=0,total=0,t=qv(),active=mode!=='all'||!!t;
+    cards.forEach(function(c){var v=ok(c,t);c.classList.toggle('hide',!v);
       if(inSel(c)){total++;if(v)n++}});
     secs.forEach(function(s){
-      var all=s.querySelectorAll('.card').length,pick=sel==='all'||s.id===sel;
+      var all=s.querySelectorAll('.card').length,pick=sel==='all'?(!arsiv(s)||!!t):s.id===sel;
       var vis=s.querySelectorAll('.card:not(.hide)').length,k=s.querySelector('.count');
-      if(k&&all)k.textContent=active?vis+' / '+all:all;
-      s.classList.toggle('hide',!pick||(all>0&&active&&!vis))});
-    chipCounts();
+      if(k)k.textContent=active&&all?vis+' / '+all:all;
+      s.classList.toggle('hide',!pick||(all>0&&active&&!vis)||(sel==='all'&&arsiv(s)&&!vis))});
+    counts();
     if(shown)shown.textContent=active?n+' / '+total+' ilan':total+' ilan'}
-  tabs.forEach(function(b){b.addEventListener('click',function(){
-    sel=b.getAttribute('data-sec-btn');
-    tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply()})});
+  function pick(id){sel=id;tabs.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-sec-btn')===id?'true':'false')});apply()}
+  if(toc)toc.addEventListener('click',function(e){var b=e.target.closest('[data-sec-btn]');if(b)pick(b.getAttribute('data-sec-btn'))});
+  document.addEventListener('kamu:yenile',function(){scan();apply()});
+  document.addEventListener('kamu:sekme',function(e){if(document.querySelector('[data-sec-btn="'+e.detail+'"]'))pick(e.detail)});
+  scan();
   if(q)q.addEventListener('input',apply);
   chips.forEach(function(b){b.addEventListener('click',function(){
     mode=b.getAttribute('data-mode');
@@ -351,14 +364,17 @@ _CHIPS = (("all", "Tümü"), ("fit", "Güçlü uyum"), ("new", "Bugün eklenen")
           ("soon", "7 gün içinde bitenler"), ("warn", "Dikkat gerekenler"))
 
 
-def toolbar(sections):
+ARSIV_CHIPS = (("all", "Tümü"), ("aktif", "Başvurusu süren"), ("bitti", "Süresi dolan"))
+
+
+def toolbar(sections, chips_=_CHIPS):
     """Bölüm sekmeleri (sayfa kaymaz, yalnız seçilen bölüm görünür) + arama ve filtre çubuğu. sections: [(id, etiket)]."""
     toc = ('<button type="button" data-sec-btn="all" aria-pressed="true">Tümü <span class="n"></span></button>'
            + "".join(f'<button type="button" data-sec-btn="{esc(i)}" aria-pressed="false">{esc(t)} <span class="n"></span></button>'
                      for i, t in sections))
     chips = "".join(
         f'<button class="chip" data-mode="{m}" aria-pressed="{"true" if m == "all" else "false"}">{l} <span class="n"></span></button>'
-        for m, l in _CHIPS)
+        for m, l in chips_)
     return ('<div class="toolbar" role="search">'
             + (f'<div class="toc" role="group" aria-label="Bölüm">{toc}</div>' if len(sections) > 1 else "")
             + '<div class="search">' + ic("search")
@@ -378,12 +394,13 @@ APP_SCRIPTS = '<script src="ayarlar.js"></script><script src="uygulama.js"></scr
 
 
 def page(title, body, active="index", hero="", updated=""):
-    """Tam sayfa kabuğu. active: index | onlisans | debug | basvuru | giris."""
+    """Tam sayfa kabuğu. active: index | onlisans | debug | arsiv | basvuru | giris."""
     def tab(href, key, label):
         return f'<a href="{href}"{" class=on aria-current=page" if active == key else ""}>{label}</a>'
     tabs = tab("index.html", "index", f'{ic("target")}Ana rapor') + tab("onlisans.html", "onlisans", f'{ic("access")}Önlisans &amp; Engelli')
     if active == "debug":
         tabs += tab("debug.html", "debug", f'{ic("wrench")}Tanı')
+    tabs += tab("arsiv.html", "arsiv", f'{ic("search")}Arşiv')
     tabs += tab("basvurular.html", "basvuru", f'{ic("check")}Başvurularım')
     if active == "giris":
         tabs = ""

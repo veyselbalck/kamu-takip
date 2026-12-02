@@ -2284,6 +2284,7 @@ SEMA = """{
   "kadroSayisi": number | null,
   "basvuruBaslangic": string | null,
   "basvuruBitis": string | null,
+  "sonucTarihi": "sınavın / mülakatın yapılacağı ya da sonuçların açıklanacağı ilk tarih (gg.aa.yyyy), metinde yazmıyorsa null",
   "degerlendirmeSekli": "örn: %100 KPSS | KPSS + sözlü mülakat | KPSS + yazılı sınav | belirtilmemiş",
     "kpssDurumu": "Zorunlu" | "Tercih sebebi" | "Aranmıyor" | "Belirtilmemiş",
   "kpssTuru": "örn: KPSS-P3 en az 70 puan | belirtilmemiş",
@@ -2394,6 +2395,7 @@ AKADEMIK_SEMA = """{
   "kadroSayisi": number | null,
   "basvuruBaslangic": string | null,
   "basvuruBitis": string | null,
+  "sonucTarihi": "sınavın / mülakatın yapılacağı ya da sonuçların açıklanacağı ilk tarih (gg.aa.yyyy), metinde yazmıyorsa null",
   "alesSarti": "örn: SAY 70 | Muaf | Belirtilmemiş",
   "yabanciDilSarti": "örn: YDS/e-YDS/YÖKDİL en az 50 | Muaf | Belirtilmemiş",
   "lisansustuSarti": "örn: Bilgisayar Mühendisliği ABD'de tezli yüksek lisans yapıyor olmak | Yok | Belirtilmemiş",
@@ -2461,6 +2463,7 @@ SEMA2 = """{
   "engelliBilgi": "engelli kadro sayısı, engel derecesi/grubu (örn. %40 ve üzeri, işitme) ve EKPSS şartı; yoksa Yok",
   "basvuruBaslangic": string | null,
   "basvuruBitis": string | null,
+  "sonucTarihi": "sınavın / mülakatın yapılacağı ya da sonuçların açıklanacağı ilk tarih (gg.aa.yyyy), metinde yazmıyorsa null",
   "degerlendirmeSekli": "örn: %100 KPSS | EKPSS | KPSS + sözlü mülakat | kura | belirtilmemiş",
   "kpssDurumu": "Zorunlu" | "Tercih sebebi" | "Aranmıyor" | "Belirtilmemiş",
   "kpssTuru": "örn: KPSS-B grubu en az 60 puan | EKPSS | belirtilmemiş",
@@ -2743,7 +2746,7 @@ def card_html(a):
         sart_html = (f"<div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>"
                      f"<div><dt>Ek sınav</dt><dd>{E(ek_sinav)}</dd></div>"
                      f"<div><dt>İkamet</dt><dd{ikamet_cls}>{E(ikamet)}</dd></div>")
-    return f"""<article class="card" data-urg="{urg}" data-days="{gun}" data-new="{1 if a.get('_yeni') else 0}" data-warn="{1 if uyarilar else 0}" data-fit="{1 if guclu else 0}" data-kurum="{E(a.get('kurum'))}" data-q="{E(arama)}">
+    return f"""<article class="card" data-urg="{urg}" data-days="{gun}" data-new="{1 if a.get('_yeni') else 0}" data-warn="{1 if uyarilar else 0}" data-fit="{1 if guclu else 0}" data-kurum="{E(a.get('kurum'))}" {_kart_tarih_verisi(a)} data-q="{E(arama)}">
   <div class="top">
     <div class="main">{flags_html}<a class="ttl" href="{link}" target="_blank" rel="noopener">{E(baslik)}</a>
     <div class="kurum">{I("building")}<span>{E(a.get('kurum'))}{kadro}</span></div>
@@ -3064,6 +3067,128 @@ def build_report2(gruplar, dolmus, elle, bekleyen, groq_notu, run_metrics=None):
         "Önlisans ve Engelli Kadro İlanları", govde, "onlisans",
         report_ui.hero(f'{E(PROFIL2["name"])}: {E(PROFIL2["education"])}', _ozet_satiri(zaman, toplam, yeni, acil),
                        E(bekle or groq_notu).lstrip("— ").strip()), zaman)
+
+
+def _kart_tarih_verisi(a):
+    """Kartın veri öznitelikleri: son başvuru, (biliniyorsa) sonuç/sınav tarihi ve aynı ilanın bütün bağlantıları.
+    docs/uygulama.js "Başvurdum" formunu bunlarla doldurur ve kartı kayıtlı başvuruyla eşleştirir."""
+    son = a.get("_bitis")
+    sonuc = tarih_ayrisir(a.get("sonucTarihi"))
+    linkler = [a.get("link")] + [l for _, l in (a.get("_digerleri") or [])]
+    return (f'data-son="{son.isoformat() if son else ""}" data-sonuc="{sonuc.isoformat() if sonuc else ""}" '
+            f'data-linkler="{E(" ".join(l for l in linkler if l))}"')
+
+
+def arsiv_ilanlari(ads, bugun_tarih=None):
+    """Veritabanında ilgili bulunmuş bütün ilanlar: aktif, süresi dolan ve kaynaktan kalkanlar (hiçbiri kaybolmaz).
+    İki profil ayrı döner; aynı ilanın kopyaları birleştirilir; son başvuru tarihi en yeni olan önde."""
+    v, b = [], []
+    for key, k in ads.items():
+        temel = {"link": k.get("url_gercek") or key, "_kaynak": k.get("kaynak"), "_baslik": k.get("baslik"),
+                 "_ilk": k.get("first_seen"), "_son_gorulme": k.get("last_seen"),
+                 "_imza": imza(k.get("metin") or k.get("p2metin"))}
+        an, _ = dogrula(k.get("analiz"), k.get("baslik", ""))
+        if an and an.get("kategori") in ("BOLUM", "TUM_LISANS", "ARS_GOR"):
+            a = dict(an)
+            a.update(temel)
+            a["_bitis"] = tarih_ayrisir(an.get("basvuruBitis"))
+            a["_il"] = il_bul(an.get("gorevYeri"), an.get("kurum"), k.get("baslik"), an.get("pozisyon"),
+                              (k.get("metin") or "")[:800])
+            v.append(a)
+        an2 = (k.get("p2") or {}).get("analiz")
+        if an2 and an2.get("kategori") in ("ENGELLI_KADRO", "ANESTEZI_SAGLIK", "ONLISANS"):
+            a = dict(an2)
+            a.update(temel)
+            a["_p2"] = True
+            a["_bitis"] = tarih_ayrisir(an2.get("basvuruBitis"))
+            a["_il"] = il_bul(an2.get("gorevYeri"), an2.get("kurum"), k.get("baslik"), an2.get("pozisyon"),
+                              (k.get("metin") or k.get("p2metin") or "")[:800])
+            b.append(a)
+    v = (birlestir([a for a in v if a["kategori"] != "ARS_GOR"], ("BOLUM", "TUM_LISANS"))
+         + birlestir([a for a in v if a["kategori"] == "ARS_GOR"], ("ARS_GOR",)))
+    b = birlestir(b, ("ENGELLI_KADRO", "ANESTEZI_SAGLIK", "ONLISANS"))
+    bugun_tarih = bugun_tarih or TR_NOW.date()
+
+    def sira(a):       # önce süresi en yakın biten aktifler, sonra tarihi belirsizler, en sonda yeni → eski süresi dolanlar
+        b_ = a.get("_bitis")
+        if b_ and b_ >= bugun_tarih:
+            return (0, b_.toordinal())
+        if not b_:
+            return (1, -(tarih_ayrisir(a.get("_ilk")) or datetime.date.min).toordinal())
+        return (2, -b_.toordinal())
+    return sorted(v, key=sira), sorted(b, key=sira)
+
+
+def arsiv_karti(a, bugun_tarih=None):
+    """Arşiv için sade kart (arama, işaretleme ve ilana gitme için yeterli bilgi)."""
+    I = report_ui.ic
+    bugun_tarih = bugun_tarih or TR_NOW.date()
+    bitis = a.get("_bitis")
+    if bitis and bitis >= bugun_tarih:
+        g = (bitis - bugun_tarih).days
+        aktif, urg = "1", ("today" if g <= 0 else "soon" if g <= 3 else "week" if g <= 7 else "later")
+        durum = f'{I("clock")} ' + ("Bugün son gün" if g <= 0 else f"{g} gün kaldı")
+    elif bitis:
+        aktif, urg, durum = "0", "none", f'{I("hourglass")} Süresi doldu'
+    else:
+        aktif, urg, durum = "", "none", f'{I("clock")} Son tarih belirtilmemiş'
+    due = (f'<div class="due" data-urg="{urg}"><b>{durum}</b>'
+           + (f'<small>Son: {bitis.strftime("%d.%m.%Y")}</small>' if bitis else "") + "</div>")
+    baslik = poz_adi(a) or a.get("_baslik")
+    il = a.get("_il") or ""
+    link = E(a.get("link"))
+    kadro = f' · {E(a["kadroSayisi"])} kadro' if a.get("kadroSayisi") else ""
+    ilk = tarih_ayrisir(a.get("_ilk"))
+    son_g = tarih_ayrisir(a.get("_son_gorulme"))
+    gorulme = ((f' · ilk görülme {ilk.strftime("%d.%m.%Y")}' if ilk else "")
+               + (f' · son görülme {son_g.strftime("%d.%m.%Y")}' if son_g and son_g != bugun_tarih else ""))
+    diger = ""
+    if a.get("_digerleri"):
+        diger = (f'<span class="note">{I("link")} Aynı ilan: '
+                 + " · ".join(f'<a href="{E(l)}" target="_blank" rel="noopener">{E(k)}</a>' for k, l in a["_digerleri"])
+                 + "</span>")
+    arama = _tr_kucuk(" ".join(str(x or "") for x in (baslik, a.get("kurum"), a.get("_kaynak"), a.get("kisaOzet"),
+                                                      a.get("kpssTuru"), a.get("ekSartlar"), il, a.get("engelliBilgi"))))
+    ozet = f'<p class="sum">{E(a.get("kisaOzet"))}</p>' if a.get("kisaOzet") else ""
+    return (f'<article class="card mini" data-urg="{urg}" data-days="" data-new="0" data-warn="0" data-fit="0" '
+            f'data-aktif="{aktif}" data-kurum="{E(a.get("kurum"))}" {_kart_tarih_verisi(a)} data-q="{E(arama)}">'
+            f'<div class="top"><div class="main"><a class="ttl" href="{link}" target="_blank" rel="noopener">{E(baslik)}</a>'
+            f'<div class="kurum">{I("building")}<span>{E(a.get("kurum"))}{kadro}</span></div>'
+            + (f'<div class="yer">{I("pin")}<b>{E(il)}</b></div>' if il else "")
+            + f'</div>{due}</div>{ozet}'
+            f'<div class="actions"><a class="btn" href="{link}" target="_blank" rel="noopener">İlana git {I("external")}</a>'
+            f'<span class="note">Kaynak: {E(a.get("_kaynak"))}{gorulme}</span>{diger}</div></article>')
+
+
+def build_arsiv(ads, bugun_tarih=None):
+    """docs/arsiv.html: iki profilin bütün ilgili ilanları, süresi dolanlar dahil; arama ve filtreyle."""
+    bugun_tarih = bugun_tarih or TR_NOW.date()
+    v, b = arsiv_ilanlari(ads, bugun_tarih)
+
+    def kartlar(items):
+        return "\n".join(arsiv_karti(a, bugun_tarih) for a in items) or '<p class="empty">Henüz ilan yok.</p>'
+
+    aktif = sum(1 for a in v + b if a.get("_bitis") and a["_bitis"] >= bugun_tarih)
+    v_ad, b_ad = E(PROFIL["name"]), E(PROFIL2["name"])
+    govde = (
+        '<p class="note">Şimdiye kadar bulunan bütün ilgili ilanlar burada kalır: süresi dolanlar ve kaynak '
+        'sitelerden kalkanlar dahil. Kurum, şehir ya da pozisyon yazarak arayabilirsin. Başvurduğun ve '
+        '“uygun değil” dediğin ilanlar ayrı sekmelere taşınır.</p>'
+        + report_ui.toolbar([("arsiv-v", f"{PROFIL['name']}: lisans"), ("arsiv-b", f"{PROFIL2['name']}: önlisans & engelli")],
+                            report_ui.ARSIV_CHIPS)
+        + report_ui.section("arsiv-v", f"{v_ad}: {E(PROFIL['education'])}", len(v), kartlar(v), icon="target")
+        + report_ui.section("arsiv-b", f"{b_ad}: {E(PROFIL2['education'])}", len(b), kartlar(b), icon="access"))
+    zaman = TR_NOW.strftime('%d.%m.%Y %H:%M')
+    return report_ui.page(
+        "İlan Arşivi", govde, "arsiv",
+        report_ui.hero("İlan arşivi", f"{len(v) + len(b)} ilan · {aktif} tanesinin başvurusu sürüyor"), zaman)
+
+
+def arsiv_yaz(ads=None):
+    if ads is None:
+        ads = load_state()["ads"]
+    with open("docs/arsiv.html", "w", encoding="utf-8") as f:
+        f.write(build_arsiv(ads))
 
 
 def build_debug():
@@ -3561,6 +3686,10 @@ def main():
     with open("docs/onlisans.html", "w", encoding="utf-8") as f:
         f.write(build_report2(p2_bolumler, p2_dolmus, p2_elle, p2_bekleyen, groq_notu, run_metrics))
     report_ui.uygulama_sayfalarini_yaz("docs")
+    try:
+        arsiv_yaz(ads)
+    except Exception as e:              # arşiv hatası günlük raporu engellemesin
+        print("Arşiv sayfası yazılamadı:", e)
     save_state(state)
     save_run_history(source_batches, log_rows, run_metrics)
     print(
@@ -3574,4 +3703,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--arsiv" in sys.argv:           # yalnız arşiv sayfasını veritabanından üret (tarama yapmaz)
+        arsiv_yaz()
+        print("docs/arsiv.html yazıldı.")
+    else:
+        main()
