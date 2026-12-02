@@ -372,26 +372,35 @@ def section(sec_id, title, n, inner, icon=None):
             f'<span class="count">{n}</span></div>{inner}</section>')
 
 
+# Üyelik ve başvuru takibi (docs/ayarlar.js + docs/uygulama.js). <head> içinde yüklenir: oturum yoksa
+# sayfa çizilmeden giriş sayfasına yönlendirir.
+APP_SCRIPTS = '<script src="ayarlar.js"></script><script src="uygulama.js"></script>'
+
+
 def page(title, body, active="index", hero="", updated=""):
-    """Tam sayfa kabuğu. active: index | onlisans | debug."""
+    """Tam sayfa kabuğu. active: index | onlisans | debug | basvuru | giris."""
     def tab(href, key, label):
         return f'<a href="{href}"{" class=on aria-current=page" if active == key else ""}>{label}</a>'
     tabs = tab("index.html", "index", f'{ic("target")}Ana rapor') + tab("onlisans.html", "onlisans", f'{ic("access")}Önlisans &amp; Engelli')
     if active == "debug":
         tabs += tab("debug.html", "debug", f'{ic("wrench")}Tanı')
+    tabs += tab("basvurular.html", "basvuru", f'{ic("check")}Başvurularım')
+    if active == "giris":
+        tabs = ""
+    footer = (f'Son güncelleme: {esc(updated)}. ' if updated else "") + \
+        'Veriler resmî kaynaklardan otomatik toplanır; başvurmadan önce ilanın aslını doğrulayın.'
     return (f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="color-scheme" content="light dark">'
             f'<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E'
             f'%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%233a56d4%27/%3E%3Cpath d=%27M9 10h14M9 16h14M9 22h9%27 '
             f'stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">'
-            f'<title>{esc(title)}</title><style>{STYLE}</style></head><body>{_sprite()}'
+            f'<title>{esc(title)}</title><style>{STYLE}</style>{APP_SCRIPTS}</head><body>{_sprite()}'
             f'<header class="topbar"><div class="in"><div class="brand"><span class="mark">{ic("list")}</span><span>Kamu İlan Takip</span></div>'
             f'<nav class="tabs" aria-label="Sayfalar">{tabs}</nav>'
             f'<button class="iconbtn" id="tema" aria-label="Tema değiştir" title="Açık/koyu tema">{ic("moon", "i-moon")}{ic("sun", "i-sun")}</button></div></header>'
             f'<main class="wrap">{hero}{body}'
-            f'<footer>Son güncelleme: {esc(updated)}. Veriler resmî kaynaklardan otomatik toplanır; '
-            f'başvurmadan önce ilanın aslını doğrulayın.</footer></main>'
+            f'<footer>{footer}</footer></main>'
             f'<button class="iconbtn" id="up" aria-label="Yukarı çık" title="Yukarı">{ic("up")}</button>'
             f'<script>{SCRIPT}</script></body></html>')
 
@@ -401,3 +410,43 @@ def hero(title, line="", sub=""):
     return (f'<header class="pagehead"><h1>{title}</h1>'
             + (f'<p class="meta">{line}</p>' if line else "")
             + (f'<p class="alert">{sub}</p>' if sub else "") + "</header>")
+
+
+def giris_sayfasi():
+    """Giriş sayfası. Davranış docs/uygulama.js içindedir."""
+    body = ('<section class="giris" aria-labelledby="giris-baslik">'
+            '<h1 id="giris-baslik">Giriş yap</h1>'
+            '<p class="note">Kendi ilan raporunu ve başvurularını görmek için kullanıcı adınla gir.</p>'
+            '<form id="giris-form">'
+            '<label class="alan">Kullanıcı adı<input name="kadi" autocomplete="username" autocapitalize="none" '
+            'spellcheck="false" required placeholder="ör. mrv"></label>'
+            '<label class="alan">Şifre<input name="sifre" type="password" autocomplete="current-password" required></label>'
+            '<p class="hata" id="giris-hata" role="alert"></p>'
+            '<button class="btn dolu" type="submit">Giriş yap</button></form>'
+            '<p class="note" id="kurulum-uyari" hidden>Üyelik henüz bağlanmadı: <code>docs/ayarlar.js</code> dosyasına '
+            'Supabase adresi ve anahtarı yazılınca giriş açılır. O zamana kadar raporlar '
+            '<a href="index.html">girişsiz</a> açıktır.</p>'
+            '<noscript><p class="note">Giriş için JavaScript gerekir.</p></noscript></section>')
+    return page("Giriş · Kamu İlan Takip", body, "giris")
+
+
+def basvuru_sayfasi():
+    """Başvurularım sayfası. Liste, form ve hatırlatmalar docs/uygulama.js ile çizilir."""
+    body = ('<div id="basvuru-app" aria-live="polite"><p class="empty">Yükleniyor…</p></div>'
+            '<noscript><p class="empty">Başvuru takibi için JavaScript gerekir.</p></noscript>')
+    return page("Başvurularım · Kamu İlan Takip", body, "basvuru",
+                hero("Başvurularım", "Başvurduğun ilanlar, sonuç tarihleri ve sonuçları. "
+                                     "Sonuç tarihi yaklaşınca her sayfada hatırlatılırsın."))
+
+
+def uygulama_sayfalarini_yaz(klasor="docs"):
+    """Giriş ve Başvurularım sayfalarını yazar (tarama gerekmez)."""
+    import os
+    for ad, icerik in (("giris.html", giris_sayfasi()), ("basvurular.html", basvuru_sayfasi())):
+        with open(os.path.join(klasor, ad), "w", encoding="utf-8") as f:
+            f.write(icerik)
+
+
+if __name__ == "__main__":
+    uygulama_sayfalarini_yaz()
+    print("docs/giris.html ve docs/basvurular.html yazıldı.")

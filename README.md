@@ -88,3 +88,27 @@ Ayrıntısı art arda 3 kez içerik nedeniyle okunamayan ilan (ör. OCR'ın çı
 yeniden denenmez; haftada bir denenir (`okuma_ertele`). Ağ kaynaklı geçici hatalar (zaman aşımı, 403/429/5xx)
 sayılmaz. Atlanan okumalar raporda "haftalığa alınan okuma" olarak görünür. Tesseract kurulup OCR düzelirse
 bekleyen ilanlar en geç bir hafta içinde yeniden okunur.
+
+## Üyelik ve başvuru takibi
+
+Siteye `mrv` ve `bebi` kullanıcılarıyla girilir; her kullanıcı kendi raporuna (mrv → `index.html`,
+bebi → `onlisans.html`) yönlenir. İlan kartlarındaki **Başvurdum** düğmesi ya da **Başvurularım** sayfasındaki
+**Yeni başvuru** ile (rapora hiç düşmemiş ilanlar dahil, ör. İETT) başvuru kaydedilir. Her başvuruda başvuru tarihi,
+beklenen sonuç/sınav tarihi, durum (sonuç bekliyor, sınav/mülakat, olumlu, olumsuz, vazgeçildi) ve not tutulur.
+Sonuç tarihine 3 gün kala ya da tarih geçip sonuç işaretlenmediyse her sayfanın başında hatırlatma çıkar.
+**Takvime ekle** bir `.ics` dosyası indirir: telefon takvimi bir gün önce ve o gün sabah 09:00'da bildirim verir.
+
+Veriler Supabase'de (ücretsiz plan) durur; her kullanıcı satır düzeyi güvenlikle (RLS) yalnız kendi kayıtlarını
+görür. Kod `docs/uygulama.js`, ayarlar `docs/ayarlar.js`, tablo `supabase/kurulum.sql` içindedir; giriş ve
+başvuru sayfaları `report_ui.py` ile üretilir (`python report_ui.py`). Ayarlar boşken site eskisi gibi girişsiz açılır.
+
+Kurulum (bir kez):
+
+1. [supabase.com](https://supabase.com) → yeni proje.
+2. **SQL Editor** → `supabase/kurulum.sql` içeriğini yapıştır → **Run**.
+3. **Authentication → Users → Add user → Create new user**: e-posta `mrv@kamu-takip.local`, şifre seç,
+   **Auto Confirm User** işaretli. Aynısını `bebi@kamu-takip.local` için yap. (Panel bu adresi kabul etmezse
+   gerçek bir e-posta kullan ve `docs/ayarlar.js` içindeki `eposta` alanını ona göre değiştir.)
+4. **Authentication → Sign In / Providers → Email**: "Allow new users to sign up" kapalı olsun (yabancılar hesap açamasın).
+5. **Project Settings → API**: Project URL ve `anon` / publishable anahtarını `docs/ayarlar.js` içine yaz,
+   commit'le. `service_role` / secret anahtarını asla yazma.

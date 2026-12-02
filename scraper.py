@@ -2743,7 +2743,7 @@ def card_html(a):
         sart_html = (f"<div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>"
                      f"<div><dt>Ek sınav</dt><dd>{E(ek_sinav)}</dd></div>"
                      f"<div><dt>İkamet</dt><dd{ikamet_cls}>{E(ikamet)}</dd></div>")
-    return f"""<article class="card" data-urg="{urg}" data-days="{gun}" data-new="{1 if a.get('_yeni') else 0}" data-warn="{1 if uyarilar else 0}" data-fit="{1 if guclu else 0}" data-q="{E(arama)}">
+    return f"""<article class="card" data-urg="{urg}" data-days="{gun}" data-new="{1 if a.get('_yeni') else 0}" data-warn="{1 if uyarilar else 0}" data-fit="{1 if guclu else 0}" data-kurum="{E(a.get('kurum'))}" data-q="{E(arama)}">
   <div class="top">
     <div class="main">{flags_html}<a class="ttl" href="{link}" target="_blank" rel="noopener">{E(baslik)}</a>
     <div class="kurum">{I("building")}<span>{E(a.get('kurum'))}{kadro}</span></div>
@@ -3560,6 +3560,7 @@ def main():
     p2_bolumler, p2_dolmus, p2_elle, p2_bekleyen = p2_rapor(ads, bugun, state)
     with open("docs/onlisans.html", "w", encoding="utf-8") as f:
         f.write(build_report2(p2_bolumler, p2_dolmus, p2_elle, p2_bekleyen, groq_notu, run_metrics))
+    report_ui.uygulama_sayfalarini_yaz("docs")
     save_state(state)
     save_run_history(source_batches, log_rows, run_metrics)
     print(
