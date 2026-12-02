@@ -291,7 +291,8 @@ SCRIPT = """
     if(m==='fit')return c.getAttribute('data-fit')==='1';
     if(m==='soon')return days!==null&&days<=7;
     if(m==='warn')return c.getAttribute('data-warn')==='1';
-    if(m==='aktif')return c.getAttribute('data-aktif')!=='0';
+    if(m==='aktif')return c.getAttribute('data-aktif')==='1'&&c.getAttribute('data-baslamadi')!=='1';
+    if(m==='baslamadi')return c.getAttribute('data-baslamadi')==='1';
     if(m==='bitti')return c.getAttribute('data-aktif')==='0';
     return true}
   function ok(c,t){
@@ -364,7 +365,7 @@ _CHIPS = (("all", "Tümü"), ("fit", "Güçlü uyum"), ("new", "Bugün eklenen")
           ("soon", "7 gün içinde bitenler"), ("warn", "Dikkat gerekenler"))
 
 
-ARSIV_CHIPS = (("all", "Tümü"), ("aktif", "Başvurusu süren"), ("bitti", "Süresi dolan"))
+ARSIV_CHIPS = (("all", "Tümü"), ("aktif", "Başvurusu süren"), ("baslamadi", "Henüz başlamayan"), ("bitti", "Süresi dolan"))
 
 
 def toolbar(sections, chips_=_CHIPS):

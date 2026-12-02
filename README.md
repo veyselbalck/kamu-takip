@@ -125,3 +125,8 @@ Kurulum (bir kez):
 - `docs/arsiv.html` veritabanındaki bütün ilgili ilanları (süresi dolanlar ve kaynak sitelerden kalkanlar dahil)
   iki profil için aranabilir listeler. Günlük taramada yeniden yazılır; taramadan bağımsız üretmek için
   `python scraper.py --arsiv`.
+- Başvuru başlangıç tarihi henüz gelmemiş ilanlar raporda **Başvurusu başlamayanlar** sekmesine taşınır ("Tümü"nde
+  gizli) ve başlangıç günü gelince kendiliğinden ana listeye döner; arşivde "Henüz başlamayan" filtresi vardır.
+- Kartlar kurumun bağlı olduğu bakanlığın rengini ve adını taşır (bağlı kuruluşlar anahtar sözcükle eşlenir, ör.
+  Adli Tıp → Adalet, Gelir İdaresi → Hazine ve Maliye); belediyeler ve belediye şirketleri tek renktir. Eşleme listesi
+  `docs/uygulama.js` içinde `KURUM_GRUPLARI`.

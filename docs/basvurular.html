@@ -219,7 +219,8 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;max-width:60ch}
     if(m==='fit')return c.getAttribute('data-fit')==='1';
     if(m==='soon')return days!==null&&days<=7;
     if(m==='warn')return c.getAttribute('data-warn')==='1';
-    if(m==='aktif')return c.getAttribute('data-aktif')!=='0';
+    if(m==='aktif')return c.getAttribute('data-aktif')==='1'&&c.getAttribute('data-baslamadi')!=='1';
+    if(m==='baslamadi')return c.getAttribute('data-baslamadi')==='1';
     if(m==='bitti')return c.getAttribute('data-aktif')==='0';
     return true}
   function ok(c,t){

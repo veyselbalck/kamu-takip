@@ -72,6 +72,18 @@ class ArsivTest(unittest.TestCase):
         self.assertIn('data-aktif="0"', dogu)
         self.assertIn("Süresi doldu", dogu)
 
+    def test_basvurusu_baslamayan_ilan_isaretlenir(self):
+        self.ads["https://x/6"] = dict(self.ads["https://x/2"], analiz=dict(
+            self.ads["https://x/2"]["analiz"], kurum="Gelir İdaresi", basvuruBaslangic="13 Ocak 2027",
+            basvuruBitis="3 Şubat 2027"))
+        v, _ = self.s.arsiv_ilanlari(self.ads, self.bugun)
+        gelir = [a for a in v if a["kurum"] == "Gelir İdaresi"][0]
+        kart = self.s.arsiv_karti(gelir, self.bugun)
+        self.assertIn('data-baslamadi="1"', kart)
+        self.assertIn('data-baslangic="2027-01-13"', kart)
+        self.assertIn("13.01.2027’de başlıyor", kart)
+        self.assertIn('data-baslamadi="0"', self.s.arsiv_karti(v[0], self.bugun))
+
     def test_arsiv_sayfasi_iki_profil_ve_filtreler(self):
         html = self.s.build_arsiv(self.ads, self.bugun)
         self.assertIn('id="arsiv-v"', html)

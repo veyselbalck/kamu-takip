@@ -108,6 +108,14 @@
     ' padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}',
     '@media (max-width:640px){.basv-dlg form{grid-template-columns:1fr}.kim{display:none}.basv-ust .btn{flex:1;justify-content:center}}',
     '.basv-dugmeler{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}',
+    '.card[data-kr]{border-left:5px solid hsl(var(--kr-h) 62% 48%)}',
+    '.kr-satir{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}',
+    '.kr{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;',
+    ' background:hsl(var(--kr-h) 75% 93%);color:hsl(var(--kr-h) 65% 27%)}',
+    '.kr::before{content:"";width:8px;height:8px;border-radius:50%;background:hsl(var(--kr-h) 62% 48%)}',
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kr{background:hsl(var(--kr-h) 35% 21%);color:hsl(var(--kr-h) 80% 80%)}}',
+    ':root[data-theme="dark"] .kr{background:hsl(var(--kr-h) 35% 21%);color:hsl(var(--kr-h) 80% 80%)}',
+    '.flag.basliyor{background:var(--warn-soft);color:var(--warn)}',
     '@media print{.hesap,.basv-dugmeler,.hatirlat,.basv .actions{display:none!important}}'
   ].join('\n');
   (function () { var s = document.createElement('style'); s.id = 'kamu-uygulama-css'; s.textContent = CSS; document.head.appendChild(s); })();
@@ -450,6 +458,73 @@
     }
     return s ? { t: s, ipucu: 'İlanda sonuç tarihi yazmadığı için son başvuru tarihi yazıldı; sonuç günü belli olunca güncelle.' } : null;
   }
+  /* ---------- kurum renkleri: her bakanlık ayrı renk, belediyeler tek renk ---------- */
+  // Bağlı kuruluşlar (ör. Adli Tıp → Adalet, Gelir İdaresi → Hazine ve Maliye) anahtar sözcükle bakanlığına eşlenir.
+  var KURUM_GRUPLARI = [
+    ['Belediye', /belediye|büyükşehir|iett|\biski\b|\baski\b|izsu|buski|kaski|\bego genel|su ve kanalizasyon idaresi/],
+    ['Adalet Bakanlığı', /adalet bakanl|adli tıp|ceza ve tevkif|cezaevi|infaz kurum|adliye|başsavcılı/],
+    ['Aile ve Sosyal Hizmetler Bakanlığı', /aile ve sosyal hizmetler|sosyal hizmetler il|sosyal yardımlaşma ve dayanışma/],
+    ['Çalışma ve Sosyal Güvenlik Bakanlığı', /çalışma ve sosyal güvenlik|sosyal güvenlik kurumu|\bsgk\b|iş kurumu|işkur/],
+    ['Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', /çevre,? şehircilik|tapu ve kadastro|toplu konut|\btoki\b/],
+    ['Dışişleri Bakanlığı', /dışişleri/],
+    ['Enerji ve Tabii Kaynaklar Bakanlığı', /enerji ve tabii|maden tetkik|\bmta\b|eti maden|botaş|türkiye petrolleri|\btpao\b|elektrik üretim|teiaş/],
+    ['Gençlik ve Spor Bakanlığı', /gençlik ve spor|kredi ve yurtlar/],
+    ['Hazine ve Maliye Bakanlığı', /hazine ve maliye|gelir idaresi|vergi dairesi|defterdarl|milli emlak|mali suçları|türkiye istatistik|\btüik\b/],
+    ['İçişleri Bakanlığı', /içişleri|emniyet genel|jandarma|sahil güvenlik|nüfus ve vatandaşlık|göç idaresi|\bafad\b|afet ve acil|valiliği|kaymakamlığı/],
+    ['Kültür ve Turizm Bakanlığı', /kültür ve turizm|vakıflar genel|devlet tiyatroları|devlet opera|yurtdışı türkler/],
+    ['Milli Eğitim Bakanlığı', /mill[iî] eğitim|\bmeb\b/],
+    ['Milli Savunma Bakanlığı', /mill[iî] savunma|\bmsb\b|kara kuvvetleri|hava kuvvetleri|deniz kuvvetleri|askeri fabrika/],
+    ['Sanayi ve Teknoloji Bakanlığı', /sanayi ve teknoloji|türk standardları|\btse\b|kosgeb|tübitak|kalkınma ajansı|türk patent/],
+    ['Sağlık Bakanlığı', /sağlık bakanl|il sağlık|ilçe sağlık|devlet hastanesi|eğitim ve araştırma hastanesi|şehir hastanesi|halk sağlığı|türkiye ilaç/],
+    ['Tarım ve Orman Bakanlığı', /tarım ve orman|orman genel|orman bölge|devlet su işleri|\bdsi\b|tarım işletmeleri|\btigem\b|toprak mahsulleri|\btmo\b|et ve süt|çaykur|çay işletmeleri|su enstitüsü/],
+    ['Ticaret Bakanlığı', /ticaret bakanl|ticaret il müdürl|gümrük|akreditasyon kurumu/],
+    ['Ulaştırma ve Altyapı Bakanlığı', /ulaştırma ve altyapı|karayolları|\btcdd\b|devlet demiryolları|\bdhmi\b|devlet hava meydanları|kıyı emniyeti|\bptt\b|bilgi teknolojileri ve iletişim|\bbtk\b|türksat|denizcilik işletmeleri|raylı sistemler/],
+    // İŞKUR kurumdışı işçi ilanlarındaki şirketler çoğunlukla belediye şirketidir (ör. İSPER, KASDAŞ, BELKA)
+    ['Belediye şirketi', /beld\.|\bbel-|belka|isper|akıllı kent|kasdaş|\ba\.ş\.|\baş\b|anonim şirketi|ltd\.? ?şti/, 'Belediye',
+      /genel müdürlüğü|^türkiye|^t\.c\./]          // devlet şirketleri (ör. Türkiye Şeker Fabrikaları) hariç
+  ];
+  // Renk, grubun renk anahtarından: aynı anahtarı paylaşanlar (belediye ve belediye şirketi) aynı tonu alır.
+  var RENK_ANAHTARLARI = KURUM_GRUPLARI.map(function (g) { return g[2] || g[0]; })
+    .filter(function (a, i, l) { return l.indexOf(a) === i; });
+  function grupTonu(anahtar) { return Math.round(RENK_ANAHTARLARI.indexOf(anahtar) * 360 / RENK_ANAHTARLARI.length + 210) % 360; }
+  function kurumGrubu(metin) {
+    var t = String(metin || '').toLocaleLowerCase('tr');
+    for (var i = 0; i < KURUM_GRUPLARI.length; i++) {
+      if (KURUM_GRUPLARI[i][1].test(t) && !(KURUM_GRUPLARI[i][3] && KURUM_GRUPLARI[i][3].test(t))) return { ad: KURUM_GRUPLARI[i][0], ton: grupTonu(KURUM_GRUPLARI[i][2] || KURUM_GRUPLARI[i][0]) };
+    }
+    return null;
+  }
+  function kurumRengi(c, metin) {
+    if (c.hasAttribute('data-kr') || c.hasAttribute('data-kr-yok')) return;
+    var g = kurumGrubu(metin);
+    if (!g) { c.setAttribute('data-kr-yok', ''); return; }
+    c.setAttribute('data-kr', g.ad);
+    c.style.setProperty('--kr-h', g.ton);
+    var main = c.querySelector('.main'); if (!main) return;
+    var satir = document.createElement('div'); satir.className = 'kr-satir';
+    satir.innerHTML = '<span class="kr">' + esc(g.ad) + '</span>';
+    main.insertBefore(satir, main.firstChild);
+  }
+
+  /* ---------- başvuru başlangıç tarihi ---------- */
+  var AYLAR = { ocak: 1, şubat: 2, mart: 3, nisan: 4, mayıs: 5, haziran: 6, temmuz: 7, ağustos: 8, eylül: 9, ekim: 10, kasım: 11, aralık: 12 };
+  function tarihOku(s) {
+    s = String(s || '').toLocaleLowerCase('tr');
+    var m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    m = s.match(/(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})/);
+    if (m) return m[3] + '-' + iki(+m[2]) + '-' + iki(+m[1]);
+    m = s.match(/(\d{1,2})\s+([a-zçğıöşü]+)\s+(\d{4})/);
+    if (m && AYLAR[m[2]]) return m[3] + '-' + iki(AYLAR[m[2]]) + '-' + iki(+m[1]);
+    return '';
+  }
+  function kartBaslangic(c) {
+    if (c.hasAttribute('data-baslangic')) return c.getAttribute('data-baslangic');
+    var dt = [].filter.call(c.querySelectorAll('.facts dt'), function (x) { return x.textContent.trim() === 'Başvuru'; })[0];
+    return dt && dt.nextElementSibling ? tarihOku(dt.nextElementSibling.textContent.split('→')[0]) : '';
+  }
+  function baslamadiMi(c) { var b = kartBaslangic(c); return !!b && b > bugunISO(); }
+
   function kartVerisi(c, ttl, durum) {
     return { kurum: kartKurum(c) || ttl.textContent.trim(), pozisyon: ttl.textContent.trim(), ilan_link: ttl.href,
       basvuru_tarihi: bugunISO(), durum: durum };
@@ -457,6 +532,8 @@
 
   // İşaretlenen kartlar için ayrı bölümler: "Tümü"nde gizli (data-arsiv), aramada ve kendi sekmesinde görünür.
   var BOLUMLER = {
+    baslamayan: { id: 'k-baslamayan', ad: 'Başvurusu başlamayanlar', ikon: 'saat',
+      not: 'Başvuru tarihi henüz gelmemiş ilanlar. Başlangıç günü gelince kendiliğinden ana listeye döner.' },
     basvurulan: { id: 'k-basvurulan', ad: 'Başvurduklarım', ikon: 'tik',
       not: 'Başvurdum dediğin ilanlar. Sonuç takibi Başvurularım sayfasında.' },
     uygunsuz: { id: 'k-uygunsuz', ad: 'Uygun değil', ikon: 'carpi',
@@ -512,6 +589,8 @@
     var kartlar = [].slice.call(document.querySelectorAll('article.card:not(.basv)'));
     if (!kartlar.length) return;
     var arac = !!document.getElementById('q');
+    // Arşivde başlamayanlar ayrı sekmeye taşınmaz ("Henüz başlamayan" filtresi var); raporlarda taşınır.
+    var hedefBas = arac && dosya !== 'arsiv.html' ? bolumHazirla(BOLUMLER.baslamayan) : null;
     var hedefB = arac ? bolumHazirla(BOLUMLER.basvurulan) : null, hedefU = arac ? bolumHazirla(BOLUMLER.uygunsuz) : null;
     kartlar.forEach(function (c) {
       var act = c.querySelector('.actions'), ttl = c.querySelector('a.ttl');
@@ -527,7 +606,17 @@
       }
       var k = kayitlar ? kartKaydi(c) : null;
       dugmeleriCiz(c, kutu, k);
-      var hedef = !k ? c._ev : (k.durum === 'uygunsuz' ? hedefU : hedefB) || c._ev;
+      kurumRengi(c, kartKurum(c));
+      var bas = baslamadiMi(c) ? kartBaslangic(c) : '';
+      if (bas && !c.querySelector('.flag.basliyor')) {
+        var fl = c.querySelector('.flags');
+        if (!fl) { fl = document.createElement('div'); fl.className = 'flags'; var mn = c.querySelector('.main'); if (mn) mn.insertBefore(fl, mn.querySelector('.ttl')); }
+        var f = document.createElement('span'); f.className = 'flag basliyor';
+        f.innerHTML = ik('takvim') + 'Başvuru ' + trTarih(bas) + '’de başlıyor';
+        fl.appendChild(f);
+      }
+      var anaBolumde = !!(c._ev.closest && c._ev.closest('[data-sec]'));    // katlanır paneldekiler yerinde kalır
+      var hedef = k ? ((k.durum === 'uygunsuz' ? hedefU : hedefB) || c._ev) : (bas && anaBolumde && hedefBas) || c._ev;
       if (hedef && c.parentNode !== hedef) hedef.appendChild(c);
     });
     [].forEach.call(document.querySelectorAll('[data-sec]'), function (s) {
@@ -696,7 +785,13 @@
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
 
-  function degisti() { rozetCiz(); hatirlatmaCiz(); kartDugmeleri(); sayfaCiz(); buyukUyari(); }
+  function basvuruRenkleri() {
+    [].forEach.call(document.querySelectorAll('article.card.basv'), function (c) {
+      var k = (kayitlar || []).filter(function (x) { return 'b-' + x.id === c.id; })[0];
+      if (k) kurumRengi(c, k.kurum + ' ' + (k.pozisyon || ''));
+    });
+  }
+  function degisti() { rozetCiz(); hatirlatmaCiz(); kartDugmeleri(); sayfaCiz(); basvuruRenkleri(); buyukUyari(); }
 
   /* ---------- giriş sayfası ---------- */
   function girisSayfasi() {

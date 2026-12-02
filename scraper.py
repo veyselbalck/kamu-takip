@@ -3073,9 +3073,11 @@ def _kart_tarih_verisi(a):
     """Kartın veri öznitelikleri: son başvuru, (biliniyorsa) sonuç/sınav tarihi ve aynı ilanın bütün bağlantıları.
     docs/uygulama.js "Başvurdum" formunu bunlarla doldurur ve kartı kayıtlı başvuruyla eşleştirir."""
     son = a.get("_bitis")
+    bas = tarih_ayrisir(a.get("basvuruBaslangic"))
     sonuc = tarih_ayrisir(a.get("sonucTarihi"))
     linkler = [a.get("link")] + [l for _, l in (a.get("_digerleri") or [])]
-    return (f'data-son="{son.isoformat() if son else ""}" data-sonuc="{sonuc.isoformat() if sonuc else ""}" '
+    return (f'data-baslangic="{bas.isoformat() if bas else ""}" '
+            f'data-son="{son.isoformat() if son else ""}" data-sonuc="{sonuc.isoformat() if sonuc else ""}" '
             f'data-linkler="{E(" ".join(l for l in linkler if l))}"')
 
 
@@ -3124,10 +3126,15 @@ def arsiv_karti(a, bugun_tarih=None):
     I = report_ui.ic
     bugun_tarih = bugun_tarih or TR_NOW.date()
     bitis = a.get("_bitis")
+    baslamadi = "0"
     if bitis and bitis >= bugun_tarih:
         g = (bitis - bugun_tarih).days
         aktif, urg = "1", ("today" if g <= 0 else "soon" if g <= 3 else "week" if g <= 7 else "later")
         durum = f'{I("clock")} ' + ("Bugün son gün" if g <= 0 else f"{g} gün kaldı")
+        bas = tarih_ayrisir(a.get("basvuruBaslangic"))
+        if bas and bas > bugun_tarih:
+            baslamadi, urg = "1", "none"
+            durum = f'{I("calendar")} {bas.strftime("%d.%m.%Y")}’de başlıyor'
     elif bitis:
         aktif, urg, durum = "0", "none", f'{I("hourglass")} Süresi doldu'
     else:
@@ -3151,7 +3158,7 @@ def arsiv_karti(a, bugun_tarih=None):
                                                       a.get("kpssTuru"), a.get("ekSartlar"), il, a.get("engelliBilgi"))))
     ozet = f'<p class="sum">{E(a.get("kisaOzet"))}</p>' if a.get("kisaOzet") else ""
     return (f'<article class="card mini" data-urg="{urg}" data-days="" data-new="0" data-warn="0" data-fit="0" '
-            f'data-aktif="{aktif}" data-kurum="{E(a.get("kurum"))}" {_kart_tarih_verisi(a)} data-q="{E(arama)}">'
+            f'data-aktif="{aktif}" data-baslamadi="{baslamadi}" data-kurum="{E(a.get("kurum"))}" {_kart_tarih_verisi(a)} data-q="{E(arama)}">'
             f'<div class="top"><div class="main"><a class="ttl" href="{link}" target="_blank" rel="noopener">{E(baslik)}</a>'
             f'<div class="kurum">{I("building")}<span>{E(a.get("kurum"))}{kadro}</span></div>'
             + (f'<div class="yer">{I("pin")}<b>{E(il)}</b></div>' if il else "")
@@ -3168,7 +3175,8 @@ def build_arsiv(ads, bugun_tarih=None):
     def kartlar(items):
         return "\n".join(arsiv_karti(a, bugun_tarih) for a in items) or '<p class="empty">Henüz ilan yok.</p>'
 
-    aktif = sum(1 for a in v + b if a.get("_bitis") and a["_bitis"] >= bugun_tarih)
+    aktif = sum(1 for a in v + b if a.get("_bitis") and a["_bitis"] >= bugun_tarih
+                and not ((tarih_ayrisir(a.get("basvuruBaslangic")) or bugun_tarih) > bugun_tarih))
     v_ad, b_ad = E(PROFIL["name"]), E(PROFIL2["name"])
     govde = (
         '<p class="note">Şimdiye kadar bulunan bütün ilgili ilanlar burada kalır: süresi dolanlar ve kaynak '
