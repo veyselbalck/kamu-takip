@@ -8,11 +8,11 @@ web
 
 ## Users
 
-İki kişilik kişisel kullanım: V (bilgisayar/yazılım mühendisliği, lisans düzeyi kadrolar) ve B (önlisans, anestezi/sağlık, engelli kadro ve EKPSS ilanları). Her biri günlük raporu kendi profiliyle okur. Rapor telefonda ve masaüstünde eşit sıklıkta açılır (kullanıcı onayı); iki cihaz da birinci sınıftır. Amaç: kendi şartlarına uyan kamu ilanını son başvuru tarihini kaçırmadan görmek.
+Üç kişilik kişisel kullanım: V (bilgisayar/yazılım mühendisliği, lisans düzeyi kadrolar), B (önlisans, anestezi/sağlık, engelli kadro ve EKPSS ilanları) ve Y (ortaöğretim/sağlık meslek lisesi mezunu; MYK Seviye 4 mekaniker ve tamirci ustalık belgeli rot-balans/lastik ustası: oto tamir, kamu işçi ve lise düzeyi kadrolar). Her biri günlük raporu kendi profiliyle okur. Rapor telefonda ve masaüstünde eşit sıklıkta açılır (kullanıcı onayı); iki cihaz da birinci sınıftır. Amaç: kendi şartlarına uyan kamu ilanını son başvuru tarihini kaçırmadan görmek.
 
 ## Product Purpose
 
-Günlük çalışan bir tarayıcı (scraper) kamu ilan kaynaklarını toplar, her ilanı yapay zekâ ile okuyup iki profile göre süzer ve statik HTML raporlar üretir (`docs/index.html`, `docs/onlisans.html`, `docs/debug.html`). Başarı: sayfayı açan kişi ilk bakışta "bana en uygun ilan hangisi, ne zaman bitiyor" sorusunun cevabını görür ve yanlış-pozitif kartlarla vakit kaybetmez.
+Günlük çalışan bir tarayıcı (scraper) kamu ilan kaynaklarını toplar, her ilanı yapay zekâ ile okuyup iki profile göre süzer ve statik HTML raporlar üretir (`docs/index.html`, `docs/onlisans.html`, `docs/ortaogretim.html`, `docs/debug.html`). Başarı: sayfayı açan kişi ilk bakışta "bana en uygun ilan hangisi, ne zaman bitiyor" sorusunun cevabını görür ve yanlış-pozitif kartlarla vakit kaybetmez.
 
 ## Positioning
 
@@ -29,12 +29,12 @@ Genel ilan sitelerinden farkı: ilanlar kişinin gerçek şartlarına (KPSS puan
 - Statik sayfa; sunucu yok. Etkileşim yalnızca satır içi betikle: arama, filtre düğmeleri, tema anahtarı.
 - Ekran dili Türkçe. Tarihler `gg.aa.yyyy`.
 - Kartlar ilan metninden gelen veri içerir; kaçış (escape) zorunludur.
-- İkinci profilin sayfası (`onlisans.html`) aynı bileşenleri paylaşır.
+- İkinci ve üçüncü profilin sayfaları (`onlisans.html`, `ortaogretim.html`) aynı bileşenleri paylaşır.
 - Açık karar: görsel kimlik henüz resmî olarak kayda geçmedi (DESIGN.md yok).
 
 ## Brand Commitments
 
-Ad: "Kamu İlan Takip". Profiller baş harfle anılır (V, B). Başka marka taahhüdü yok.
+Ad: "Kamu İlan Takip". Profiller baş harfle anılır (V, B, Y). Başka marka taahhüdü yok.
 
 ## Evidence on Hand
 

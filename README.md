@@ -7,7 +7,7 @@ metni veritabanına kaydedilmiş bir ilan için sayfa tekrar açılmaz. Metni
 okunamayan veya henüz analiz edilemeyen ilanlar sonraki çalıştırmalarda
 yeniden denenir.
 
-`data/profiles.json` mevcut iki rapor profilinin puan ve kişisel uygunluk
+`data/profiles.json` üç rapor profilinin puan ve kişisel uygunluk
 ayarlarını tutar. Yeni bir puan veya yaş şartı geldiğinde ilan metni yeniden
 okunmadan rapor uygunluğu tekrar hesaplanır. `data/state.json` eski
 çalıştırmalarla uyumluluk ve kurtarma için korunur; ilan metinlerinin asıl
@@ -18,7 +18,7 @@ analizden sonra bazı ilan metinlerini sildiği için, bu eski metinler geriye
 dönük kurtarılamaz; kaydı/analizi tamamlanmış ilanlar yine de yeniden okunmaz.
 Yeni okunan metinler artık kalıcı olarak saklanır.
 
-Günlük çıktı `docs/index.html` ve `docs/onlisans.html` dosyalarına yazılır. Raporların görünümü
+Günlük çıktı `docs/index.html`, `docs/onlisans.html` ve `docs/ortaogretim.html` dosyalarına yazılır. Raporların görünümü
 `report_ui.py` içindedir (tek dosyalık sayfa, açık/koyu tema, mobil uyum, arama ve filtre düğmeleri,
 son başvuru tarihine göre renkli kartlar); veri mantığına dokunmadan oradan değiştirilebilir.
 Kaynak bazında okuma hataları, analiz kuyruğu ve uygun bulunmayan ilanlar
@@ -65,6 +65,28 @@ aşan akademik kadrolar "Profilinle uyuşmadığı için gizlenen ilanlar" panel
 gizlenmez. Genel (akademik olmayan) ilanlarda ALES veya YDS istenmesi eleme nedeni değildir; bu puanlar KPSS taban
 puanı olarak okunmaz.
 
+## Üçüncü profil: usta & lise (mryusuf)
+
+`data/profiles.json` içindeki `kardesim` profili: ortaöğretim (sağlık meslek lisesi) mezunu; MYK onaylı Seviye 4
+Mekaniker (Tamirci) belgesi ve tamirci ustalık belgesi var; rot-balans ve lastik uzmanı. Rapor `docs/ortaogretim.html`.
+
+- Ön süzgeç (`ADAY3_ANAHTAR`): lastik, rot-balans, mekaniker, oto tamir/bakım-onarım, ağır vasıta/iş makinesi tamiri,
+  ustalık/kalfalık, mesleki yeterlilik, ortaöğretim/lise, KPSS P94, sürekli işçi, İŞKUR "Kamu / Daimi" ilanları.
+  Ayrı yapay zekâ okuması (`analiz3`) ilanı üç kategoriye ayırır: **USTA_MEKANIK** (oto tamir, lastik, rot-balans,
+  mekanik), **SAGLIK_LISE** (lise düzeyi sağlık kadroları), **ORTAOGRETIM** (lise mezunlarına açık diğer kadrolar).
+  Rot-balans / lastik / oto mekanik kadroları kuyrukta ve raporda en öne alınır. Bir çalıştırmada en çok
+  `P3_MAX_ANALIZ` ilan okunur; kalanlar sonraki çalıştırmalara kalır.
+- MYK Seviye 4 belgesi Seviye 1–3 isteyen şartları, ustalık belgesi kalfalık şartını da karşılar sayılır. Başka
+  mesleğin belgesini (elektrikçi, kaynakçı…) isteyen, yalnız önlisans/lisans mezununa ya da yalnız engelli / eski
+  hükümlü / terör mağduru kontenjanına açık ilanlar "Uygun görünmediği için gizlenen ilanlar" paneline gider. Belge
+  türü belirsizse kart gizlenmez, kırmızı "kontrol et" uyarısı taşır.
+- `kpss_yok: true` iken KPSS'si zorunlu olan (ya da taban puan yazıp "aranmıyor / tercih sebebi" demeyen) ilanlar
+  gizlenir; puan girilirse (`kpss_ortaogretim`) yalnız taban puanı yüksek olanlar gizlenir. `yas` ve `cinsiyet`
+  (`"Erkek"`/`"Kadın"`) dolu olduğu için yaş sınırına ve cinsiyete uymayan ilanlar gizlenir. `tecrube_yil: null`
+  bırakıldı: deneyim şartlı ilanlar gizlenmez, istenen yıl kartta yazar. `tercih_il` ("Gaziantep") ilindeki ilanlar
+  "evine yakın" etiketiyle öne alınır; başka ilde ikamet şartı olanlar gizlenmez, "taşınman gerekir" etiketi taşır
+  (`ikamet_il` doldurulursa o ilin dışındaki ikamet şartlı ilanlar gizlenir). `saglik_dali` ("Hemşire Yardımcılığı")
+  yapay zekâya verilir; değiştirilirse eski ilanların yeniden okunması için `P3_VERSION` bir artırılmalıdır.
 ## Tekrarlı ilanların birleştirilmesi
 
 Aynı ilan birçok kaynakta yayımlanır (ör. Kariyer Kapısı, İlan.gov.tr, Memurlar.net, SBB). Raporda her ilan tek
@@ -91,8 +113,8 @@ bekleyen ilanlar en geç bir hafta içinde yeniden okunur.
 
 ## Üyelik ve başvuru takibi
 
-Siteye `mrv` ve `bebi` kullanıcılarıyla girilir; her kullanıcı kendi raporuna (mrv → `index.html`,
-bebi → `onlisans.html`) yönlenir. İlan kartlarındaki **Başvurdum** düğmesi ya da **Başvurularım** sayfasındaki
+Siteye `mrv`, `bebi` ve `mryusuf` kullanıcılarıyla girilir; her kullanıcı kendi raporuna (mrv → `index.html`,
+bebi → `onlisans.html`, mryusuf → `ortaogretim.html`) yönlenir. İlan kartlarındaki **Başvurdum** düğmesi ya da **Başvurularım** sayfasındaki
 **Yeni başvuru** ile (rapora hiç düşmemiş ilanlar dahil, ör. İETT) başvuru kaydedilir. Her başvuruda başvuru tarihi,
 beklenen sonuç/sınav tarihi, durum (sonuç bekliyor, sınav/mülakat, olumlu, olumsuz, vazgeçildi) ve not tutulur.
 Sonuç tarihine 3 gün kala her sayfanın başında hatırlatma çıkar. Sonuç günü gelince (ya da tarih geçip sonuç
@@ -109,7 +131,7 @@ Kurulum (bir kez):
 1. [supabase.com](https://supabase.com) → yeni proje.
 2. **SQL Editor** → `supabase/kurulum.sql` içeriğini yapıştır → **Run**.
 3. **Authentication → Users → Add user → Create new user**: e-posta `mrv@kamu-takip.local`, şifre seç,
-   **Auto Confirm User** işaretli. Aynısını `bebi@kamu-takip.local` için yap. (Panel bu adresi kabul etmezse
+   **Auto Confirm User** işaretli. Aynısını `bebi@kamu-takip.local` ve `mryusuf@kamu-takip.local` için yap. (Panel bu adresi kabul etmezse
    gerçek bir e-posta kullan ve `docs/ayarlar.js` içindeki `eposta` alanını ona göre değiştir.)
 4. **Authentication → Sign In / Providers → Email**: "Allow new users to sign up" kapalı olsun (yabancılar hesap açamasın).
 5. **Project Settings → API**: Project URL ve `anon` / publishable anahtarını `docs/ayarlar.js` içine yaz,
@@ -123,7 +145,7 @@ Kurulum (bir kez):
 - **Başvurdum** formu sonuç tarihini kendisi doldurur: ilan metninde sınav/sonuç tarihi yazıyorsa o (`sonucTarihi`
   analiz alanı, yalnız yeni okunan ilanlarda), yoksa ilanın son başvuru tarihi.
 - `docs/arsiv.html` veritabanındaki bütün ilgili ilanları (süresi dolanlar ve kaynak sitelerden kalkanlar dahil)
-  iki profil için aranabilir listeler. Günlük taramada yeniden yazılır; taramadan bağımsız üretmek için
+  üç profil için aranabilir listeler. Günlük taramada yeniden yazılır; taramadan bağımsız üretmek için
   `python scraper.py --arsiv`.
 - Başvuru başlangıç tarihi henüz gelmemiş ilanlar raporda **Başvurusu başlamayanlar** sekmesine taşınır ("Tümü"nde
   gizli) ve başlangıç günü gelince kendiliğinden ana listeye döner; arşivde "Henüz başlamayan" filtresi vardır.

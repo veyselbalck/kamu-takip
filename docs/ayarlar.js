@@ -10,6 +10,7 @@ window.KAMU_AYAR = {
   // Kullanıcı adı → Supabase'deki e-posta ve açılışta gösterilecek rapor.
   kullanicilar: {
     mrv:  { eposta: "mrv@kamu-takip.local",  ad: "V", rapor: "index.html" },
-    bebi: { eposta: "bebi@kamu-takip.local", ad: "B", rapor: "onlisans.html" }
+    bebi: { eposta: "bebi@kamu-takip.local", ad: "B", rapor: "onlisans.html" },
+    mryusuf: { eposta: "mryusuf@kamu-takip.local", ad: "Y", rapor: "ortaogretim.html" }
   }
 };

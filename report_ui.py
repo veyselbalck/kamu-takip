@@ -409,10 +409,12 @@ def app_scripts():
 
 
 def page(title, body, active="index", hero="", updated=""):
-    """Tam sayfa kabuğu. active: index | onlisans | debug | arsiv | basvuru | giris."""
+    """Tam sayfa kabuğu. active: index | onlisans | ortaogretim | debug | arsiv | basvuru | giris."""
     def tab(href, key, label):
         return f'<a href="{href}"{" class=on aria-current=page" if active == key else ""}>{label}</a>'
-    tabs = tab("index.html", "index", f'{ic("target")}Ana rapor') + tab("onlisans.html", "onlisans", f'{ic("access")}Önlisans &amp; Engelli')
+    tabs = (tab("index.html", "index", f'{ic("target")}Ana rapor')
+            + tab("onlisans.html", "onlisans", f'{ic("access")}Önlisans &amp; Engelli')
+            + tab("ortaogretim.html", "ortaogretim", f'{ic("wrench")}Usta &amp; Lise'))
     if active == "debug":
         tabs += tab("debug.html", "debug", f'{ic("wrench")}Tanı')
     tabs += tab("arsiv.html", "arsiv", f'{ic("search")}Arşiv')

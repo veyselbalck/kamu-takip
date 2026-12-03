@@ -118,6 +118,7 @@ def load_profiles():
     required = {
         "ben": ("name", "education", "kpss", "kpss_turu", "yas", "boy", "kilo", "tecrube_gun"),
         "sevgilim": ("name", "education", "kpss_onlisans", "kpss_turu", "ekpss"),
+        "kardesim": ("name", "education", "kpss_turu", "belgeler"),
     }
     for profile_id, keys in required.items():
         profile = profiles.get(profile_id)
@@ -129,6 +130,7 @@ def load_profiles():
 PROFILES = load_profiles()
 PROFIL = PROFILES["ben"]
 PROFIL2 = PROFILES["sevgilim"]
+PROFIL3 = PROFILES["kardesim"]
 DIAGNOSE = os.environ.get("DIAGNOSE", "1") == "1"
 
 MAX_RUNTIME_MIN = 300
@@ -182,6 +184,28 @@ ADAY2_ANAHTAR = re.compile(
     r"tıbbi\s+(?:laboratuvar|görüntüleme)|ilk\s+ve\s+acil|ameliyathane", re.I)
 ENGEL_BASLIK = re.compile(r"engelli|ekpss|ön\s?lisans|anestezi|sağlık\s+teknik|tekniker|teknisyen|"
                           r"büro|veri hazırlama|memur", re.I)
+
+# ---- Üçüncü profil (ortaöğretim / sağlık meslek lisesi mezunu; MYK Seviye 4 mekaniker ve tamirci ustalık belgesi,
+# rot-balans ve lastik uzmanı) — ayrı rapor sayfası: docs/ortaogretim.html ----
+P3_VERSION = 1
+P3_MAX_ANALIZ = 50          # bir çalıştırmada üçüncü profil için en çok bu kadar yapay zekâ analizi
+P3_KATEGORILER = ("USTA_MEKANIK", "SAGLIK_LISE", "ORTAOGRETIM")
+# "plastik" içindeki "lastik" eşleşmesin diye önünde harf olmamalı
+P3_USTA = re.compile(
+    r"(?<![a-zçğıöşü])lastik|rot\s*-?\s*balans|balans\s+ayar|mekani[kğ]|tamirci|tamir\s+usta|otomotiv|"
+    r"motorlu\s+araç|araç\s+bakım|oto\s+(?:bakım|tamir|lastik|elektrik)|ağır\s+vasıta\s*(?:tamir|mekani|fren)|"
+    r"iş\s+makin\w*\s+(?:tamir|bakım)|ustalık|kalfalık|mesleki\s+yeterlilik", re.I)
+P3_UZMAN = re.compile(r"(?<![a-zçğıöşü])lastik|rot\s*-?\s*balans|balans|oto(?:motiv)?\s*(?:mekani|tamir|bakım)|"
+                      r"araç\s+bakım|motorlu\s+araç|tamirci", re.I)
+P3_SAGLIK = re.compile(
+    r"sağlık\s+meslek\s+lise|sağlık\s+teknisyen|acil\s+tıp\s+teknisyen|hemşire\s+yardımcı|"
+    r"sağlık\s+bakım\s+teknisyen|ebe\s+yardımcı|hasta\s+(?:bakım|kabul)|tıbbi\s+sekreter", re.I)
+ADAY3_ANAHTAR = re.compile(
+    P3_USTA.pattern + "|" + P3_SAGLIK.pattern + "|"
+    r"ortaöğretim|lise\s+(?:ve\s+dengi|mezun)|meslek\s+lise|P\s*-?\s*94\b|sürekli\s+işçi|"
+    r"kamu\s*/\s*(?:daimi|geçici)|ilk(?:okul|öğretim)\s+mezun", re.I)
+ORTA_BASLIK = re.compile(P3_USTA.pattern + "|" + P3_SAGLIK.pattern + r"|işçi|ortaöğretim|lise\b|şoför|"
+                         r"destek\s+personel", re.I)
 SOSYAL = ("twitter.com", "facebook.com", "instagram.com", "linkedin.com",
           "youtube.com", "//x.com", "wa.me", "t.me")
 
@@ -378,7 +402,7 @@ def save_run_history(source_batches, log_rows, metrics):
 
 
 def kayitli_analiz_var(ad):
-    if ad.get("analiz") or (ad.get("p2") or {}).get("analiz"):
+    if ad.get("analiz") or (ad.get("p2") or {}).get("analiz") or (ad.get("p3") or {}).get("analiz"):
         return True
     sonuc = str(ad.get("sonuc") or "")
     return bool(ad.get("bitti") and sonuc and not sonuc.startswith(
@@ -1686,7 +1710,7 @@ UYUM_GUCLU = 4        # bu puan ve üstü kartta "Güçlü uyum" etiketi çıkar
 
 def kanit_zayif(a):
     """Birinci profilde kanıt alıntısı lisans/bölüm/mühendis gibi ölçütü hiç içermiyorsa kanıt zayıftır."""
-    return (not a.get("_p2")) and not re.search(r"lisans|bilgisayar|bilişim|yazılım|herhangi|mühendis",
+    return not (a.get("_p2") or a.get("_p3")) and not re.search(r"lisans|bilgisayar|bilişim|yazılım|herhangi|mühendis",
                                                   str(a.get("kanit") or ""), re.I)
 
 
@@ -1699,6 +1723,17 @@ def uyum_puani(a, profile=None):
         s -= 2 if a.get("_puan_uyari") else 0
         if a.get("engelliBilgi") and str(a["engelliBilgi"]).strip().lower() not in ("yok", "belirtilmemiş", "none"):
             s += 1
+        return s
+    if a.get("_p3"):
+        s = {"USTA_MEKANIK": 3, "SAGLIK_LISE": 1}.get(a.get("kategori"), 0)
+        if P3_UZMAN.search(f"{poz_adi(a)} {a.get('_baslik') or ''}"):
+            s += 2                                  # rot-balans / lastik / oto mekanik: tam uzmanlık alanı
+        if str(a.get("belgeUygun") or "").strip().lower().startswith("evet"):
+            s += 1
+        if p3_yakin(a):
+            s += 2                                  # tercih ettiği il (taşınmadan çalışabilir)
+        s -= 2 if a.get("_puan_uyari") else 0
+        s -= 2 if a.get("_kanit_ok") is False else 0
         return s
     profile = profile or PROFIL
     poz = f"{poz_adi(a)} {a.get('_baslik') or ''}"
@@ -2620,6 +2655,233 @@ def oncelik2(baslik, metin):
     return 2
 
 
+# ---------------- ÜÇÜNCÜ PROFİL (ortaöğretim · usta / mekanik) ----------------
+def kategori3_kurali(profile=None):
+    """Üçüncü profilin sınıflandırma kuralı; adayın belgeleri ve sağlık dalı profilden okunur."""
+    profile = profile or PROFIL3
+    belgeler = "; ".join(profile.get("belgeler") or []) or "belirtilmemiş"
+    dal = profile.get("saglik_dali") or "BİLİNMİYOR (dal şartı varsa 'Kontrol' yaz)"
+    return (
+        f"ADAY: ortaöğretim mezunu (Sağlık Meslek Lisesi; dalı: {dal}). Önlisans/lisans mezunu DEĞİL. Engelli DEĞİL.\n"
+        f"Belgeleri: {belgeler}. Uzmanlığı: {profile.get('uzmanlik') or 'oto tamir'}.\n"
+        "MYK Seviye 4 belgesi aynı meslekte Seviye 1, 2 ve 3 isteyen şartları da karşılar; ustalık belgesi kalfalık "
+        "belgesi isteyen şartı da karşılar.\n"
+        "KATEGORİLER:\n"
+        "- USTA_MEKANIK: araç / iş makinesi bakım-onarım işi: oto tamircisi, otomotiv mekanikeri/mekanikçisi, oto "
+        "lastikçi / lastik tamircisi, rot-balans ustası, oto bakım-onarımcısı, ağır vasıta / iş makinesi / dizel motor "
+        "tamircisi, araç bakım işçisi, motorlu araçlar teknisyeni, atölye ustası vb. Ustalık/kalfalık belgesi, MYK "
+        "mesleki yeterlilik belgesi ya da meslek lisesinin motorlu araçlar alanı istenebilir.\n"
+        "- SAGLIK_LISE: ortaöğretim (lise) düzeyi sağlık kadrosu: sağlık teknisyeni, acil tıp teknisyeni (ATT), "
+        "hemşire yardımcısı / sağlık bakım teknisyeni, ebe yardımcısı, tıbbi sekreter, hasta bakım/kabul vb.\n"
+        "- ORTAOGRETIM: ortaöğretim (lise) ya da daha düşük eğitimli adaylara açık diğer kadrolar: memur (KPSS P94), "
+        "sürekli/geçici işçi, şoför, destek personeli, temizlik, park-bahçe, güvenlik, bekçi, büro vb.; özel meslek "
+        "belgesi şartı yok ya da adayın belgeleri yetiyor.\n"
+        "- ILGISIZ: yalnız önlisans/lisans/lisansüstü mezunlarına açık; adayın karşılamadığı belirli bir meslek "
+        "belgesi/alan şartı (ör. elektrikçi, kaynakçı, aşçı ustalık belgesi); ilan YALNIZ engelli, eski hükümlü, "
+        "terör mağduru vb. özel bir gruba açık; akademik kadro; iptal/düzeltme; iç terfi / görevde yükselme.\n"
+        "Bir metinde birden çok kadro varsa adayın başvurabildiği EN UYGUN kadroyu esas al (önce USTA_MEKANIK, sonra "
+        "SAGLIK_LISE, sonra ORTAOGRETIM) ve bilgileri o kadronun satırından al.\n"
+        "BELGE KONTROLÜ ('belgeUygun'): ilan meslek belgesi / ustalık / MYK / meslek lisesi alanı istiyorsa: adayın "
+        "belgeleri karşılıyorsa 'Evet (<hangi belge>)'; emin değilsen (belge türü yazmıyor, 'ilgili alanda belge') "
+        "'Kontrol (<neden>)'; başka bir mesleğin belgesi/alanı isteniyorsa 'Hayır (yalnız: <istenen>)'. Belge şartı "
+        "yoksa 'Şart yok'.\n"
+        "EĞİTİM KONTROLÜ ('egitimUygun'): ortaöğretim mezunu başvurabiliyorsa 'Evet'; yalnız önlisans/lisans ise "
+        "'Hayır (<istenen>)'; belirli bir lise bölümü/dalı isteniyorsa ve aday belgeleriyle karşılamıyorsa "
+        "'Kontrol (<istenen bölüm>)'.\n"
+    )
+
+
+SEMA3 = """{
+  "kategori": "USTA_MEKANIK" | "SAGLIK_LISE" | "ORTAOGRETIM" | "ILGISIZ",
+  "kanit": "kategoriyi destekleyen METİNDEN birebir kısa alıntı (max 200 karakter)",
+  "kurum": string,
+  "pozisyon": string,
+  "kadroSayisi": number | null,
+  "egitimSarti": "örn: Ortaöğretim (lise ve dengi) | En az ilkokul | Önlisans | Lisans | Belirtilmemiş",
+  "egitimUygun": "Evet | Kontrol (<neden>) | Hayır (<istenen>)",
+  "belgeSarti": "istenen meslek belgesi / ustalık / MYK / lise alanı şartı; yoksa Yok",
+  "belgeUygun": "Evet (<belge>) | Kontrol (<neden>) | Hayır (yalnız: <istenen>) | Şart yok",
+  "ozelKontenjan": "Yok | Engelli | Eski hükümlü | Terör mağduru | ... (ilan YALNIZ bu gruba açıksa yaz)",
+  "cinsiyetSarti": "Yok" | "Erkek" | "Kadın",
+  "yasSarti": "örn: 18-35 yaş | 35 yaşından gün almamış | Yok",
+  "deneyimSarti": "örn: en az 3 yıl rot-balans deneyimi | tercihen 2 yıl | Yok",
+  "basvuruBaslangic": string | null,
+  "basvuruBitis": string | null,
+  "sonucTarihi": "sınavın / mülakatın / kuranın yapılacağı ya da sonuçların açıklanacağı ilk tarih (gg.aa.yyyy), yazmıyorsa null",
+  "degerlendirmeSekli": "örn: noter kurası + uygulamalı sınav | %100 KPSS | sözlü mülakat | belirtilmemiş",
+  "kpssDurumu": "Zorunlu" | "Tercih sebebi" | "Aranmıyor" | "Belirtilmemiş",
+  "kpssTuru": "örn: KPSS-P94 en az 60 puan | Aranmıyor | belirtilmemiş",
+  "ekSinav": boolean,
+  "ekSinavDetay": "uygulamalı / sözlü sınav türü; yoksa Yok",
+  "gorevYeri": "kadronun görev yapılacak il/ilçe (örn. Ankara / Keçiören); yazmıyorsa 'Belirtilmemiş'",
+  "ikametSarti": "Yok" | "Belirtilmemiş" | "Var: <il/ilçe>" | "Tercih sebebi: <il/ilçe>",
+  "ekSartlar": "ehliyet, askerlik, sağlık şartı, vardiya vb.; yoksa 'Yok'",
+  "kisaOzet": "en fazla 2 cümle"
+}"""
+
+KIRP3_GUCLU = re.compile(P3_USTA.pattern + "|" + P3_SAGLIK.pattern
+                         + r"|ortaöğretim|lise|mezun|belge|meslek\s+adı|müracaat\s+koşul", re.I)
+
+
+def analiz3(baslik, metin, profile=None):
+    prompt = ("Aşağıda bir Türkiye kamu personeli / kamu işçisi alım ilanının metni var. Aşağıdaki aday açısından "
+              "sınıflandır ve bilgileri çıkar. SADECE geçerli JSON döndür.\n"
+              + kategori3_kurali(profile) +
+              "\nKESİN KURALLAR: Metinde yazmayan bilgiyi UYDURMA; yoksa null / 'Belirtilmemiş' yaz. 'kanit' metinden "
+              "birebir alıntı olmalı. Belge, eğitim, yaş, cinsiyet ve deneyim şartlarını ilgili alanlara ayrı ayrı yaz. "
+              "'(Kadın/Erkek)' ya da cinsiyet yazmıyorsa cinsiyetSarti 'Yok'. İkamet şartı için 'ikamet', 'oturmak' "
+              "ifadelerine bak; yalnız 'tercih sebebi' ise öyle yaz.\n\nJSON ŞEMASI:\n" + SEMA3 +
+              "\n\nBAŞLIK: " + baslik + "\n\nMETİN (ilgili bölümler):\n"
+              + kirp_metin(metin, limit=4000, bas=900, desenler=((KIRP3_GUCLU, 150, 450), (KIRP_ANAHTAR, 100, 250))))
+    res = groq_zincir(prompt)
+    if isinstance(res, dict) and res.get("kategori") in P3_KATEGORILER + ("ILGISIZ",):
+        res["_pv"] = P3_VERSION
+        res["_kanit_ok"] = kanit_metinde(res.get("kanit"), metin)
+        return res
+    return None
+
+
+def _yas_araligi(s):
+    """'18-35 yaş', '35 yaşından gün almamış', '18 yaşını tamamlamış' -> (en_az, en_cok); bilinmeyen uç None."""
+    s = str(s or "")
+    m = re.search(r"(\d{2})\s*[-–]\s*(\d{2})\s*yaş", s, re.I)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    en_az = en_cok = None
+    m = re.search(r"(\d{2})\s*(?:\([^)]*\)\s*)?yaş\w*\s+(?:\w+\s+){0,2}?(?:almamış|doldurmamış|aşmamış|büyük\s+olmamak)"
+                  r"|en\s+fazla\s+(\d{2})\s*yaş", s, re.I)
+    if m:
+        en_cok = int(m.group(1) or m.group(2))
+    m = re.search(r"(\d{2})\s*(?:\([^)]*\)\s*)?yaş\w*\s+(?:\w+\s+){0,1}?(?:tamamlamış|doldurmuş|bitirmiş)"
+                  r"|en\s+az\s+(\d{2})\s*yaş", s, re.I)
+    if m:
+        en_az = int(m.group(1) or m.group(2))
+    return en_az, en_cok
+
+
+def _deneyim_yili(s):
+    """Zorunlu deneyim yılı (tercih sebebi / 'tercihen' sayılmaz); yoksa 0."""
+    s = str(s or "")
+    if re.search(r"tercih", s, re.I):
+        return 0
+    m = re.search(r"(\d+)\s*(?:\([^)]*\)\s*)?yıl", s, re.I)
+    return int(m.group(1)) if m else 0
+
+
+def profil3_kontrol(a, profile=None):
+    """Üçüncü profil şart kontrolü -> (gizleme_nedeni | None, olumlu_not, uyari, etiketler).
+    Profilde boş (null) bırakılan bilgi (yaş, puan, deneyim, cinsiyet, ikamet ili) ilanı gizlemez; şart kartta yazar."""
+    profile = profile or PROFIL3
+    etiketler, uyari, notu = [], [], ""
+    # KPSS (ortaöğretim P94) puan eşiği
+    kp = profile.get("kpss_ortaogretim")
+    esikler = [v for v, ekpss in _puan_esikleri(str(a.get("kpssTuru") or "")) if not ekpss]
+    if profile.get("kpss_yok"):
+        durum = str(a.get("kpssDurumu") or "").strip().lower()
+        if durum.startswith("zorunlu") or (esikler and not durum.startswith(("tercih", "aranmıyor"))):
+            return "KPSS şartı var (KPSS puanın yok)", "", "", []
+        if durum.startswith("tercih"):
+            etiketler.append("KPSS tercih sebebi (zorunlu değil)")
+    elif esikler:
+        if isinstance(kp, (int, float)):
+            if min(esikler) > kp:
+                return f"KPSS puanın ({kp:g}) yetmez — en az {min(esikler)} isteniyor", "", "", []
+            notu = f"puanın yeterli: KPSS {kp:g} ≥ {min(esikler)}"
+        else:
+            etiketler.append(f"KPSS en az {min(esikler)} isteniyor")
+    # yaş
+    en_az, en_cok = _yas_araligi(a.get("yasSarti"))
+    yas = profile.get("yas")
+    if isinstance(yas, (int, float)):
+        if en_cok and yas >= en_cok:
+            return f"yaş sınırı: {en_cok} yaşından küçük olmak gerekiyor", "", "", []
+        if en_az and yas < en_az:
+            return f"yaş sınırı: en az {en_az} yaş", "", "", []
+    elif en_az or en_cok:
+        etiketler.append("yaş: " + str(a.get("yasSarti"))[:60])
+    # cinsiyet
+    cins = str(profile.get("cinsiyet") or "").strip().lower()
+    istenen = str(a.get("cinsiyetSarti") or "").strip().lower()
+    poz = f"{poz_adi(a)} {a.get('_baslik') or ''}"
+    if not istenen.startswith(("erkek", "kadın")):
+        if re.search(r"\(\s*erkek\s*\)|yalnızca\s+erkek|sadece\s+erkek", poz, re.I):
+            istenen = "erkek"
+        elif re.search(r"\(\s*kadın\s*\)|yalnızca\s+kadın|sadece\s+kadın", poz, re.I):
+            istenen = "kadın"
+    if istenen.startswith(("erkek", "kadın")):
+        istenen = istenen.split()[0]
+        if cins and not cins.startswith(istenen):
+            return f"yalnız {istenen} adaylara açık", "", "", []
+        if not cins:
+            etiketler.append(f"yalnız {istenen} adaylar")
+    # deneyim
+    ty = _deneyim_yili(a.get("deneyimSarti"))
+    deneyim = profile.get("tecrube_yil")
+    if ty:
+        if isinstance(deneyim, (int, float)) and ty > deneyim:
+            return f"{ty}+ yıl deneyim şartı (sende {deneyim:g} yıl)", "", "", []
+        etiketler.append(f"{ty}+ yıl deneyim isteniyor")
+    # ikamet
+    ikamet = str(a.get("ikametSarti") or "")
+    il = _tr_kucuk(profile.get("ikamet_il") or "")
+    if il and ikamet.startswith("Var") and il not in _tr_kucuk(ikamet):
+        return f"ikamet şartı ({ikamet[4:].strip()[:40]})", "", "", []
+    tercih = profile.get("tercih_il")
+    if p3_yakin(a, profile):
+        etiketler.insert(0, ("pin", f"{tercih}: evine yakın"))
+    elif tercih and not il and ikamet.startswith("Var"):
+        etiketler.append(("pin", f"ikamet şartı: {ikamet[4:].strip()[:40]} (taşınman gerekir)"))
+    # belge / eğitim belirsizliği: gizlenmez, uyarı olur
+    for alan, ad in (("belgeUygun", "belge şartı"), ("egitimUygun", "eğitim/bölüm şartı")):
+        d = str(a.get(alan) or "").strip()
+        if d.lower().startswith("kontrol"):
+            uyari.append(f"{ad}: {d[:90]}")
+    if not notu and str(a.get("belgeUygun") or "").strip().lower().startswith("evet"):
+        notu = "belgen uyuyor: " + str(a.get("belgeUygun"))[:80]
+    return None, notu, " · ".join(uyari), etiketler
+
+
+def p3_yakin(a, profile=None):
+    """İlan, profilin tercih ettiği ilde mi (görev yeri, bulunan il ya da ikamet şartı)?"""
+    tercih = _tr_kucuk((profile or PROFIL3).get("tercih_il") or "")
+    if not tercih:
+        return False
+    return tercih in _tr_kucuk(" ".join(str(a.get(x) or "") for x in ("_il", "gorevYeri", "ikametSarti")))
+
+
+def dogrula3(an, baslik=""):
+    """Üçüncü profil: LLM 'uygun' demiş ama kurallara aykırıysa gerekçeyle döner (yoksa None)."""
+    poz = poz_adi(an) or baslik or ""
+    metin = " ".join(str(an.get(x) or "") for x in ("kanit", "kisaOzet", "ekSartlar", "ekSinavDetay"))
+    if AKADEMIK_BASLIK.search(poz) or AKADEMIK_BASLIK.search(baslik or ""):
+        return "akademik kadro"
+    if re.search(r"bilirkişi|tercüman", f"{poz} {baslik or ''}", re.I):
+        return "bilirkişi/tercüman listesi (iş alımı değil)"
+    if OGRENCI_SARTI.search(metin):
+        return "öğrenciye yönelik ilan"
+    if IC_TERFI.search(metin):
+        return "iç terfi / görevde yükselme sınavı"
+    kont = str(an.get("ozelKontenjan") or "").strip()
+    if kont and not kont.lower().startswith(("yok", "belirtilmemiş", "none", "null", "-", "genel", "hayır")):
+        return f"yalnız özel gruba açık ({kont[:60]})"
+    for alan, ad in (("egitimUygun", "eğitim şartı uymuyor"), ("belgeUygun", "belge şartı uymuyor")):
+        d = str(an.get(alan) or "").strip()
+        if d.lower().startswith("hayır"):
+            return f"{ad} — {d[:90]}"
+    return None
+
+
+def oncelik3(baslik, metin):
+    t = f"{baslik} {metin[:3000]}"
+    if P3_UZMAN.search(t):
+        return 0
+    if P3_USTA.search(t):
+        return 1
+    if P3_SAGLIK.search(t):
+        return 2
+    return 3
+
+
 # ---------------- RAPOR ----------------
 E = lambda x: htmllib.escape(str(x)) if x not in (None, "") else ""
 
@@ -2709,6 +2971,9 @@ def card_html(a):
     if a.get("_puan_uyari"):
         uyarilar.append("puan")
         etiket.append(f'<span class="tag red">{I("alert")} {E(a["_puan_uyari"])}</span>')
+    for t in a.get("_etiketler") or ():
+        ikon, t = t if isinstance(t, (tuple, list)) else ("briefcase", t)
+        etiket.append(f'<span class="tag">{I(ikon)} {E(t)}</span>')
     if a.get("_model") in GROQ_ZAYIF:
         etiket.append(f'<span class="tag">{I("bot")} yedek model: {E(a.get("_model"))} (doğrula)</span>')
     if ek_var or ikamet_var:
@@ -2732,7 +2997,7 @@ def card_html(a):
     baslik = poz_adi(a) or a.get("_baslik")
     arama = _tr_kucuk(" ".join(str(x or "") for x in (baslik, a.get("kurum"), a.get("_kaynak"), a.get("kisaOzet"),
                                            a.get("kpssTuru"), a.get("ekSartlar"), a.get("_il"),
-                                           a.get("alesSarti"), a.get("yabanciDilSarti"))))
+                                           a.get("alesSarti"), a.get("yabanciDilSarti"), a.get("belgeSarti"))))
     il = a.get("_il") or ""
     yer_html = (f'<div class="yer">{I("pin")}<b>{E(il)}</b></div>' if il
                 else f'<div class="yer yok">{I("pin")}Şehir ilanda belirtilmemiş</div>')
@@ -2741,6 +3006,11 @@ def card_html(a):
         sart_html = (f"<div><dt>ALES</dt><dd>{E(a.get('alesSarti') or 'Belirtilmemiş')}</dd></div>"
                      f"<div><dt>Yabancı dil</dt><dd>{E(a.get('yabanciDilSarti') or 'Belirtilmemiş')}</dd></div>"
                      f"<div><dt>Lisansüstü</dt><dd>{E(a.get('lisansustuSarti') or 'Belirtilmemiş')}</dd></div>")
+    elif a.get("_p3"):
+        ikamet_cls = ' class="bad"' if ikamet_var else ""
+        sart_html = (f"<div><dt>Belge / alan</dt><dd>{E(a.get('belgeSarti') or 'Belirtilmemiş')}</dd></div>"
+                     f"<div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>"
+                     f"<div><dt>İkamet</dt><dd{ikamet_cls}>{E(ikamet)}</dd></div>")
     else:
         ikamet_cls = ' class="bad"' if ikamet_var else ""
         sart_html = (f"<div><dt>KPSS · {E(a.get('kpssDurumu') or 'Belirtilmemiş')}</dt><dd>{E(a.get('kpssTuru') or 'belirtilmemiş')}</dd></div>"
@@ -2883,7 +3153,8 @@ def build_report(bolum, tum, log_rows, yeni_sayisi, okunanlar, groq_notu, dolmus
         teknik.append(f'<h3>{I("eye")}İkinci yapay zekâ kontrolü</h3><p class="note">Elenen ilanlardan {denetim["n"]} örnek farklı bir '
                       f'modele yeniden okutuldu (sağlayıcı: {E(denetim["saglayici"])}); yapılamayan: {denetim["yapilamadi"]}; '
                       f'şüpheli: {len(denetim["supheli"])}</p><ul>{li}</ul>')
-    teknik.append(f'<p><a href="onlisans.html">İkinci rapor: önlisans &amp; engelli kadro ilanları</a></p>')
+    teknik.append(f'<p><a href="onlisans.html">İkinci rapor: önlisans &amp; engelli kadro ilanları</a> · '
+                  f'<a href="ortaogretim.html">Üçüncü rapor: usta &amp; lise kadro ilanları</a></p>')
     paneller.append(P("<b>Teknik ayrıntılar</b> <small>kaynak durumu, bütünlük ve denetim</small>", "".join(teknik), icon="sliders"))
     paneller.append(P(f'<b>Bugün listede görülen tüm ilanlar</b> <small>{len(okunanlar)} ilan: okundu mu, sonuç ne?</small>',
                       okunan_html, icon="list"))
@@ -3001,7 +3272,13 @@ def p2_rapor(ads, bugun, state):
         c["_yeni"] = c.get("_ilk") == TODAY and TODAY != state.get("first_run")
         c["_uyum"] = uyum_puani(c)
     dolmus = birlestir(dolmus, kategori_sirasi)
-    # SBB'de içerik okunmadığı için başlığı uygun görünenler elle kontrol listesi olur
+    gruplar["_uymayan"] = birlestir(uymayan)
+    gruplar["_fiziksel"] = birlestir(fiziksel)
+    return gruplar, dolmus, _sbb_elle(ads, bugun, ENGEL_BASLIK), bekleyen
+
+
+def _sbb_elle(ads, bugun, desen, en_cok=40):
+    """SBB'de içerik okunmadığı için başlığı profile uygun görünenler elle kontrol listesi olur."""
     elle, gorulen = [], set()
     for key in bugun:
         k = ads.get(key)
@@ -3009,13 +3286,143 @@ def p2_rapor(ads, bugun, state):
             continue
         kurum, ilan = _sbb_parcala(k.get("baslik"))
         t = f"{kurum} {ilan}"
-        if ENGEL_BASLIK.search(t) and not re.search(r"iptal|düzeltme|süre\s*uzat", t, re.I) and t.lower() not in gorulen:
+        if desen.search(t) and not re.search(r"iptal|düzeltme|süre\s*uzat", t, re.I) and t.lower() not in gorulen:
             gorulen.add(t.lower())
             elle.append({"link": k.get("url_gercek") or SBB_ANA, "baslik": t[:160], "kaynak": SBB_ADI,
                          "neden": k.get("hata") or "içerik okunamadı"})
+    return elle[:en_cok]
+
+
+def p3_karti(k, key, an):
+    """Üçüncü profil analizinden kart verisi (rapor ve arşiv ortak)."""
+    a = dict(an)
+    a.update({"link": k.get("url_gercek") or key, "_kaynak": k.get("kaynak"), "_baslik": k.get("baslik"), "_p3": True,
+              "_bitis": tarih_ayrisir(an.get("basvuruBitis")), "_ilk": k.get("first_seen"),
+              "_imza": imza(k.get("metin") or k.get("p2metin")),
+              "_il": il_bul(an.get("gorevYeri"), an.get("kurum"), k.get("baslik"), an.get("pozisyon"),
+                            (k.get("metin") or k.get("p2metin") or "")[:800])})
+    return a
+
+
+def p3_rapor(ads, bugun, state, profile=None):
+    """Üçüncü profil (ortaöğretim · usta/mekanik) için bugün listede olan ilanları kategorilere ayırır."""
+    profile = profile or PROFIL3
+    bugun_tarih = TR_NOW.date()
+    gruplar = {kat: [] for kat in P3_KATEGORILER}
+    dolmus, bekleyen, uymayan, fiziksel = [], 0, [], []
+    for key in bugun:
+        k = ads.get(key)
+        if not k or (k.get("kaynak") == SBB_ADI and not k.get("detail_checked")):
+            continue
+        p3 = k.get("p3") or {}
+        if p3.get("aday") and not p3.get("analiz"):
+            bekleyen += 1
+        an = p3.get("analiz")
+        if not an:
+            continue
+        a = p3_karti(k, key, an)
+        if an.get("kategori") not in gruplar:
+            a["_uygunsuz"] = dogrula3(an, k.get("baslik", "")) or "bu profil için uygun ilan değil"
+            uymayan.append(a)
+            continue
+        neden = dogrula3(an, k.get("baslik", ""))
+        p_neden, a["_puan_notu"], a["_puan_uyari"], a["_etiketler"] = profil3_kontrol(a, profile)
+        neden = neden or p_neden
+        if neden:
+            a["_uygunsuz"] = neden
+            uymayan.append(a)
+        elif a["_bitis"] and a["_bitis"] < bugun_tarih:
+            dolmus.append(a)
+        elif FIZIKSEL.search(f"{poz_adi(a)} {a.get('_baslik') or ''} {a.get('ekSartlar') or ''}"):
+            fiziksel.append(a)           # zabıta/itfaiye/bekçi/güvenlik/boy-kilo şartlı kadrolar ayrı bölüme
+        else:
+            gruplar[an["kategori"]].append(a)
+    kartlar = birlestir([c for kat in P3_KATEGORILER for c in gruplar[kat]], P3_KATEGORILER)
+    gruplar = {kat: [c for c in kartlar if c["kategori"] == kat] for kat in P3_KATEGORILER}
+    fiziksel = birlestir(fiziksel)
+    for c in kartlar + fiziksel:
+        c["_yeni"] = c.get("_ilk") == TODAY and TODAY != state.get("first_run")
+        c["_uyum"] = uyum_puani(c)
     gruplar["_uymayan"] = birlestir(uymayan)
-    gruplar["_fiziksel"] = birlestir(fiziksel)
-    return gruplar, dolmus, elle[:40], bekleyen
+    gruplar["_fiziksel"] = fiziksel
+    return gruplar, birlestir(dolmus, P3_KATEGORILER), _sbb_elle(ads, bugun, ORTA_BASLIK), bekleyen
+
+
+def build_report3(gruplar, dolmus, elle, bekleyen, groq_notu, run_metrics=None, profile=None):
+    profile = profile or PROFIL3
+    cards = lambda items: _kartlar(items, sira_anahtari)
+    P = report_ui.panel
+    anagrup = {k: v for k, v in gruplar.items() if not k.startswith("_")}
+    yeni = sum(1 for g in anagrup.values() for c in g if c.get("_yeni"))
+    toplam = sum(len(g) for g in anagrup.values())
+    acil = _acil_sayisi([c for g in anagrup.values() for c in g])
+    paneller = []
+    if gruplar.get("_fiziksel"):
+        paneller.append(P(f'<b>Fiziksel/boy-kilo şartı aranan kadrolar (bekçi, güvenlik, zabıta vb.)</b> '
+                          f'<small>{len(gruplar["_fiziksel"])} ilan</small>', cards(gruplar["_fiziksel"]), icon="shield"))
+    if gruplar.get("_uymayan"):
+        satir = "".join(f'<li><a href="{E(a["link"])}" target="_blank" rel="noopener">{E(poz_adi(a) or a.get("_baslik"))}</a> — '
+                        f'{E(a.get("kurum"))} <span class="tag red">{E(a["_uygunsuz"])}</span></li>'
+                        for a in gruplar["_uymayan"])
+        paneller.append(P(f'<b>Uygun görünmediği için gizlenen ilanlar</b> <small>{len(gruplar["_uymayan"])} ilan</small>',
+                          f"<ul>{satir}</ul>", icon="ban"))
+    if elle:
+        satir = "".join(f'<li><a href="{E(x["link"])}" target="_blank" rel="noopener">{E(x["baslik"])}</a> '
+                        f'<span class="tag">{E(x["kaynak"])}</span> <span class="tag red">{E(x.get("neden") or "")}</span></li>'
+                        for x in elle)
+        paneller.append(P(f'<b>SBB\'de görülen, elle kontrol edilecek</b> <small>{len(elle)} ilan: içeriği bu '
+                          f'çalıştırmada okunamadı (neden yanında)</small>', f"<ul>{satir}</ul>", icon="search"))
+    if dolmus:
+        satir = "".join(f'<li><a href="{E(a["link"])}" target="_blank" rel="noopener">{E(poz_adi(a) or a.get("_baslik"))}</a> '
+                        f'— {E(a.get("kurum"))} (son gün: {a["_bitis"].strftime("%d.%m.%Y")})</li>' for a in dolmus)
+        paneller.append(P(f'<b>Süresi dolmuş, gizlenen ilanlar</b> <small>{len(dolmus)} ilan</small>',
+                          f"<ul>{satir}</ul>", icon="hourglass"))
+    bekle = f"{bekleyen} ilan analiz kuyruğunda (sonraki çalıştırmalarda işlenecek)" if bekleyen else ""
+    belgeler = "; ".join(E(b) for b in profile.get("belgeler") or [])
+    bos = [ad for anahtar, ad in (("yas", "yaş"), ("cinsiyet", "cinsiyet"), ("saglik_dali", "sağlık meslek lisesi dalı"))
+           if profile.get(anahtar) in (None, "")]
+    if profile.get("kpss_ortaogretim") is None and not profile.get("kpss_yok"):
+        bos.append("KPSS P94 puanı")
+    bilgi = []
+    if profile.get("yas"):
+        bilgi.append(f'{profile["yas"]} yaş')
+    if profile.get("cinsiyet"):
+        bilgi.append(E(profile["cinsiyet"]))
+    if profile.get("saglik_dali"):
+        bilgi.append(f'sağlık meslek lisesi {E(profile["saglik_dali"])} mezunu')
+    if profile.get("kpss_yok"):
+        bilgi.append("KPSS puanı yok: KPSS şartı olan ilanlar gizlenir")
+    if profile.get("tercih_il"):
+        bilgi.append(f'{E(profile["tercih_il"])}\'te oturuyor: {E(profile["tercih_il"])} ilanları öne alınır, başka ilde '
+                     f'ikamet şartı olanlar gizlenmez, "taşınman gerekir" etiketi taşır')
+    if profile.get("tecrube_yil") is None:
+        bilgi.append("deneyim şartı olan ilanlar da gösterilir (istenen yıl kartta yazar)")
+    profil_notu = (f'Profil: {"; ".join(bilgi) + ". " if bilgi else ""}Belgeler: {belgeler}. '
+                   f'Uzmanlık: {E(profile.get("uzmanlik") or "")}. Ustalık / MYK belgesinin yettiği oto tamir, lastik ve '
+                   f'rot-balans kadroları en üstte; ardından lise düzeyi sağlık kadroları ve lise mezunlarına açık diğer '
+                   f'kadrolar (sürekli işçi, memur, şoför, destek personeli…). Yalnız engelli/eski hükümlü kontenjanına '
+                   f'açık ilanlar ve başka mesleğin belgesini isteyenler gizlenir.')
+    if bos:
+        profil_notu += (f' <b>Profilde boş bırakılanlar:</b> {E(", ".join(bos))}. Bu şartlar ilanı gizlemez, kartta '
+                        f'etiket olarak yazar; <code>data/profiles.json</code> içinde doldurulunca uymayan ilanlar gizlenir.')
+    govde = (
+        f'<p class="note">{profil_notu}</p>'
+        + report_ui.toolbar([("usta", "Usta / mekanik"), ("saglik", "Sağlık (lise)"), ("lise", "Lise mezunu")])
+        + report_ui.section("usta", "Oto tamir · lastik · rot-balans · mekanik kadroları", len(gruplar["USTA_MEKANIK"]),
+                            cards(gruplar["USTA_MEKANIK"]), icon="wrench")
+        + report_ui.section("saglik", "Ortaöğretim düzeyi sağlık kadroları", len(gruplar["SAGLIK_LISE"]),
+                            cards(gruplar["SAGLIK_LISE"]), icon="heart")
+        + report_ui.section("lise", "Lise mezunlarına açık diğer kadrolar", len(gruplar["ORTAOGRETIM"]),
+                            cards(gruplar["ORTAOGRETIM"]), icon="cap")
+        + _kosu_ozeti(run_metrics) + "".join(paneller)
+        + '<p class="note" style="margin-top:18px">Not: Kamu işçi alımlarının çoğu İŞKUR üzerinden noter kurasıyla '
+          'yapılır; başvuru için İŞKUR kaydı gerekir. Sağlık Bakanlığı\'nın kendi KPSS tercih alımları bu kaynaklarda '
+          'yer almaz; ayrıca takip edilmelidir.</p>')
+    zaman = TR_NOW.strftime('%d.%m.%Y %H:%M')
+    return report_ui.page(
+        "Ortaöğretim ve Usta Kadro İlanları", govde, "ortaogretim",
+        report_ui.hero(f'{E(profile["name"])}: {E(profile["education"])}', _ozet_satiri(zaman, toplam, yeni, acil),
+                       E(bekle or groq_notu).lstrip("— ").strip()), zaman)
 
 
 def build_report2(gruplar, dolmus, elle, bekleyen, groq_notu, run_metrics=None):
@@ -3109,8 +3516,11 @@ def arsiv_ilanlari(ads, bugun_tarih=None):
     v = (birlestir([a for a in v if a["kategori"] != "ARS_GOR"], ("BOLUM", "TUM_LISANS"))
          + birlestir([a for a in v if a["kategori"] == "ARS_GOR"], ("ARS_GOR",)))
     b = birlestir(b, ("ENGELLI_KADRO", "ANESTEZI_SAGLIK", "ONLISANS"))
-    bugun_tarih = bugun_tarih or TR_NOW.date()
+    sira = _arsiv_sira(bugun_tarih or TR_NOW.date())
+    return sorted(v, key=sira), sorted(b, key=sira)
 
+
+def _arsiv_sira(bugun_tarih):
     def sira(a):       # önce süresi en yakın biten aktifler, sonra tarihi belirsizler, en sonda yeni → eski süresi dolanlar
         b_ = a.get("_bitis")
         if b_ and b_ >= bugun_tarih:
@@ -3118,7 +3528,20 @@ def arsiv_ilanlari(ads, bugun_tarih=None):
         if not b_:
             return (1, -(tarih_ayrisir(a.get("_ilk")) or datetime.date.min).toordinal())
         return (2, -b_.toordinal())
-    return sorted(v, key=sira), sorted(b, key=sira)
+    return sira
+
+
+def arsiv_ilanlari3(ads, bugun_tarih=None):
+    """Üçüncü profilin veritabanındaki bütün ilgili ilanları (gizleme kuralına takılanlar hariç)."""
+    y = []
+    for key, k in ads.items():
+        an = (k.get("p3") or {}).get("analiz")
+        if an and an.get("kategori") in P3_KATEGORILER and not dogrula3(an, k.get("baslik", "")):
+            a = p3_karti(k, key, an)
+            a["_son_gorulme"] = k.get("last_seen")
+            if not profil3_kontrol(a)[0]:
+                y.append(a)
+    return sorted(birlestir(y, P3_KATEGORILER), key=_arsiv_sira(bugun_tarih or TR_NOW.date()))
 
 
 def arsiv_karti(a, bugun_tarih=None):
@@ -3171,25 +3594,28 @@ def build_arsiv(ads, bugun_tarih=None):
     """docs/arsiv.html: iki profilin bütün ilgili ilanları, süresi dolanlar dahil; arama ve filtreyle."""
     bugun_tarih = bugun_tarih or TR_NOW.date()
     v, b = arsiv_ilanlari(ads, bugun_tarih)
+    y = arsiv_ilanlari3(ads, bugun_tarih)
 
     def kartlar(items):
         return "\n".join(arsiv_karti(a, bugun_tarih) for a in items) or '<p class="empty">Henüz ilan yok.</p>'
 
-    aktif = sum(1 for a in v + b if a.get("_bitis") and a["_bitis"] >= bugun_tarih
+    aktif = sum(1 for a in v + b + y if a.get("_bitis") and a["_bitis"] >= bugun_tarih
                 and not ((tarih_ayrisir(a.get("basvuruBaslangic")) or bugun_tarih) > bugun_tarih))
-    v_ad, b_ad = E(PROFIL["name"]), E(PROFIL2["name"])
+    v_ad, b_ad, y_ad = E(PROFIL["name"]), E(PROFIL2["name"]), E(PROFIL3["name"])
     govde = (
         '<p class="note">Şimdiye kadar bulunan bütün ilgili ilanlar burada kalır: süresi dolanlar ve kaynak '
         'sitelerden kalkanlar dahil. Kurum, şehir ya da pozisyon yazarak arayabilirsin. Başvurduğun ve '
         '“uygun değil” dediğin ilanlar ayrı sekmelere taşınır.</p>'
-        + report_ui.toolbar([("arsiv-v", f"{PROFIL['name']}: lisans"), ("arsiv-b", f"{PROFIL2['name']}: önlisans & engelli")],
+        + report_ui.toolbar([("arsiv-v", f"{PROFIL['name']}: lisans"), ("arsiv-b", f"{PROFIL2['name']}: önlisans & engelli"),
+                             ("arsiv-y", f"{PROFIL3['name']}: usta & lise")],
                             report_ui.ARSIV_CHIPS)
         + report_ui.section("arsiv-v", f"{v_ad}: {E(PROFIL['education'])}", len(v), kartlar(v), icon="target")
-        + report_ui.section("arsiv-b", f"{b_ad}: {E(PROFIL2['education'])}", len(b), kartlar(b), icon="access"))
+        + report_ui.section("arsiv-b", f"{b_ad}: {E(PROFIL2['education'])}", len(b), kartlar(b), icon="access")
+        + report_ui.section("arsiv-y", f"{y_ad}: {E(PROFIL3['education'])}", len(y), kartlar(y), icon="wrench"))
     zaman = TR_NOW.strftime('%d.%m.%Y %H:%M')
     return report_ui.page(
         "İlan Arşivi", govde, "arsiv",
-        report_ui.hero("İlan arşivi", f"{len(v) + len(b)} ilan · {aktif} tanesinin başvurusu sürüyor"), zaman)
+        report_ui.hero("İlan arşivi", f"{len(v) + len(b) + len(y)} ilan · {aktif} tanesinin başvurusu sürüyor"), zaman)
 
 
 def arsiv_yaz(ads=None):
@@ -3330,7 +3756,7 @@ def main():
         ctx.on("response", on_resp)
         list_page, detail_page = ctx.new_page(), ctx.new_page()
         source_batches = []
-        analiz_kuyrugu, log_by_name, analiz2_kuyrugu, akademik_kuyrugu = [], {}, [], []
+        analiz_kuyrugu, log_by_name, analiz2_kuyrugu, akademik_kuyrugu, analiz3_kuyrugu = [], {}, [], [], []
         havuz_eleme, havuz_ilgisiz = [], []      # ikinci yapay zekânın denetleyeceği elenmiş ilanlar (bu çalıştırmada işlenenler)
 
         # Stage 1: collect every source before spending time or quota on analysis.
@@ -3468,6 +3894,14 @@ def main():
                 if p2.get("aday") and not p2.get("analiz"):
                     k["p2metin"] = metin[:8000]
                     analiz2_kuyrugu.append((oncelik2(baslik, metin), key, baslik, metin))
+                # Üçüncü profil (ortaöğretim · usta/mekanik): ilan metni SQLite'ta kalıcı, ayrı kopya gerekmez
+                p3 = k.get("p3") or {}
+                if degisti or p3.get("v") != P3_VERSION:
+                    p3 = {"v": P3_VERSION,
+                          "aday": bool(not AKADEMIK_BASLIK.search(baslik) and ADAY3_ANAHTAR.search(metin + " " + baslik))}
+                    k["p3"] = p3
+                if p3.get("aday") and not p3.get("analiz"):
+                    analiz3_kuyrugu.append((oncelik3(baslik, metin), key, baslik, metin))
                 akademik = bool(AKADEMIK_BASLIK.search(baslik))
                 # akademik ilanlar eskiden analizsiz eleniyordu: yeni sürümle bir kez yeniden değerlendirilir
                 akademik_eski = akademik and k.get("ag_v") != ARSGOR_VERSION and not (
@@ -3578,6 +4012,26 @@ def main():
                 ads[key]["p2"]["analiz"] = sonuc
                 ads[key].pop("p2metin", None)
                 if p2_denenen % 10 == 0:
+                    save_state(state)
+            save_state(state)
+
+        # Stage 3c: üçüncü profil analizi (ortaöğretim · usta/mekanik; kalan kotayla)
+        p3_denenen = 0
+        if GROQ_API_KEY:
+            analiz3_kuyrugu.sort(key=lambda x: x[0])
+            print(f"Üçüncü profil analiz kuyruğu: {len(analiz3_kuyrugu)} ilan")
+            for _, key, baslik, metin in analiz3_kuyrugu:
+                if GROQ_DEAD or zaman_doldu() or p3_denenen >= P3_MAX_ANALIZ:
+                    break
+                p3_denenen += 1
+                sonuc = analiz3(baslik, metin)
+                if not GROQ_DEAD:
+                    time.sleep(GROQ_SLEEP_SEC)
+                if not sonuc:
+                    run_metrics["analysis_errors"] += 1
+                    continue
+                ads[key]["p3"]["analiz"] = sonuc
+                if p3_denenen % 10 == 0:
                     save_state(state)
             save_state(state)
 
@@ -3693,6 +4147,9 @@ def main():
     p2_bolumler, p2_dolmus, p2_elle, p2_bekleyen = p2_rapor(ads, bugun, state)
     with open("docs/onlisans.html", "w", encoding="utf-8") as f:
         f.write(build_report2(p2_bolumler, p2_dolmus, p2_elle, p2_bekleyen, groq_notu, run_metrics))
+    p3_bolumler, p3_dolmus, p3_elle, p3_bekleyen = p3_rapor(ads, bugun, state)
+    with open("docs/ortaogretim.html", "w", encoding="utf-8") as f:
+        f.write(build_report3(p3_bolumler, p3_dolmus, p3_elle, p3_bekleyen, groq_notu, run_metrics))
     report_ui.uygulama_sayfalarini_yaz("docs")
     try:
         arsiv_yaz(ads)
@@ -3707,6 +4164,8 @@ def main():
     )
     print(f"İkinci rapor: engelli {len(p2_bolumler['ENGELLI_KADRO'])}, sağlık {len(p2_bolumler['ANESTEZI_SAGLIK'])}, "
           f"önlisans {len(p2_bolumler['ONLISANS'])}, beklemede {p2_bekleyen}")
+    print(f"Üçüncü rapor: usta {len(p3_bolumler['USTA_MEKANIK'])}, sağlık {len(p3_bolumler['SAGLIK_LISE'])}, "
+          f"lise {len(p3_bolumler['ORTAOGRETIM'])}, beklemede {p3_bekleyen}")
     print(f"Bitti. Bölüm: {len(bolum)}, Tüm lisans: {len(tum)}, Arş./Öğr. Gör.: {len(akademik)}, Süresi dolmuş: {len(dolmus)}, Yeni: {yeni_sayisi}, Elle kontrol: {len(elle)}, Beklemede: {bekleyen}")
 
 

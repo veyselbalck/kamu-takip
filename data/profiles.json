@@ -17,5 +17,23 @@
     "kpss_onlisans": 66,
     "kpss_turu": "P93",
     "ekpss": 62
+  },
+  "kardesim": {
+    "name": "Y",
+    "education": "Ortaöğretim (Sağlık Meslek Lisesi) · Oto tamir ustası",
+    "kpss_turu": "P94",
+    "kpss_ortaogretim": null,
+    "kpss_yok": true,
+    "saglik_dali": "Hemşire Yardımcılığı",
+    "belgeler": [
+      "MYK onaylı, uluslararası geçerli Mesleki Yeterlilik Belgesi: Mekaniker (Tamirci), Seviye 4",
+      "Tamirci ustalık belgesi (3308 sayılı Mesleki Eğitim Kanunu)"
+    ],
+    "uzmanlik": "rot-balans ayarı, lastik bakım ve onarımı, oto mekanik bakım-onarım",
+    "yas": 24,
+    "cinsiyet": "Erkek",
+    "tecrube_yil": null,
+    "ikamet_il": null,
+    "tercih_il": "Gaziantep"
   }
 }

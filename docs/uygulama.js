@@ -824,7 +824,7 @@
     if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 8;
     if (BASV) sayfaBagla();
     if (dosya === 'arsiv.html') {         // arşivde kullanıcının kendi profil bölümü açılır
-      var benim = (KUL[oturum.kadi] || {}).rapor === 'onlisans.html' ? 'arsiv-b' : 'arsiv-v';
+      var benim = { 'onlisans.html': 'arsiv-b', 'ortaogretim.html': 'arsiv-y' }[(KUL[oturum.kadi] || {}).rapor] || 'arsiv-v';
       document.dispatchEvent(new CustomEvent('kamu:sekme', { detail: benim }));
     }
     yukle().then(function () { degisti(); if (BASV) hedefeKaydir(); }, function (err) {
