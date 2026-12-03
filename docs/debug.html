@@ -114,6 +114,10 @@ p.note{max-width:62ch}
 .warn{display:flex;gap:8px;background:var(--warn-soft);color:var(--warn);padding:8px 12px;border-radius:10px;font-size:13.5px;margin-top:10px}
 .warn .ic{margin-top:3px}
 .card p.sum{margin:10px 0 0;font-size:15px;line-height:1.6;max-width:72ch}
+.card.mini{padding:14px 18px 12px}
+.card.mini .ttl{font-size:16px}
+.card.mini p.sum{font-size:14px;color:var(--muted);margin-top:8px}
+.card.mini .actions{margin-top:10px}
 details.ev{margin-top:8px;font-size:13px;color:var(--muted)}
 details.ev summary{cursor:pointer;display:inline-block;color:var(--muted);font-weight:600}
 details.ev blockquote{margin:6px 0 0;padding:4px 12px;border-left:2px solid var(--line);font-style:italic;max-width:72ch}
@@ -184,7 +188,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;max-width:60ch}
  details.panel:not([open])>.panel-b{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style><script src="ayarlar.js?v=60e688ff28"></script><script src="uygulama.js?v=12baf80c86"></script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol><symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9h14M12 9v6M9 21l3-6 3 6"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="m22 10-10-5-10 5 10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.31V2M8.5 2h7"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol></defs></svg><header class="topbar"><div class="in"><div class="brand"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Kamu İlan Takip</span></div><nav class="tabs" aria-label="Sayfalar"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Ana rapor</a><a href="onlisans.html"><svg class="ic" aria-hidden="true"><use href="#i-access"/></svg>Önlisans &amp; Engelli</a><a href="debug.html" class=on aria-current=page><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Tanı</a></nav><button class="iconbtn" id="tema" aria-label="Tema değiştir" title="Açık/koyu tema"><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button></div></header><main class="wrap"><header class="pagehead"><h1>Tanı sayfası</h1><p class="meta">02.12.2026 11:17 · 13 adım</p></header><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İlan.gov.tr</b> <small>sitede toplam: 149, okunan: 150, sayfalama: currentPage</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.ilan.gov.tr/ilan/tum-ilanlar/personel-alimi?ats=5&amp;currentPage=13<br><b>Başlık:</b> ilan.gov.tr - Türkiye&#x27;nin İlan Portalı</p><img src="debug/s0.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>Tüm İlanlar  
+</style><script src="ayarlar.js?v=5441945ad5"></script><script src="uygulama.js?v=12baf80c86"></script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol><symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 9h14M12 9v6M9 21l3-6 3 6"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="m22 10-10-5-10 5 10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.31V2M8.5 2h7"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol></defs></svg><header class="topbar"><div class="in"><div class="brand"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span>Kamu İlan Takip</span></div><nav class="tabs" aria-label="Sayfalar"><a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Ana rapor</a><a href="onlisans.html"><svg class="ic" aria-hidden="true"><use href="#i-access"/></svg>Önlisans &amp; Engelli</a><a href="debug.html" class=on aria-current=page><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Tanı</a><a href="arsiv.html"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Arşiv</a><a href="basvurular.html"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Başvurularım</a></nav><button class="iconbtn" id="tema" aria-label="Tema değiştir" title="Açık/koyu tema"><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button></div></header><main class="wrap"><header class="pagehead"><h1>Tanı sayfası</h1><p class="meta">03.12.2026 11:47 · 13 adım</p></header><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İlan.gov.tr</b> <small>sitede toplam: 163, okunan: 163, sayfalama: currentPage</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.ilan.gov.tr/ilan/tum-ilanlar/personel-alimi?ats=5&amp;currentPage=14<br><b>Başlık:</b> ilan.gov.tr - Türkiye&#x27;nin İlan Portalı</p><img src="debug/s0.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>Tüm İlanlar  
 Kurumsal
 Destek
 İletişim
@@ -197,7 +201,7 @@ Yardım
  PERSONEL ALIMI
 Ana Sayfa
 Kategoriler
-Kamu-Akademik Personel (149)
+Kamu-Akademik Personel (163)
 Kelime ile Arayınız
 İlan Yeri
 Lütfen İl Seçiniz
@@ -219,11 +223,19 @@ Başvuru Süresi
 İlan Ara
 Görünüm
 Tarihe göre sıralama
-Toplam 149 ilan
+Toplam 163 ilan
 Kurum
 Başlık
 İlan Numarası
 Şehir
+DOĞANYOL BELEDİYE BAŞKANLIĞI
+İptal İlanı (Doğanyol Belediye Başkanlığı)
+DPB845541
+MALATYA
+AKHİSAR BELEDİYE BAŞKANLIĞI
+Manisa İli Akhisar Belediye Başkanlığından Memur Alım İlanı
+DPB845537
+MANİSA
 DOĞANYOL BELEDİYE BAŞKANLIĞI
 Doğanyol Belediye Başkanlığı Sözleşmeli Personel Alım İlanı
 DPB845528
@@ -251,15 +263,15 @@ sayfa
 sayfa
 ...
 sayfa
-9
-sayfa
 10
 sayfa
 11
 sayfa
 12
-Şu sayfadasınız
+sayfa
 13
+Şu sayfadasınız
+14
 Sonraki 
 sayfa</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; /
 &#x27;Tüm İlanlar&#x27; -&gt; /ilan/tum-ilanlar
@@ -296,11 +308,11 @@ sayfa</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; /
 &#x27;&#x27; -&gt; https://www.linkedin.com/company/ilan-gov-tr/
 &#x27;Üye Ol&#x27; -&gt; /uyelik/uye-ol
 &#x27;Giriş Yap&#x27; -&gt; /uyelik/giris
-&#x27;&#x27; -&gt; https://www.ilan.gov.tr/ilan/2295492/emlak-arsa-5-adet-arsa-ihale-ile-satilacaktir
 &#x27;TÜM İLANLAR&#x27; -&gt; /ilan/tum-ilanlar
 &#x27;İCRA&#x27; -&gt; /ilan/tum-ilanlar/icra?ats=2
 &#x27;İHALE&#x27; -&gt; /ilan/tum-ilanlar/ihale?ats=3
-&#x27;TEBLİGAT&#x27; -&gt; /ilan/tum-ilanlar/tebligat?ats=4</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>GET 200 https://www.ilan.gov.tr//assets/appconfig.production.json
+&#x27;TEBLİGAT&#x27; -&gt; /ilan/tum-ilanlar/tebligat?ats=4
+&#x27;PERSONEL ALIMI&#x27; -&gt; /ilan/tum-ilanlar/personel-alimi?ats=5</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>GET 200 https://www.ilan.gov.tr//assets/appconfig.production.json
    yanıt: {
   &quot;remoteServiceBaseUrl&quot;: &quot;https://www.ilan.gov.tr/api&quot;,
   &quot;appBaseUrl&quot;: &quot;https://www.ilan.gov.tr&quot;,
@@ -309,19 +321,19 @@ sayfa</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; /
 
 GET 200 https://www.ilan.gov.tr/api/AbpUserConfiguration/GetAll
    yanıt: {&quot;result&quot;:{&quot;multiTenancy&quot;:{&quot;isEnabled&quot;:false,&quot;ignoreFeatureCheckForHostUsers&quot;:false,&quot;sides&quot;:{&quot;host&quot;:&quot;Host&quot;,&quot;tenant&quot;:&quot;Tenant&quot;}},&quot;session&quot;:{&quot;userId&quot;:null,&quot;tenantId&quot;:1,&quot;impersonatorUserId&quot;:null,&quot;impersonatorTenantId&quot;:1,&quot;multiTenancySide&quot;:&quot;Tenant&quot;},&quot;localization&quot;:{&quot;currentCulture&quot;:{&quot;name&quot;:&quot;tr&quot;,&quot;displayN
-POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=788856649&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fwww.ilan.gov.tr%2Filan%2Ftum-ilanlar%2Fpersonel-alimi%3Fats%3D5&amp;ul=tr-tr&amp;dt=ilan.gov.tr%20-%20T%C3%B
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Session/GetCurrentLoginInformations
    yanıt: {&quot;result&quot;:{&quot;application&quot;:{&quot;version&quot;:&quot;5.0.0.0&quot;,&quot;releaseDate&quot;:&quot;2026-09-24T04:22:04Z&quot;,&quot;features&quot;:{}},&quot;user&quot;:null,&quot;tenant&quot;:{&quot;tenancyName&quot;:&quot;Default&quot;,&quot;name&quot;:&quot;Default&quot;,&quot;id&quot;:1}},&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
-GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Genel_Ust
-   yanıt: {&quot;result&quot;:{&quot;name&quot;:&quot;Turgutlu Belediye Başkanlığı Satış İlanı&quot;,&quot;imageName&quot;:&quot;S%C3%BCrman%C5%9Fet.png&quot;,&quot;imagePath&quot;:&quot;Dosyalar/resim&quot;,&quot;orderNo&quot;:null,&quot;attributeSetId&quot;:null,&quot;isActive&quot;:true,&quot;bannerPositionId&quot;:1,&quot;publishStartDate&quot;:&quot;2026-11-29T21:00:00Z&quot;,&quot;publishEndDate&quot;:&quot;2026-12-02T20:59:00Z&quot;,&quot;bannerType&quot;:&quot;UT
+GET 200 https://www.ilan.gov.tr/api/api/services/app/AdHomePage/GetRichMenuStats
+   yanıt: {&quot;result&quot;:[{&quot;id&quot;:2,&quot;key&quot;:&quot;İCRA&quot;,&quot;displayName&quot;:null,&quot;slug&quot;:&quot;İCRA&quot;,&quot;plateNumber&quot;:null,&quot;count&quot;:0,&quot;stats&quot;:[{&quot;id&quot;:1,&quot;key&quot;:&quot;Emlak&quot;,&quot;displayName&quot;:null,&quot;slug&quot;:&quot;Emlak&quot;,&quot;plateNumber&quot;:null,&quot;count&quot;:8704,&quot;stats&quot;:null,&quot;orderNo&quot;:25,&quot;statType&quot;:&quot;Category&quot;,&quot;logoPath&quot;:null,&quot;iconFullPath&quot;:null},{&quot;id&quot;:2,&quot;key&quot;:&quot;Vasıta&quot;,&quot;
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Popup_Genel
    yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
-GET 200 https://www.ilan.gov.tr/api/api/services/app/AdHomePage/GetRichMenuStats
-   yanıt: {&quot;result&quot;:[{&quot;id&quot;:2,&quot;key&quot;:&quot;İCRA&quot;,&quot;displayName&quot;:null,&quot;slug&quot;:&quot;İCRA&quot;,&quot;plateNumber&quot;:null,&quot;count&quot;:0,&quot;stats&quot;:[{&quot;id&quot;:1,&quot;key&quot;:&quot;Emlak&quot;,&quot;displayName&quot;:null,&quot;slug&quot;:&quot;Emlak&quot;,&quot;plateNumber&quot;:null,&quot;count&quot;:8688,&quot;stats&quot;:null,&quot;orderNo&quot;:25,&quot;statType&quot;:&quot;Category&quot;,&quot;logoPath&quot;:null,&quot;iconFullPath&quot;:null},{&quot;id&quot;:2,&quot;key&quot;:&quot;Vasıta&quot;,&quot;
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Genel_Ust
-   yanıt: {&quot;result&quot;:{&quot;name&quot;:&quot;Turgutlu Belediye Başkanlığı Satış&quot;,&quot;imageName&quot;:&quot;S%C3%BCrman%C5%9Fet.png&quot;,&quot;imagePath&quot;:&quot;Dosyalar/resim&quot;,&quot;orderNo&quot;:null,&quot;attributeSetId&quot;:null,&quot;isActive&quot;:true,&quot;bannerPositionId&quot;:24,&quot;publishStartDate&quot;:&quot;2026-11-29T21:00:00Z&quot;,&quot;publishEndDate&quot;:&quot;2026-12-02T20:59:00Z&quot;,&quot;bannerType&quot;:&quot;UTM&quot;,&quot;s
+   yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
+GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Genel_Ust
+   yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Genel_Sol
    yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
+POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=2002790884&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fwww.ilan.gov.tr%2Filan%2Ftum-ilanlar%2Fpersonel-alimi%3Fats%3D5&amp;ul=tr-tr&amp;dt=ilan.gov.tr%20-%20T%C3%
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Genel_Sol
    yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Genel_Sag
@@ -330,19 +342,19 @@ GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?b
    yanıt: {&quot;result&quot;:null,&quot;targetUrl&quot;:null,&quot;success&quot;:true,&quot;error&quot;:null,&quot;unAuthorizedRequest&quot;:false,&quot;__abp&quot;:true}
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Menu/GetBottomMenu
    yanıt: {&quot;result&quot;:[{&quot;id&quot;:81,&quot;parentId&quot;:null,&quot;url&quot;:null,&quot;title&quot;:&quot;KURUMSAL&quot;,&quot;children&quot;:[{&quot;id&quot;:86,&quot;parentId&quot;:81,&quot;url&quot;:&quot;/kurumsal-basin-ilan-kurumu&quot;,&quot;title&quot;:&quot;Basın İlan Kurumu&quot;,&quot;children&quot;:null,&quot;isSelected&quot;:false,&quot;contentTitle&quot;:&quot;-&quot;,&quot;contentSlug&quot;:&quot;-&quot;,&quot;contentDetail&quot;:&quot;-&quot;},{&quot;id&quot;:170,&quot;parentId&quot;:81,&quot;url&quot;:&quot;/kurumsal-t
-POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-E5HGE1NKEK&amp;gtm=45je6bi1v9116736288za20ozb9119647798zd9119647798xf1&amp;_p=1796199489905&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=356328613.1796199490&amp;frm
-POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-E5HGE1NKEK&amp;gtm=45je6bi1v9116736288za20gzb9119647798zd9119647798xf1&amp;_p=1796199489905&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AEAAAAQ&amp;ae=a&amp;are=1&amp;cid=3563286
+POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-E5HGE1NKEK&amp;gtm=45je6c11v9116736288za20ozb9119647798zd9119647798xf1&amp;_p=1796287778476&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=313904587.1796287779&amp;frm
+POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-E5HGE1NKEK&amp;gtm=45je6c11v9116736288za20gzb9119647798zd9119647798xf1&amp;_p=1796287778476&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AEAAAAQ&amp;ae=a&amp;are=1&amp;cid=3139045
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Icsayfa_Ust
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Icsayfa_Ust
+GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Icsayfa_Sol
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Icsayfa_Sol
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Icsayfa_Sag
-GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Icsayfa_Sol
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Icsayfa_Sag
 GET 200 https://www.ilan.gov.tr/api/api/services/app/Filter/GetAllFiltersOfSet?setIdAdType=5
 GET 200 https://www.ilan.gov.tr/api/api/services/app/AdHomePage/GetAdStatsByExternalInstitutions
 POST 200 https://www.ilan.gov.tr/api/api/services/app/Ad/AdsByFilter
    gövde: {&quot;keys&quot;:{&quot;ats&quot;:[5]},&quot;skipCount&quot;:0,&quot;maxResultCount&quot;:12}
-GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Mobil_Icsayfa_Orta</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>Resmî Gazete</b> <small>sitede toplam: 19, okunan: 19, personel ilanı: 8, PDF bulma: dizin linkleri</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4.htm<br><b>Başlık:</b> ÇEŞİTLİ İLANLAR</p><img src="debug/s1.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>2 Aralık 2026 ÇARŞAMBA
+GET 200 https://www.ilan.gov.tr/api/api/services/app/Banner/GetDetailUniversal?bannerPositionEnum=Icsayfa_Orta_IlanListeleme_IlanTuru5</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>Resmî Gazete</b> <small>sitede toplam: 20, okunan: 20, personel ilanı: 14, PDF bulma: dizin linkleri — taranmış PDF Gemini ile okundu: 1</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4.htm<br><b>Başlık:</b> ÇEŞİTLİ İLANLAR</p><img src="debug/s1.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>3 Aralık 2026 PERŞEMBE
 
 	
 
@@ -350,7 +362,7 @@ Resmî Gazete
 
 	
 
-Sayı : 33448
+Sayı : 33449
 
 
 
@@ -360,23 +372,7 @@ Sayı : 33448
 
 
 
-Acıbadem Mehmet Ali Aydınlar Üniversitesi Rektörlüğünden:
-
- 
-
-Necmettin Erbakan Üniversitesi Rektörlüğünden:
-
- 
-
-Niğde Ömer Halisdemir Üniversitesi Rektörlüğünden:
-
- 
-
-Sağlık Bakanlığı Strateji Geliştirme Başkanlığından:
-
- 
-
-Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Milli Emlak Genel Müdürlüğünden:
+Bartın Üniversitesi Rektörlüğünden:
 
  
 
@@ -384,15 +380,7 @@ Sağlık Bakanlığı Strateji Geliştirme Başkanlığından:
 
  
 
-Enerji ve Tabii Kaynaklar Bakanlığı Elektrik Üretim A.Ş. Genel Müdürlüğünden:
-
- 
-
-Enerji ve Tabii Kaynaklar Bakanlığı Türkiye Kömür İşletmeleri Kurumu Genel Müdürlüğünden:
-
- 
-
-İçişleri Bakanlığı İller İdaresi Genel Müdürlüğünden:
+Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Milli Emlak Genel Müdürlüğünden:
 
  
 
@@ -400,35 +388,63 @@ Enerji ve Tabii Kaynaklar Bakanlığı Türkiye Kömür İşletmeleri Kurumu Gen
 
  
 
-Kültür ve Turizm Bakanlığı Vakıflar Genel Müdürlüğünden:
+Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden:
 
  
 
-Milli Eğitim Bakanlığı Destek Hizmetleri Genel Müdürlüğünden:
+Ondokuz Mayıs Üniversitesi Rektörlüğünden:
 
  
 
-Milli Eğitim Bakanlığı Temel Eğitim Genel Müdürlüğünden:
+Adalet Bakanlığından:
 
  
 
-Sakarya Uygulamalı Bilimler Üniversitesi Rektörlüğünden:
+Karayolları Genel Müdürlüğünden:
 
  
 
-Yurtdışı Türkler ve Akraba Topluluklar Başkanlığından:
+Ankara Üniversitesi Rektörlüğünden:
 
  
 
-Çukurova Üniversitesi Rektörlüğünden:
+İzmir İli Bergama Belediye Başkanlığından:
 
  
 
-Necmettin Erbakan Üniversitesi Rektörlüğünden:
+Uşak Üniversitesi Rektörlüğünden:
 
  
 
-Yalova Üniversitesi Rektörlüğünden:
+Ankara Bilim Üniversitesi Rektörlüğünden:
+
+ 
+
+İstanbul Gedik Üniversitesi Rektörlüğünden:
+
+ 
+
+Kırşehir İli Mucur Belediye Başkanlığından:
+
+ 
+
+TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğünden:
+
+ 
+
+Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden:
+
+ 
+
+Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden:
+
+ 
+
+İstanbul Medeniyet Üniversitesi Rektörlüğünden:
+
+ 
+
+Mersin Üniversitesi Rektörlüğünden:
 
  
 
@@ -436,26 +452,27 @@ Kültür ve Turizm Bakanlığından:
 
  
 
- </pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;Acıbadem Mehmet Ali Aydınlar Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-1.pdf
-&#x27;Necmettin Erbakan Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-2.pdf
-&#x27;Niğde Ömer Halisdemir Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-3.pdf
-&#x27;Sağlık Bakanlığı Strateji Geliştirme Başkanlığından:&#x27; -&gt; 20261202-4-4.pdf
-&#x27;Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Milli Emlak Genel Müd&#x27; -&gt; 20261202-4-5.pdf
-&#x27;Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Gene&#x27; -&gt; 20261202-4-6.pdf
-&#x27;Enerji ve Tabii Kaynaklar Bakanlığı Elektrik Üretim A.Ş. Genel Müdürlü&#x27; -&gt; 20261202-4-7.pdf
-&#x27;Enerji ve Tabii Kaynaklar Bakanlığı Türkiye Kömür İşletmeleri Kurumu G&#x27; -&gt; 20261202-4-8.pdf
-&#x27;İçişleri Bakanlığı İller İdaresi Genel Müdürlüğünden:&#x27; -&gt; 20261202-4-9.pdf
-&#x27;İçişleri Bakanlığı Jandarma Genel Komutanlığından:&#x27; -&gt; 20261202-4-10.pdf
-&#x27;Kültür ve Turizm Bakanlığı Vakıflar Genel Müdürlüğünden:&#x27; -&gt; 20261202-4-11.pdf
-&#x27;Milli Eğitim Bakanlığı Destek Hizmetleri Genel Müdürlüğünden:&#x27; -&gt; 20261202-4-12.pdf
-&#x27;Milli Eğitim Bakanlığı Temel Eğitim Genel Müdürlüğünden:&#x27; -&gt; 20261202-4-14.pdf
-&#x27;Sakarya Uygulamalı Bilimler Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-15.pdf
-&#x27;Yurtdışı Türkler ve Akraba Topluluklar Başkanlığından:&#x27; -&gt; 20261202-4-16.pdf
-&#x27;Çukurova Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-17.pdf
-&#x27;Necmettin Erbakan Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-18.pdf
-&#x27;Yalova Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261202-4-19.pdf
-&#x27;Kültür ve Turizm Bakanlığından:&#x27; -&gt; 20261202-4-20.pdf</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 200 https://v2-ping-ns01-4878e6a4-2a79-41cc-93d6-0ffc5a9b6c2d.collector.p.analitik.bik.gov.tr/api/collect/check
-   gövde: {&quot;website&quot;:&quot;4878e6a4-2a79-41cc-93d6-0ffc5a9b6c2d&quot;,&quot;hostname&quot;:&quot;www.ilan.gov.tr&quot;,&quot;eventId&quot;:&quot;74cc565f-be27-4db7-b974-6e78bb2fd014&quot;,&quot;isBot&quot;:false,&quot;td&quot;:20,&quot;ts&quot;:1795379873000,&quot;timestamp&quot;:1796199538399,&quot;acti</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>Kariyer Kapısı</b> <small>IlanDetay linkleri doğrudan bulundu; sitede toplam: 28, okunan: 28, harici siteye giden (İlana Git): 2</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kariyerkapisi.gov.tr/isealim<br><b>Başlık:</b> Kariyer Kapısı - Anasayfa</p><img src="debug/s2.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>e-Devlet ile Giriş Sıkça Sorulan Sorular
+ </pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;Bartın Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-1.pdf
+&#x27;Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Gene&#x27; -&gt; 20261203-4-2.pdf
+&#x27;Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Milli Emlak Genel Müd&#x27; -&gt; 20261203-4-3.pdf
+&#x27;İçişleri Bakanlığı Jandarma Genel Komutanlığından:&#x27; -&gt; 20261203-4-4.pdf
+&#x27;Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden:&#x27; -&gt; 20261203-4-5.pdf
+&#x27;Ondokuz Mayıs Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-6.pdf
+&#x27;Adalet Bakanlığından:&#x27; -&gt; 20261203-4-7.pdf
+&#x27;Karayolları Genel Müdürlüğünden:&#x27; -&gt; 20261203-4-8.pdf
+&#x27;Ankara Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-9.pdf
+&#x27;İzmir İli Bergama Belediye Başkanlığından:&#x27; -&gt; 20261203-4-10.pdf
+&#x27;Uşak Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-11.pdf
+&#x27;Ankara Bilim Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-12.pdf
+&#x27;İstanbul Gedik Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-13.pdf
+&#x27;Kırşehir İli Mucur Belediye Başkanlığından:&#x27; -&gt; 20261203-4-14.pdf
+&#x27;TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-15.pdf
+&#x27;Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-16.pdf
+&#x27;Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-17.pdf
+&#x27;İstanbul Medeniyet Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-18.pdf
+&#x27;Mersin Üniversitesi Rektörlüğünden:&#x27; -&gt; 20261203-4-19.pdf
+&#x27;Kültür ve Turizm Bakanlığından:&#x27; -&gt; 20261203-4-20.pdf</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 200 https://v2-ping-ns01-4878e6a4-2a79-41cc-93d6-0ffc5a9b6c2d.collector.p.analitik.bik.gov.tr/api/collect/check
+   gövde: {&quot;website&quot;:&quot;4878e6a4-2a79-41cc-93d6-0ffc5a9b6c2d&quot;,&quot;hostname&quot;:&quot;www.ilan.gov.tr&quot;,&quot;eventId&quot;:&quot;d82e0d17-436a-4e27-8a35-5a339bbb150b&quot;,&quot;isBot&quot;:false,&quot;td&quot;:0,&quot;ts&quot;:1795379873000,&quot;timestamp&quot;:1796287828256,&quot;activ</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>Kariyer Kapısı</b> <small>IlanDetay linkleri doğrudan bulundu; sitede toplam: 30, okunan: 30, harici siteye giden (İlana Git): 2</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kariyerkapisi.gov.tr/isealim<br><b>Başlık:</b> Kariyer Kapısı - Anasayfa</p><img src="debug/s2.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>e-Devlet ile Giriş Sıkça Sorulan Sorular
 
 
 
@@ -466,6 +483,7 @@ ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ REKTÖRLÜĞÜ(1İLAN)
 AVRUPA BİRLİĞİ BAŞKANLIĞI(1İLAN)
 BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ(1İLAN)
 BARTIN ÜNİVERSİTESİ REKTÖRLÜĞÜ(1İLAN)
+DİCLE KALKINMA AJANSI(1İLAN)
 DOĞU KARADENİZ KALKINMA AJANSI(1İLAN)
 GELİR İDARESİ BAŞKANLIĞI(5İLAN)
 HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI(1İLAN)
@@ -473,6 +491,7 @@ HAZİNE VE MALİYE BAKANLIĞI(1İLAN)
 İÇİŞLERİ BAKANLIĞI(1İLAN)
 JANDARMA VE SAHİL GÜVENLİK AKADEMİSİ BAŞKANLIĞI(1İLAN)
 KARABAĞLAR BELEDİYE BAŞKANLIĞI(1İLAN)
+KARAYOLLARI GENEL MÜDÜRLÜĞÜ(1İLAN)
 MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜ(1İLAN)
 ORTA ANADOLU KALKINMA AJANSI(1İLAN)
 REKABET KURUMU BAŞKANLIĞI(1İLAN)
@@ -502,11 +521,7 @@ Tercih İlanı
 Öğretim Görevlisi
 Araştırma Görevlisi
 Askeri Personel İlanları
-Merkezi Yerleştirme (ÖSYM)
-Sürekli İşçi
-Geçici İşci
-Engelli İşçi
-Eski Hüküm</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt;  #
+Merkezi Yer</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt;  #
 &#x27;&#x27; -&gt; #
 &#x27;e-Devlet ile Giriş&#x27; -&gt; https://giris.turkiye.gov.tr/OAuth2AuthorizationServer/AuthorizationController?response_type=code&amp;client_id=88
 &#x27;Sıkça Sorulan Sorular&#x27; -&gt; sss
@@ -533,8 +548,10 @@ Eski Hüküm</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt;  #
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6
+&#x27;Başvur&#x27; -&gt; IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=6a34cb10-0ac0-41e0-a094-3ec83e29a644
+&#x27;Başvur&#x27; -&gt; IlanDetay?i=a3e4111c-40ee-4316-a6a6-21435e3ac024
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=41353f9d-7dda-4b65-b2ba-de6bf8e72f54
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=5fb0c697-781e-4ea8-befb-3f041d6b9385
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c
@@ -543,167 +560,11 @@ Eski Hüküm</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt;  #
 &#x27;Başvur&#x27; -&gt; IlanDetay?i=9d784f37-317c-4daf-82c0-bbc483288d9f
 &#x27;&#x27; -&gt; https://twitter.com/kariyerkapisi
 &#x27;&#x27; -&gt; https://www.linkedin.com/showcase/kariyerkapisi/
-&#x27;&#x27; -&gt; https://www.instagram.com/kariyerkapisi/?igshid=sj6wm9vis9se
-&#x27;&#x27; -&gt; https://www.facebook.com/kariyerkapisi/
-&#x27;&#x27; -&gt; /isealim</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 200 https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage
+&#x27;&#x27; -&gt; https://www.instagram.com/kariyerkapisi/?igshid=sj6wm9vis9se</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-756JYX7QPN&amp;gtm=45je6c11v9228915839za208zd9228915839xf1&amp;_p=1796287852893&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=1641083798.1796287853&amp;frm=0&amp;ngs=1&amp;ps
+POST 200 https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage
    gövde: {&quot;krM_ID&quot;:0,&quot;searchText&quot;:&quot;&quot;,&quot;il&quot;:&quot;0&quot;,&quot;ilanTuru&quot;:&quot;0&quot;}
    yanıt: {&quot;ilanCountForKurum&quot;:[{&quot;krM_ID&quot;:45,&quot;adi&quot;:&quot;ADLİ TIP KURUMU BAŞKANLIĞI&quot;,&quot;ilanCount&quot;:1},{&quot;krM_ID&quot;:205,&quot;adi&quot;:&quot;ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ REKTÖRLÜĞÜ&quot;,&quot;ilanCount&quot;:1},{&quot;krM_ID&quot;:142,&quot;adi&quot;:&quot;AVRUPA BİRLİĞİ BAŞKANLIĞI&quot;,&quot;ilanCount&quot;:1},{&quot;krM_ID&quot;:78,&quot;adi&quot;:&quot;BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ&quot;,
-POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-756JYX7QPN&amp;gtm=45je6c10h2v9228915839za208zd9228915839xf1&amp;_p=1796199550804&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=1510940998.1796199551&amp;frm=0&amp;ngs=1&amp;
-POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-756JYX7QPN&amp;gtm=45je6c10h2v9228915839za200zd9228915839xf1&amp;_p=1796199550804&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AEAAAAQ&amp;ae=a&amp;are=1&amp;cid=1510940998.179619</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 1 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 552379 bayt; biçim: pdf; okunan karakter: 2826</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=MOMIWaSpemXrgG9TVnhRkSqYidayuezUDCLsD8DtDtiBtUqq19d52Mco%2btXG4nCn7ajwKoY9sVXadmDKjk3WKSfNjZ2EjBniTY5iM0SceaBAB1fIPwOZVjawRIQ2QkFQ<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>T.C. 
-ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 
- 
-4857 SAYILI KANUNA TÂBİ SÜREKLİ İŞÇİ ALIMI 
-HAKKINDA DUYURU 
- 
-Kurumumuza ait işyerlerimizde (merkez/taşra) belirsiz süreli iş sözleşmesi ile istihdam edilmek üzere 
-farklı eğitim düzeylerinde 11 Sürekli İşçi alımı yapılacaktır. 
-ALIMLARDA UYGULANACAK USUL VE ESASLAR 
-1. Alınacak işçiler için, Türkiye İş Kurumu İl Müdürlüklerinden talepte bulunulmak suretiyle Kamu Kurum 
-ve Kuruluşlarına İşçi Alınmasında Uygulanacak Usul ve Esaslar Hakkında Yönetmelik h ükümlerine uygun 
-olarak işlem yapılacaktır. 
-2. Başvurular Türkiye İş Kurumunun İl/Şube Müdürlüklerine yapılabilecektir. Başvuru ile ilgili daha 
-detaylı bilgi Türkiye İş Kurumunun İl/Şube Müdürlüklerinden ve Kurumun internet sitesinden 2 Aralık 2026 
-tarihinden itibaren öğrenilebilecektir. 
-3. İşyerlerimize alınacak personelin niteliklerini ve sayılarını gösteren tablo ilişiktedir. 
- 
-İLANEN DUYURULUR. 
-
-Sıra No. Ünvanı İşyeri Başvuru İl 
-Düzeyi Çalışma Yeri Adresi İşgücü 
-Sayısı Eğitim Durumu Yaş 
-Sınırları Aranan Diğer Nitelikler ve İş Koşulları
-GENEL MÜDÜRLÜK (LOJİSTİK 
-YÖNETİMİ ŞUBE MÜDÜRLÜĞÜ-
-SİNCAN)
-ANKARA Ayaş Cad. No: 78 
-Sincan/ANKARA 3
-İSTANBUL İSTANBUL
-Kavaklı Mahallesi Kosova 
-Caddesi No: 17 Beylikdüzü 
-/İSTANBUL
-1
-ADANA ADANA
-Yenidoğan Mah., Girne 
-Bulvarı No: 239/A 01330 
-Yüreğir/ADANA
-1
-ERZURUM ERZURUM
-Ilıca Mah. E-80 Bulvarı
-No: 377/A 25700 
-Aziziye/ERZURUM 
-1
-İSTANBUL İSTANBUL
- Kavaklı Mahallesi Kosova 
-Caddesi No: 17 Beylikdüzü 
-/İSTANBUL
-2
-3 MAKİNE BAKIM VE 
-ONARIM</pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 2 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 545974 bayt; biçim: pdf; okunan karakter: 1608</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=rCIrL5q4cCRfZQpqF2oV2LkhQoUNzTRHNEPFX9auZtlcUW3y8jl0Xqi8nAwh%2fDcHVvMonZBL95ti2j%2fgi%2bsvzwKuaEmXTjMszEk2qpEOyWuGGK60Z58RxeCBXV40%2bKX7<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>T.C. 
-ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 
- 
-4857 SAYILI KANUNA TÂBİ SÜREKLİ İŞÇİ STATÜSÜNDE ENGELLİ PERSONEL ALIMI 
-HAKKINDA DUYURU 
- 
-Kurumumuza ait işyerlerimizde (taşra) belirsiz süreli iş sözleşmesi ile istihdam edilmek üzere farklı 
-eğitim düzeylerinde 2 engelli Sürekli İşçi alımı yapılacaktır. 
-ALIMLARDA UYGULANACAK USUL VE ESASLAR 
-1. Alınacak işçiler için, Türkiye İş Kurumu İl Müdürlüklerinden talepte bulunulmak suretiyle Kamu Kurum 
-ve Kuruluşlarına İşçi Alınmasında Uygulanacak Usul ve Esaslar Hakkında Yönet melik hükümlerine uygun 
-olarak işlem yapılacaktır. 
-2. Başvurular Türkiye İş Kurumunun İl/Şube Müdürlüklerine yapılabilecektir. Başvuru ile ilgili daha 
-detaylı bilgi Türkiye İş Kurumunun İl/Şube Müdürlüklerinden ve Kurumun internet sitesinden 2 Aralık 2026 
-tarihinden itibaren öğrenilebilecektir. 
-3. İşyerlerimize alınacak personelin niteliklerini ve sayılarını gösteren tablo ilişiktedir. 
- 
-İLANEN DUYURULUR. 
-
-Sıra 
-No. Ünvanı İşyeri Başvuru İl Düzeyi Çalışma Yeri Adresi İşgücü 
-Sayısı Eğitim Durumu Yaş Sınırları Aranan Diğer Nitelikler ve İş Koşulları
-1 ERZİNCAN ERZİNCAN Organize Sanayi Bölgesi 1. 
-Cd. No:6 ERZİNCAN 1 18-35
-2 VAN VAN
-Erciş Yolu Üzeri Alaköy 
-Mh. 1. Küme Evler Sk. 
-Tuşba/ VAN
-1 18-35
-2TOPLAM
-ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ
-SÜREKLİ İŞÇİ STATÜSÜNDE ENGELLİ PERSONEL ALIMI NİTELİK NİCELİK TABLOSU
-BEDEN İŞÇİSİ-GENEL
-(ENGELLİ)
-En Az Ortaöğretim Mezunu
-(Üst öğrenimleri bitirenler de 
-başvurabilir)
-Engel durumuna göre tüm vücut 
-fonksiyon kayıplarının </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 3 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 548861 bayt; biçim: pdf; okunan karakter: 2060</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=j2uP9a0mhSgpEgnnQz2LCR3DnE%2bwiNEQklr0YH7EckEfoRf0OBAoMeH8ZjHs5u0NwQxNWe0quxHZDzJW9Zzq7294pDXuBaTQaDM03NNzqMV9dWfR7%2bjdaFVmQxuOs4mh<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>T.C. 
-ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 
- 
-4857 SAYILI KANUNA TÂBİ SÜREKLİ İŞÇİ STATÜSÜNDE ESKİ HÜKÜMLÜ VE TERÖRLE MÜCADELEDE 
-MALUL SAYILMAYACAK ŞEKİLDE YARALANAN NİTELİKLERİNİ HAİZ PERSONEL ALIMI 
-HAKKINDA DUYURU 
- 
-Kurumumuza ait işyerlerimizde (taşra) belirsiz süreli iş sözleşmesi ile istihdam edilmek üzere farklı 
-eğitim düzeylerinde 2 eski hükümlü ve terörle mücadelede malul sayılmayacak şekilde yaralanan 
-niteliklerini haiz Sürekli İşçi alımı yapılacaktır. 
-ALIMLARDA UYGULANACAK USUL VE ESASLAR 
-1. Alınacak işçiler için, Türkiye İş Kurumu İl Müdürlüklerinden talepte bulunulmak suretiyle Kamu Kurum 
-ve Kuruluşlarına İşçi Alınmasında Uygulanacak Usul ve Es aslar Hakkında Yönetmelik hükümlerine uygun 
-olarak işlem yapılacaktır. 
-2. Başvurular Türkiye İş Kurumunun İl/Şube Müdürlüklerine yapılabilecektir. Başvuru ile ilgili daha 
-detaylı bilgi Türkiye İş Kurumunun İl/Şube Müdürlüklerinden ve Kurumun internet sitesinden 2 Aralık 2026 
-tarihinden itibaren öğrenilebilecektir. 
-3. İşyerlerimize alınacak personelin niteliklerini ve sayılarını gösteren tablo ilişiktedir. 
- 
-İLANEN DUYURULUR. 
-
-Sıra 
-No. Ünvanı İşyeri Başvuru İl Düzeyi Çalışma Yeri Adresi İşgücü 
-Sayısı Eğitim Durumu Yaş Sınırları Aranan Diğer Nitelikler ve İş Koşulları
-1 DİYARBAKIR DİYARBAKIR
-Şehitlik Mh. Sezai Karakoç 
-Blv. 37. Sk. No:46 
-Yenişehir/DİYARBAKIR
-1
-En Az Ortaöğretim Mezunu
-(Üst öğrenimleri bitirenler de 
-başvurabilir)
-18-35
-2 VAN VAN
-Erciş Yolu Üzeri Alaköy 
-Mh. 1. Küme Evler Sk. 
-Tuşba/ VAN
-1
-En Az </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 4 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 242678 bayt; biçim: pdf; okunan karakter: 15327</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=YcO2rLA6MokvrxoZHvvpIwPuz6Jtkk9%2fLLSIZeyVGab19NhEV%2fu3M34K9IVs7i%2bNrwSjMxe1DX2hQ6pc0FIuDYvhLmPn0h%2f%2bqogkPAKpafXBxy671Os%2bnHK25ah9cQ4e<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>1 
- 
-Yurtdışı Türkler ve Akraba Topluluklar Başkanlığından: 
- 
-ALAN UZMANI ALIM İLANI 
- 
-I. GENEL BİLGİLER 
- 
-1- Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı ’nda istihdam edilmek üzere, 657 
-sayılı Devlet Memurları Kanunu ’nun 4/B maddesi ve 06.06.1978 tarihli ve 7/15754 
-sayılı Bakanlar Kurulu Kararı ile yürürlüğe konulan “Sözleşmeli Personel 
-Çalıştırılmasına İlişkin Esaslar” kapsamında azami 11 Alan Uzmanı alınacaktır. 
- 
-II. SINAVA BAŞVURU ŞARTLARI 
- 
-1- Türkiye Cumhuriyeti vatandaşı olmak veya Mavi Kart sahibi olmak. 
-2- 657 sayılı Devlet Memurları Kanunu ’nun 48 inci maddesinin birinci fıkrasının (A) 
-bendinin (4), (5), (6) ve (7) numaralı alt bentlerinde yer alan şartları taşımak. 
-a) Kamu haklarından mahrum bulunmamak. 
-b) Türk Ceza Kanununun 53 üncü maddesinde belirtilen süreler geçmiş olsa bile; 
-kasten işlenen bir suçtan dolayı bir yıl veya daha fazla süreyle hapis cezasına ya da 
-affa uğramış olsa bile devletin güvenliğine karşı suçlar, Anayasal düzene ve bu 
-düzenin işleyişine karşı suçlar, zimmet, irtikâp, rüşvet, hırsızlık, dolandırıcılık, 
-sahtecilik, güveni kötüye kullanma, hileli iflas, ihaleye fesat karıştırma, edimin 
-ifasına fesat karıştırma, suçtan kaynaklanan malvarlığı değerlerini aklama veya 
-kaçakçılık suçlarından mahkûm olmamak. 
-c) Erkek adaylar için son başvuru tarihi itibarıyla; askerlikle ilgisi bulunmamak, 
-muvazzaf askerlik hizmetini yapmış yahut ertelenmiş veya yedek sınıfa geçirilmiş 
-olmak, (Mavi Kartlı adaylar bu şarttan muaftır.). 
-</pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB Kamu İlan</b> <small>sitede toplam: 123, okunan: 163 (ham bağlantı: 163, tekrarlar elendi) — detay metni okunan: 16/150 — veritabanından tekrar kullanılan: 134 (+13 ilgisiz başlık atlandı)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/<br><b>Başlık:</b> Kamu Personeli Alım İlanları</p><img src="debug/s3.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre> KAMU PERSONELİ ALIM İLANLARI 
+POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-756JYX7QPN&amp;gtm=45je6c11v9228915839za200zd9228915839xf1&amp;_p=1796287852893&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AEAAAAQ&amp;ae=a&amp;are=1&amp;cid=1641083798.17962878</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 1 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 277550 bayt; biçim: pdf; okunan karakter: 129</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=w4MdXfRbmh89jQmaHXqeiWvK8CAdvnqOzykH8kVuHDFRbKchrdMoPzWxYOpDYCNf6Z7fXt0HH17WkEDDgOEf5sij5vcM2ut2fPl1hK9Kwh8tjc6SvjBV%2fn%2b%2fe%2fGmv6Xh<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>   4 03.12.2026  17.12.2026 6  Cumh https://isealimkariyerkapisi.cbiko.gov.tr internet adresi veya e- (https://www.kgm.gov.tr)   </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 2 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 277550 bayt; biçim: pdf; okunan karakter: 129</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=w4MdXfRbmh89jQmaHXqeiWvK8CAdvnqOzykH8kVuHDFRbKchrdMoPzWxYOpDYCNf6Z7fXt0HH17WkEDDgOEf5sij5vcM2ut2fPl1hK9Kwh8tjc6SvjBV%2fn%2b%2fe%2fGmv6Xh<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>   4 03.12.2026  17.12.2026 6  Cumh https://isealimkariyerkapisi.cbiko.gov.tr internet adresi veya e- (https://www.kgm.gov.tr)   </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 3 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 277546 bayt; biçim: pdf; okunan karakter: 129</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=zMlVRHZy3uZ0gi0XE2zvr1weRTNa5ioDzJIiAnngKCugygaF1bo6u9Cgp%2f88QwgyyxKqs0DEQ2gAq1cffpj5JioQqty576ASc%2bqWabzjglx4D8EhbRV6x2KG3S3H1dqA<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>   4 03.12.2026  17.12.2026 6  Cumh https://isealimkariyerkapisi.cbiko.gov.tr internet adresi veya e- (https://www.kgm.gov.tr)   </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB detay örneği 4 (dosya olarak indi)</b> <small>içerik türü: application/pdf; charset=utf-8; boyut: 277546 bayt; biçim: pdf; okunan karakter: 129</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=zMlVRHZy3uZ0gi0XE2zvr1weRTNa5ioDzJIiAnngKCugygaF1bo6u9Cgp%2f88QwgyyxKqs0DEQ2gAq1cffpj5JioQqty576ASc%2bqWabzjglx4D8EhbRV6x2KG3S3H1dqA<br><b>Başlık:</b> -</p><p class=note>(ekran görüntüsü yok)</p><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>   4 03.12.2026  17.12.2026 6  Cumh https://isealimkariyerkapisi.cbiko.gov.tr internet adresi veya e- (https://www.kgm.gov.tr)   </pre><h3>Bulunan linkler (ilk 40)</h3><pre></pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>SBB Kamu İlan</b> <small>sitede toplam: 127, okunan: 168 (ham bağlantı: 168, tekrarlar elendi) — detay metni okunan: 6/152 — veritabanından tekrar kullanılan: 144 (+16 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277550 bayt ×1; pdf; application/pdf; charset=utf-8; 277546 bayt ×1</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://kamuilan.sbb.gov.tr/<br><b>Başlık:</b> Kamu Personeli Alım İlanları</p><img src="debug/s3.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre> KAMU PERSONELİ ALIM İLANLARI 
 MANŞET
 KATEGORİLER
 ARŞİV
@@ -711,6 +572,9 @@ TÜM KAMU PERSONEL İLANLARI TEK ADRESTE.
 ORTA ANADOLU KALKINMA AJANSI
 6 UZMAN, 1 DESTEK PERSONELİ ALACAK
 9 Kasım - 3 Aralık
+KARAYOLLARI GENEL MÜDÜRLÜĞÜ
+14 SÖZLEŞMELİ PERSONEL ALACAK
+3 Aralık - 17 Aralık
 ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ
 11 SÜREKLİ İŞÇİ ALACAK
 2 Aralık - 7 Aralık
@@ -755,49 +619,47 @@ GELİR İDARESİ BAŞKANLIĞI
 2 Aralık - 9 Aralık
 GELİR İDARESİ BAŞKANLIĞI
 45 SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) ALACAK
-2 Aralık - 9 Aralık
-GELİR İDARESİ BAŞKANLIĞI
-27 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; http://www.sbb.gov.tr
+2 Aralık - </pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; http://www.sbb.gov.tr
 &#x27;MANŞET&#x27; -&gt; #top
 &#x27;KATEGORİLER&#x27; -&gt; #
 &#x27;ARŞİV&#x27; -&gt; #
 &#x27;&#x27; -&gt; #
-&#x27;ORTA ANADOLU KALKINMA AJANSI\n6 UZMAN, 1 DESTEK PERSONELİ ALACAK\n9 Kası&#x27; -&gt; ilanDetay.aspx?kod=wwKRMyO386Mr39cIh%2frHpljBKbfmiDOZdMdeOjtJiXs9zs2PHPmqktZ84dQbHoP3V54%2fvGLbk3GBHnE11K%2fkA
-&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n11 SÜREKLİ İŞÇİ ALACAK\n2 Aralık - 7 A&#x27; -&gt; ilanDetay.aspx?kod=MOMIWaSpemXrgG9TVnhRkSqYidayuezUDCLsD8DtDtiBtUqq19d52Mco%2btXG4nCn7ajwKoY9sVXadmDKjk3WKSfNj
-&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n2 ENGELLİ İŞÇİ ALACAK\n2 Aralık - 7 Ar&#x27; -&gt; ilanDetay.aspx?kod=rCIrL5q4cCRfZQpqF2oV2LkhQoUNzTRHNEPFX9auZtlcUW3y8jl0Xqi8nAwh%2fDcHVvMonZBL95ti2j%2fgi%2bsvz
-&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n2 ESKİ HÜKÜMLÜ İŞÇİ ALACAK\n2 Aralık -&#x27; -&gt; ilanDetay.aspx?kod=j2uP9a0mhSgpEgnnQz2LCR3DnE%2bwiNEQklr0YH7EckEfoRf0OBAoMeH8ZjHs5u0NwQxNWe0quxHZDzJW9Zzq7294p
-&#x27;YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI\n11 SÖZLEŞMELİ ALAN U&#x27; -&gt; ilanDetay.aspx?kod=YcO2rLA6MokvrxoZHvvpIwPuz6Jtkk9%2fLLSIZeyVGab19NhEV%2fu3M34K9IVs7i%2bNrwSjMxe1DX2hQ6pc0FIuD
-&#x27;MİLLİ EĞİTİM BAKANLIĞI\n450 SÖZLEŞMELİ EĞİTİM PERSONELİ ALACAK\n1 Aralık&#x27; -&gt; ilanDetay.aspx?kod=HeasQvUk5%2by6n%2bt%2fxi7YWb0d1pg9sbg8T3ZN1Bu2ZFUDlI11mUr8hiEAR29hCw6%2fEs1tkuwt65jEIYxtdv8
-&#x27;TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA)\n5 SÜREKLİ İŞÇİ ALACAK\n4 Aralık - 14 &#x27; -&gt; ilanDetay.aspx?kod=dXTuI2PQ%2fkMmJqzvj9QtKvLG8Jsu0QfPjItBWVKbH2JskBJzXsmBG4MIoFsFoIx4b0QcRcTW5lR3KL%2fqLYsboQM
-&#x27;ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ\n7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ&#x27; -&gt; ilanDetay.aspx?kod=g%2bfecEOCxQXWCss2IUPhbGj0jalhBdALcVawgIFH%2b9gm0yoKa999acJRoR3%2bo3ihykcM26QsErTSuskDC7sGz
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n40 DEVLET GELİR UZMAN YARDIMCISI ALACAK\n13 Oc&#x27; -&gt; ilanDetay.aspx?kod=UKbf5k76oSeNYzQtKtkbC14uZiGv%2f0jLNuC88Ep8BMbxZF7PpEQZqVDXkvGj2qRe0xnyWoXCeISRKSft40kpz8i9%
-&#x27;BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ\n7 SÖZLEŞMELİ PERSONEL ALACAK\n30 Kas&#x27; -&gt; ilanDetay.aspx?kod=Ia83dveHpEl%2b5qrFX3Nxp%2bwqi7t11iq08NVn06Bginv7uYlQ0Vemlk4%2b%2bBAVZg9iOVzfouLMZltY0QNhKKO
-&#x27;TÜRKİYE RAYLI SİSTEM ARAÇLARI SANAYİİ ANONİM ŞİRKETİ\n100 SÜREKLİ İŞÇİ &#x27; -&gt; ilanDetay.aspx?kod=95yfOPHw9E2k60e1Smfez5Ru7a0D5gJ5jno2LlsDmIxYdF1bIFyOwokykTTIeeiOTjWv88ggDNFCYuM%2blHXMZJIsI
-&#x27;SAĞLIK BAKANLIĞI\n35 MÜFETTİŞ YARDIMCISI ALACAK\n21 Aralık - 31 Aralık&#x27; -&gt; ilanDetay.aspx?kod=OuzXc3vhb0TkkUd3jq1gwzMDSOnHBiQdDuW%2bsqaKzrD45wYNDFZGcRKvehlJI1vesWps7ZFKm6vOWkaWTDxbcbIH%
-&#x27;HAKİMLER VE SAVCILAR KURULU\n8 MEMUR ALACAK\n14 Aralık - 18 Aralık&#x27; -&gt; ilanDetay.aspx?kod=ajgfb8CukSCVtFRIY7jULByGgsjQTyE%2b4MaLTJIT%2fXhYp4FJLxr7U73FaHkquk2pyCCp0lDfoPURU3RcvEnb76M
-&#x27;AVRUPA BİRLİĞİ BAŞKANLIĞI\n5 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK&#x27; -&gt; ilanDetay.aspx?kod=%2fyLc9PittVp9u49qyDFmIb1YCg1CEYlGdUPKuQIdJl1JbcL5eUH9Z4lr8dGGY0doxdnOwyPJ6csgh8vzQm8U3t4yz
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n22 SÖZLEŞMELİ AVUKAT ALACAK\n2 Aralık - 9 Aral&#x27; -&gt; ilanDetay.aspx?kod=xodoM9cmGuOSFg0UEU95XepK5FXKzCITU70Fb%2b10P5MVHkyk1Re4vL%2fj4ag3Qy5Yk6q18QwNWMNFShgvWyTmSBH
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n45 SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) ALA&#x27; -&gt; ilanDetay.aspx?kod=fgPQ3lUHprQdWR3y2VLhavldfBxh8JQt0Nv5UkfSmRbm4YvrBYF5z6oia%2b6zOYiGp%2bWF7GK668epaFc1fqj1duP
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n27 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK&#x27; -&gt; ilanDetay.aspx?kod=L9NxoongG%2b378C5%2bBl4B%2frUrxR2%2fuOP1gDZ1bxae4kY%2b86TgoaWhNNRqmkT9svTYK0MOhPQMnqeNk3lYH
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n21 SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ AL&#x27; -&gt; ilanDetay.aspx?kod=ig%2fZC62YlNot0egIb%2bqMwKUqAjndGKFMqkFdkOlaxjcdve39hJV5wTvoKphHzKCefZ8tnmsNRhkBASU7TVkp9A%
-&#x27;GELİR İDARESİ BAŞKANLIĞI\n23 SÖZLEŞMELİ TEKNİKER ALACAK\n2 Aralık - 9 Ar&#x27; -&gt; ilanDetay.aspx?kod=W6cJPDyoxpxBXpK2SA8d0eyfU7Ja9jE%2fBVptxaD%2bYWW223BaOS%2f6ifD597QDm9iEAVzl52go38DVItwSWifP5
-&#x27;SELÇUK ÜNİVERSİTESİ\n2 ALACAK\n27 Kasım - 14 Aralık&#x27; -&gt; ilanDetay.aspx?kod=IfY55OIBAVUiuW4KuQGXY23bHY8xWwKhzqOcRsjSsjWRwhL%2b4DgLyEY4n3foRv2Jo5whD2YgOuQG97aWtSVmDnv12
-&#x27;TÜRKİYE SU ENSTİTÜSÜ\n1 ALACAK\n26 Kasım - 25 Aralık&#x27; -&gt; ilanDetay.aspx?kod=JihDH6zGAjmQGjyorfHnzNQuMZS7VQoXQBa2WyMbq0y5B7HOvyGK5YdS9zom4Mf9yIFGtl36YO1ywHEs8az6geFzAUn
-&#x27;MERSİN ÜNİVERSİTESİ\n1 ADET SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK\n26 Kası&#x27; -&gt; ilanDetay.aspx?kod=CHbZxwvaLXwOvPkFx9glijVo5rtR49kceOmoq2VVkjrvp%2bBi%2f%2bOShU2nCDY24ZdPuMbBFrGl6J1RWSjEMNyh7
-&#x27;REKABET KURUMU BAŞKANLIĞI\n55 REKABET UZMAN YARDIMCISI ALACAK\n7 Aralık &#x27; -&gt; ilanDetay.aspx?kod=7i7si10zImsAXor2YSviJXbiZjtYDLCR%2fqP3l3RBbkTNClAYLSOxO5z%2fC0f4opUMlt3gVlt6CI0mhaEnlwZk1wB
-&#x27;TÜRK-ALMAN ÜNİVERSİTESİ\n5 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK\n30 Kasım&#x27; -&gt; ilanDetay.aspx?kod=8nvQdzUv0uNnEzLIwAcYiFrBKcURwokbT9%2fHFHQs9BBdgYLJc4%2bXEUEYRWUxzpeJhqjjcEfPn72XcnxS60jEXW4
-&#x27;KÜLTÜR VE TURİZM BAKANLIĞI\n20 UZMAN YARDIMCISI ALACAK\n9 Aralık - 23 Ar&#x27; -&gt; ilanDetay.aspx?kod=XQpKkS8CNzWNp3xgF6dQ1pGk%2fRM8snPbVlzoaNnOcB84OttE%2bgmGR%2btWHw7n5d4C7FWcUj6E0fInFiSD%2bf4
-&#x27;İÇİŞLERİ BAKANLIĞI\n1170 SÖZLEŞMELİ PERSONEL ALACAK\n7 Aralık - 11 Aralı&#x27; -&gt; ilanDetay.aspx?kod=P34TAbRFx6eJPfsTcZYTH4wgjpUrnoz1%2fsyO1%2bFS4GQRQ3l1qSiXZ716TAH5U%2fstXgErkEM6cBq3OfZ3uJrGb
-&#x27;ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ\n1 SÖZLEŞMELİ BİLİŞİM PERSONELİ AL&#x27; -&gt; ilanDetay.aspx?kod=R826imdG8KCix48b8M1xCJvmnVTgBJL8zGjR8oG5idJkk54uQh5%2bM2AQsIKztwCp9XD2WtQ7V0V%2f1l6OEXt5Fik
-&#x27;JANDARMA GENEL KOMUTANLIĞI\n9000 UZMAN ERBAŞ TEMİN EDİLECEKTİR.\n23 Kası&#x27; -&gt; ilanDetay.aspx?kod=YJbMVfcShblsBij9ZQTWWi6bwTymGXLaQwKz3YM%2bSS0s8JABkQm9yZ6PI9aJfN4gsfwllywcC3kdC4S6JgB3bv0sc
-&#x27;TÜRK AKREDİTASYON KURUMU\n3 SÖZLEŞMELİ KORUMA VE GÜVENLİK PERSONELİ ALA&#x27; -&gt; ilanDetay.aspx?kod=wnVj0ULcBEdrKrrNV9ErfhNygHO%2ftSkMaSmAojwH0KgZ7MELyU0OVcS%2f24iF8C3fVx22FCNsNoIsp0J8yvEmYV0
-&#x27;ADLİ TIP KURUMU BAŞKANLIĞI\n181 SÖZLEŞMELİ PERSONEL ALACAK\n30 Kasım - 6&#x27; -&gt; ilanDetay.aspx?kod=soGUD4djZ4kS%2fkINSPAFyYI0BMZFw4MPhPjxOeqArq5DvGFedk0l91DQ%2fhFQYxp%2bVnjYCoDpl0xTO2m%2fQJg
-&#x27;BARTIN ÜNİVERSİTESİ\n1 SÖZLEŞMELİ PERSONEL ALACAK\n20 Kasım - 5 Aralık&#x27; -&gt; ilanDetay.aspx?kod=DlKiicnO52LnipcUN%2f6pZr4pLBcYTYtgYfpKksi1AlEp%2bimvlEPkAvb6AXNipmh4XX0I%2bYJwr%2fq%2bZBfYg
-&#x27;İÇİŞLERİ BAKANLIĞI\n60 KAYMAKAM ADAYI ALACAK\n1 Aralık - 7 Aralık&#x27; -&gt; ilanDetay.aspx?kod=E%2bb4PmO2bAcanOVnc5Ej6bGBQH2vYnjE0XkpADH1T3DCVg%2fHGBy%2fOp3u2enRG4vNXk0MT0GZJH6U3kmLbYFGB
-&#x27;SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI\n50 MÜFETTİŞ YARDIMCISI ALACAK\n7 Aral&#x27; -&gt; ilanDetay.aspx?kod=vdob31IxFSnkUsMOdG%2bedQB3qr0PYvFxIriToeMYR%2biKFA4rMAQ3qT0mduK4BH4OPUkJPGIK%2bQ19jFYp3Y1lZ
-&#x27;HAZİNE VE MALİYE BAKANLIĞI\n10 STAJYER HAZİNE KONTROLÖRÜ ALACAK - DÜZEL&#x27; -&gt; ilanDetay.aspx?kod=gUVDu6GdRQfiiN5DHw9v07pqg%2bZKpnOwGQVxmJbm8bPd%2bGo2L2sHaLn7ijHIkUuS2wgaY684Xe2aF5xrJGAMPi3
-&#x27;DİCLE KALKINMA AJANSI\n4 SÖZLEŞMELİ UZMAN PERSONEL ALACAK\n4 Aralık - 18&#x27; -&gt; ilanDetay.aspx?kod=ILBMJaVbMzMAgIEw8YKdV7ZpXigu98jyW%2fYYqzpBnjVaCOZ6rme8mAVr7kql4SpjtuGT18J8obl3Nowbu7L2kWmKo</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-T9RHQ0436E&amp;gtm=45je6bi1v869145278za208zd869145278xf1&amp;_p=1796199560595&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=1435983378.1796199561&amp;frm=0&amp;pscdl=noap
-GET 200 https://syndication.twitter.com/settings?session_id=4856bbf02e52cac40fa845238e95b12cbd6cd844
+&#x27;ORTA ANADOLU KALKINMA AJANSI\n6 UZMAN, 1 DESTEK PERSONELİ ALACAK\n9 Kası&#x27; -&gt; ilanDetay.aspx?kod=aB7CSkNipNbNO8ANaOjawc1ptkWSTvxOpPJyAUcSEX1wfUcbtxCDm6umUXR%2bYxE8rWIxnpJyXtueSo8zGQCnEJ%2b
+&#x27;KARAYOLLARI GENEL MÜDÜRLÜĞÜ\n14 SÖZLEŞMELİ PERSONEL ALACAK\n3 Aralık - 1&#x27; -&gt; ilanDetay.aspx?kod=w4MdXfRbmh89jQmaHXqeiWvK8CAdvnqOzykH8kVuHDFRbKchrdMoPzWxYOpDYCNf6Z7fXt0HH17WkEDDgOEf5sij5vc
+&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n11 SÜREKLİ İŞÇİ ALACAK\n2 Aralık - 7 A&#x27; -&gt; ilanDetay.aspx?kod=iaoqgQXJR%2fnqcEqIqW4%2b2cp9eRrXgOksZh00b37JO4Ho19T6R0Iu2ntRPr3WoPzEclzyYkrpJUdDYagBaWFlrEg
+&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n2 ENGELLİ İŞÇİ ALACAK\n2 Aralık - 7 Ar&#x27; -&gt; ilanDetay.aspx?kod=Xd1envJrdCMglJOismANx1Uo259xH3iWCqvj3pw1pdPPLwA0JNXxdVTZuNtrfrO6j83XnCoX3f54%2b6MkfGGgh3guf
+&#x27;ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ\n2 ESKİ HÜKÜMLÜ İŞÇİ ALACAK\n2 Aralık -&#x27; -&gt; ilanDetay.aspx?kod=U8eCwis4bhJ0%2fgcqg4OaPqZokE7PMAyZ%2fZVXhOh09iT1n7h9R7tlsvopMqOchlxW0oblTUJP7AO5TNrnciIAEo%
+&#x27;YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI\n11 SÖZLEŞMELİ ALAN U&#x27; -&gt; ilanDetay.aspx?kod=o1%2bsf%2byaCJ%2bKZvSPcNgSZIOgaKn94aIKVy7cGEDk0wFWuyQm%2f%2f9Kl7l1%2bnfQ%2f4k8bafNxD0CKoIYU
+&#x27;MİLLİ EĞİTİM BAKANLIĞI\n450 SÖZLEŞMELİ EĞİTİM PERSONELİ ALACAK\n1 Aralık&#x27; -&gt; ilanDetay.aspx?kod=eWmKKAFdrVQBx0S4WmOShQwTbmS0%2funiT7NKK9MvhaOJbeHs0UsSJaLCjt7dT%2fh09qQIkRqGK6oEhmY7qLINFfT
+&#x27;TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA)\n5 SÜREKLİ İŞÇİ ALACAK\n4 Aralık - 14 &#x27; -&gt; ilanDetay.aspx?kod=lkzk%2bjCMMorUO7UaeyfzWWGQ99eYuZUmr2uS%2fhVLHy5rQXbyVZpiR3wOYtq5mRhuwSvvOHTE%2bFjEMrmhYWVtj
+&#x27;ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ\n7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ&#x27; -&gt; ilanDetay.aspx?kod=ZSFVseQc0yBoWC9y%2fZ71PRoy9jye1QGVnICLcGYwmVd9gpvGhfWhY%2fy7sO6uetXDiuRlhay74wcOk%2bc60vMPa
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n40 DEVLET GELİR UZMAN YARDIMCISI ALACAK\n13 Oc&#x27; -&gt; ilanDetay.aspx?kod=shV1dq%2bY9pgEwzPhvIhT60RA8jKOwESo2i9t8olyS6Pq5zpBZVd6IiKcexrdksbJNAYO5wM5tIaTxSap0ve%2br8B
+&#x27;BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ\n7 SÖZLEŞMELİ PERSONEL ALACAK\n30 Kas&#x27; -&gt; ilanDetay.aspx?kod=jNnM1gMeL4QmmkzSRNGbAuVrPxzoMlJ1%2bst7u2TDsJkzncJMTtHdJg8Ao66QubVSyQbxlN7DwGvuS%2fllTjEykb9
+&#x27;TÜRKİYE RAYLI SİSTEM ARAÇLARI SANAYİİ ANONİM ŞİRKETİ\n100 SÜREKLİ İŞÇİ &#x27; -&gt; ilanDetay.aspx?kod=PF4mTkvK6ZfyL0qUFNFUuZLR1Et5xCtBcXbtxgX5ERwOvpBJa6pgwYIArudeadzqgzR2gsqEbAGq8c9zsfzrSVGPX4F
+&#x27;SAĞLIK BAKANLIĞI\n35 MÜFETTİŞ YARDIMCISI ALACAK\n21 Aralık - 31 Aralık&#x27; -&gt; ilanDetay.aspx?kod=fy3GrgcEys%2f7YxIS0bcaW2c5q2SeZM1I4CmyEkKou12kCWeJQ1YtrpFkHEo1t%2fSUBPLKMew%2b0LTobN2%2bPuM
+&#x27;HAKİMLER VE SAVCILAR KURULU\n8 MEMUR ALACAK\n14 Aralık - 18 Aralık&#x27; -&gt; ilanDetay.aspx?kod=1lrTKdB05V6LqveTegvWUpBc%2bwmR1SNANrhVypDn43upPkUnqloQIjQ6Wnil9uI8hMx%2b0UJf3tNKnYpKD5B6bfI
+&#x27;AVRUPA BİRLİĞİ BAŞKANLIĞI\n5 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK&#x27; -&gt; ilanDetay.aspx?kod=BmOARDkmBWaUwEb8j39RGN88dEOg1tRsca8WLpFK1ikR44la2u8H8vhEnpZJ3DnMBPEgBxL9edqhlazgd9cgLSlTROS
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n22 SÖZLEŞMELİ AVUKAT ALACAK\n2 Aralık - 9 Aral&#x27; -&gt; ilanDetay.aspx?kod=lT3axyRlbZj7zEsGe508cPRdxMvkSs3Bw1MaZW26L%2bXvHRZ5K82JhZgByWwVSVDAFFOv8i4dQLnJOrthewOTt4VP2
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n45 SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) ALA&#x27; -&gt; ilanDetay.aspx?kod=G074JFVNK1k8yNVCImjw68xBHirT4%2bhlncgj7tW1h5TaFtKrXznXgeoggUVvXGzvuAg%2f5ndMMvXxzPAcnSH87JG
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n27 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK&#x27; -&gt; ilanDetay.aspx?kod=XZn3To2w%2b2H6D3ZKVAQ8vPud%2b7SIcgjFM8Lezu%2fBqind6bcJLnMNMtEqfi9S63jJy%2bAXUBoUtuW5svfEu24
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n21 SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ AL&#x27; -&gt; ilanDetay.aspx?kod=s0GnJ6peG%2fQx7KHHx2atmd83AO5DK5kynqDpls7nNtjKd8IKCGP5YF%2b56gEisn5dyn0z0CVWKh5ahEXBruSFu8l
+&#x27;GELİR İDARESİ BAŞKANLIĞI\n23 SÖZLEŞMELİ TEKNİKER ALACAK\n2 Aralık - 9 Ar&#x27; -&gt; ilanDetay.aspx?kod=gNk3L0Xi2suTeTT41xblAvRnk8s8YaffAKf01EYAyOOrG%2fNz3wBR9xXXDB4Lw%2fY%2bPqWaD62yUmN8mq2t66CFk
+&#x27;SELÇUK ÜNİVERSİTESİ\n2 ALACAK\n27 Kasım - 14 Aralık&#x27; -&gt; ilanDetay.aspx?kod=06t1PSrCK8hZDs0NEE7pSQX2G8ncAZMAGlIdntlp3IXsMmM3Kb9CZUf2i76ETEExHBD0oBV62x6cBE20IgAQFUCLSBf
+&#x27;TÜRKİYE SU ENSTİTÜSÜ\n1 ALACAK\n26 Kasım - 25 Aralık&#x27; -&gt; ilanDetay.aspx?kod=26UatmX1gSBubYIh3g0oAvx2%2fCXreOaMsbPPoHjcL44rZrWLoXwzVHWB3VoSVdd1TZazzmkLeZXowAIyKBkyyuXGt
+&#x27;MERSİN ÜNİVERSİTESİ\n1 ADET SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK\n26 Kası&#x27; -&gt; ilanDetay.aspx?kod=Z2c%2fksbNT8Q4JI3P3GoxsNAE4MlTOUwv0vmD9p%2fABcuOX44wKZyFMNbAPjQXFMyRNA45eN7D9v48r1EEOMTQ%2f
+&#x27;REKABET KURUMU BAŞKANLIĞI\n55 REKABET UZMAN YARDIMCISI ALACAK\n7 Aralık &#x27; -&gt; ilanDetay.aspx?kod=HvhVx%2b4wUgCCYXqpbxt4EPkF8VNC2fJWbp5XGiLO8jKpAx5R4vLp2vLkQmTyN%2fBhPEwquPrzCS1P62eeFn%2f3c
+&#x27;TÜRK-ALMAN ÜNİVERSİTESİ\n5 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK\n30 Kasım&#x27; -&gt; ilanDetay.aspx?kod=OF9FnyYj4wt13mOW6v%2b8B2nDp9f8DdX0U2eKAX0S7fRw1XtOmnqQVtiPKDBENiLs%2bCpdRzUnO%2fiLYVigg1ukS
+&#x27;KÜLTÜR VE TURİZM BAKANLIĞI\n20 UZMAN YARDIMCISI ALACAK\n9 Aralık - 23 Ar&#x27; -&gt; ilanDetay.aspx?kod=prFLblLKY32BkNVRWojcXtTAUG9MROpb3T%2famBgTX33UwcQYj%2fdsCQ215zTAVAmgdKxTiujNGd%2fsDyn5nRh6m
+&#x27;İÇİŞLERİ BAKANLIĞI\n1170 SÖZLEŞMELİ PERSONEL ALACAK\n7 Aralık - 11 Aralı&#x27; -&gt; ilanDetay.aspx?kod=sGfcvnQP84Ml1kXCkUaRQqX5xEYLP2Hhptbuw5NTFogVPRJaZd5aP5%2fW581tJxeSK1GYnyUci2%2bfIAsz3xFlnlm
+&#x27;ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ\n1 SÖZLEŞMELİ BİLİŞİM PERSONELİ AL&#x27; -&gt; ilanDetay.aspx?kod=dWd%2bxrrm73nHTPi%2bxFzuWxugwPAgWAVrlFwRmJ3aeOweZV1Ud%2bSHk2Oh8v%2fTYrWBJ5CCOK8U14mxgfvh63m
+&#x27;JANDARMA GENEL KOMUTANLIĞI\n9000 UZMAN ERBAŞ TEMİN EDİLECEKTİR.\n23 Kası&#x27; -&gt; ilanDetay.aspx?kod=EJjVMuN5leB7H7G1sv2ckRahmar1d7l8kn1qr%2f7XNAtqBbl447jdNCxGzeHEYRgscOJyeMUVm12556cOUhV9E8baU
+&#x27;TÜRK AKREDİTASYON KURUMU\n3 SÖZLEŞMELİ KORUMA VE GÜVENLİK PERSONELİ ALA&#x27; -&gt; ilanDetay.aspx?kod=jUqtq8krbGphKFEx%2fWGoTmFrkkfP7SK9K14CbYtCCXvSCiYUfQr00CNXU1dlBBLze8XVZ6I%2b3wDaigdIfaeVEJS
+&#x27;ADLİ TIP KURUMU BAŞKANLIĞI\n181 SÖZLEŞMELİ PERSONEL ALACAK\n30 Kasım - 6&#x27; -&gt; ilanDetay.aspx?kod=w8MWW6bmKkoxk%2b%2boz0fK4FeXIivE6QSb%2bYQ6LIdUQBZ7KFYxbktu3XzPARxYm%2bNKJ%2b3%2baEVmj%2fAq5
+&#x27;BARTIN ÜNİVERSİTESİ\n1 SÖZLEŞMELİ PERSONEL ALACAK\n20 Kasım - 5 Aralık&#x27; -&gt; ilanDetay.aspx?kod=DVq6bWAOSzA9%2bw%2f6JpB%2bL8hUGtlrkn%2fgR4DyDSeofGFUjeGUF5VivqD1hNjRI9Xn3DjdfjXYWeUbS7FOEbG
+&#x27;İÇİŞLERİ BAKANLIĞI\n60 KAYMAKAM ADAYI ALACAK\n1 Aralık - 7 Aralık&#x27; -&gt; ilanDetay.aspx?kod=mMqFMkmmp7lsss5EOrbx8emI%2bI%2fJiFVcdep%2fguIfETmlr0ArmZ9qzrJFEz5bSPlxXHUbeN0w59JQJaKsC6ema
+&#x27;SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI\n50 MÜFETTİŞ YARDIMCISI ALACAK\n7 Aral&#x27; -&gt; ilanDetay.aspx?kod=lOcO4xQcyzdFgotU3tJf9xmC%2bh1FpH8KGMCEnqzU5AbBDP85rRNSEvGEtZw3fjZshfgmXWfBS8gzaHM%2bFAaK9eA
+&#x27;HAZİNE VE MALİYE BAKANLIĞI\n10 STAJYER HAZİNE KONTROLÖRÜ ALACAK - DÜZEL&#x27; -&gt; ilanDetay.aspx?kod=guG6FA02GeNnBF0GMV%2bqWHquYs7Omhhdca2Tvmi6C4I2Q9eTduRNC5hLnf9YiVWK7t1nRxxQVpwXVVO870bwITGKH</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-T9RHQ0436E&amp;gtm=45je6c11v869145278za208zd869145278xf1&amp;_p=1796287862449&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;are=1&amp;cid=1658019986.1796287863&amp;frm=0&amp;pscdl=noap
+GET 200 https://syndication.twitter.com/settings?session_id=5e54980540855b08d2f2e6d53a22d75b0f90b694
    yanıt: {&quot;should_obtain_cookie_consent&quot;:false,&quot;features&quot;:{&quot;tfw_timeline_list&quot;:{&quot;bucket&quot;:[],&quot;version&quot;:null},&quot;tfw_follower_count_sunset&quot;:{&quot;bucket&quot;:true,&quot;version&quot;:null},&quot;tfw_tweet_edit_backend&quot;:{&quot;bucket&quot;:&quot;on&quot;,&quot;version&quot;:null},&quot;tfw_refsrc_session&quot;:{&quot;bucket&quot;:&quot;on&quot;,&quot;version&quot;:null},&quot;tfw_fosnr_soft_interventions_enab</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>ÇŞB Yerel Yönetimler</b> <small>sitede toplam: 42, okunan: 42 (yalnız ilan/alım başlıklı duyurular; 4 sayfa gezildi)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://yerelyonetimler.csb.gov.tr/duyurular/4<br><b>Başlık:</b> Duyurular</p><img src="debug/s4.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>Çerez Tercihiniz
 
 Bu site, çalışması için gereken zorunlu çerezleri kullanır. Onay verirseniz analitik ve pazarlama çerezleri de kullanılır. Hangi kategorilere izin vereceğinizi &quot;Özelleştir&quot; düğmesiyle seçebilirsiniz. Gizlilik ve Çerez Politikası
@@ -856,6 +718,13 @@ Ana Sayfa
 Duyurular
 Sayfa: 4
 Son Duyurular
+03
+Aralık 2026
+
+Perşembe
+
+NİĞDE İLİ BOZKÖY BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIMI İPTAL İLANI...
+
 30
 Kasım 2026
 
@@ -903,14 +772,7 @@ Kasım 2026
 
 Perşembe
 
-NİĞDE İLİ BOZKÖY BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIMI İLANI...
-
-05
-Kasım 2026
-
-Perşembe
-
-ANTALYA İLİ AKSEKİ BELEDİYE BAŞKANLIĞINA İLK DEFA ATA</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;Gizlilik ve Çerez Politikası&#x27; -&gt; https://csb.gov.tr/gizlilik-ve-cerez-politikasi-113655
+ANTALYA İLİ AKSEKİ BELEDİYE BAŞKANLIĞINA İLK D</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;Gizlilik ve Çerez Politikası&#x27; -&gt; https://csb.gov.tr/gizlilik-ve-cerez-politikasi-113655
 &#x27;Gizlilik ve Çerez Politikası&#x27; -&gt; https://csb.gov.tr/gizlilik-ve-cerez-politikasi-113655
 &#x27;&#x27; -&gt; /
 &#x27;Birimler&#x27; -&gt; https://yerelyonetimler.csb.gov.tr/birimler
@@ -1156,18 +1018,17 @@ EL SALVA</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;İŞKUR E-ŞUBE&#x27; 
 &#x27;Normal&#x27; -&gt; #
 &#x27;Geniş&#x27; -&gt; #
 &#x27;Hızlı Arama&#x27; -&gt; #
-&#x27;&#x27; -&gt; /</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=675146401&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;ul=tr-tr&amp;dt=T%C3%BCrkiye%20%C4%B0%C5%9F%20Kurumu%
+&#x27;&#x27; -&gt; /</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=1986067866&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;ul=tr-tr&amp;dt=T%C3%BCrkiye%20%C4%B0%C5%9F%20Kurumu
 GET 200 https://esube.iskur.gov.tr/api/menuapi/createmenu/?ShowHomePage=False&amp;UseDefaultImage=True&amp;AraBirimKodu=&amp;MenuHtmlText=&amp;DefaultIconCss=fa-solid+fa-folder-plus&amp;DefaultSubIconCss=fa-regular+fa-rectangle-
-POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-BMJ4Q7LL92&amp;gtm=45je6bi1v9123180781za20gxf1&amp;_p=1796199610910&amp;gcd=13l3l3l3l2l1&amp;npa=0&amp;dma=0&amp;_eu=EBAI&amp;are=1&amp;cid=243518627.1796199611&amp;frm=0&amp;ir=1&amp;ngs=1&amp;p
+POST 204 https://www.google-analytics.com/g/collect?v=2&amp;tid=G-BMJ4Q7LL92&amp;gtm=45je6c11v9123180781za20gxf1&amp;_p=1796287907144&amp;gcd=13l3l3l3l2l1&amp;npa=0&amp;dma=0&amp;_eu=EBAI&amp;are=1&amp;cid=826360352.1796287907&amp;frm=0&amp;ir=1&amp;ngs=1&amp;p
 GET 302 https://mc.yandex.com/watch/92907703?wmode=7&amp;page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv
 GET 200 https://mc.yandex.com/watch/92907703/1?wmode=7&amp;page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-11-19 20:22:55&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;Q9jm1xrFiH6tf8lPMFSdv0NA7oASufqVG15LRSULgYtgoCyBb+ThOEhYVfBeUOqL&quot;, &quot;b&quot;:&quot;jH8qYtvGGSUbFQFnMF9vgtEpahE5pW
-GET 200 https://mc.yandex.com/clmap/92907703?page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;pointer-click=rn%3A57536501%3Ax%3A30246%3Ay%3A30246%3At%3A54%3Ap%3APs1A1AAAA1AAAAAAAAA4F%
-GET 200 https://mc.yandex.com/clmap/92907703?page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;pointer-click=rn%3A513126151%3Ax%3A32513%3Ay%3A32767%3At%3A54%3Ap%3AW%3BA%5Db%5C%5B%5Db%5
-POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=1553384047&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;ul=tr-tr&amp;dt=T%C3%BCrkiye%20%C4%B0%C5%9F%20Kurumu
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-11-19 20:22:55&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;gWynpfjYmYZpMYWw2MtoYC0r4dbGLJAM6Mr8ZuaIe6vpbT0nAL/W+WQEVWOfzCew&quot;, &quot;b&quot;:&quot;vrexVKu56U5E385MYQPYBaRvCdhZZI
+GET 200 https://mc.yandex.com/clmap/92907703?page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;pointer-click=rn%3A387258780%3Ax%3A30246%3Ay%3A30246%3At%3A54%3Ap%3APs1A1AAAA1AAAAAAAAA4F
+POST 200 https://www.google-analytics.com/j/collect?v=1&amp;_v=j102&amp;a=329404357&amp;t=pageview&amp;_s=1&amp;dl=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;ul=tr-tr&amp;dt=T%C3%BCrkiye%20%C4%B0%C5%9F%20Kurumu%
 GET 200 https://esube.iskur.gov.tr/api/menuapi/createmenu/?ShowHomePage=False&amp;UseDefaultImage=True&amp;AraBirimKodu=&amp;MenuHtmlText=&amp;DefaultIconCss=fa-solid+fa-folder-plus&amp;DefaultSubIconCss=fa-regular+fa-rectangle-
 GET 200 https://mc.yandex.com/watch/92907703?wmode=7&amp;page-url=https%3A%2F%2Fesube.iskur.gov.tr%2FIstihdam%2FAcikIsIlanAra.aspx&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-11-19 20:22:55&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;olsNtNfFTK5xlQ3p7+6/9SkQxBwuxU/N0K5JzCqOuF52qVIdWfhL2XsFehvk5gfn&quot;, &quot;b&quot;:&quot;akoREcBX3yvqhuaK2YKVXb5t07mVA4</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İŞKUR Kamu Memur Alım İlanları</b> <small>sitede toplam: 42, okunan: 42 (haritada ilan bulunan il: 19, tekil PDF: 42)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/?idId=karaman&amp;il=Karaman<br><b>Başlık:</b> Kamu Memur Alım İlanları - Türkiye İş Kurumu (İŞKUR)</p><img src="debug/s6.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>    
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-11-19 20:22:55&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;wIZSBjx/r2Uy+qPK/tWD6e8q/4PB3IaRpaCjriQGUMDYROaU5LDay+B1QehwvrTv&quot;, &quot;b&quot;:&quot;qZmoTNekBDDip6LhIo5QSH0W/DdpRg</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İŞKUR Kamu Memur Alım İlanları</b> <small>sitede toplam: 42, okunan: 42 (haritada ilan bulunan il: 19, tekil PDF: 42)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/?idId=karaman&amp;il=Karaman<br><b>Başlık:</b> Kamu Memur Alım İlanları - Türkiye İş Kurumu (İŞKUR)</p><img src="debug/s6.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>    
 TR EN
 KURUMSAL 
 İŞ ARAYAN 
@@ -1180,13 +1041,13 @@ Ana Sayfa
 Kamu Memur Alım İlanları
 Kamu Memur Alım İlanları
 (1)
-(20)
+(21)
 (2)
 (1)
 (1)
 (1)
 (2)
-(3)
+(2)
 (1)
 (1)
 (1)
@@ -1288,7 +1149,7 @@ Sosyal Medya
 &#x27;Zorunlu Arabuluculuk Komisyonu&#x27; -&gt; /kurumsal/bilgi-sayfalari/zorunlu-arabuluculuk-komisyonu/
 &#x27;Bilgi Edinme&#x27; -&gt; /kurumsal-bilgi/bilgi-edinme/
 &#x27;Türkiye İş Kurumu Çerez Politikası&#x27; -&gt; /kurumsal/bilgi-sayfalari/turkiye-is-kurumu-cerez-politikasi/
-&#x27;Sıkça Sorulan Sorular&#x27; -&gt; /sikca-sorulan-sorular/</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İŞKUR Kurumdışı Kamu İşçi Alım İlanları</b> <small>sitede toplam: 103, okunan: 103 (haritada ilan bulunan il: 36, tekil PDF: 103)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/?idId=duzce&amp;il=D%C3%BCzce<br><b>Başlık:</b> Kurumdışı Kamu İşçi Alım İlanları - Türkiye İş Kurumu (İŞKUR)</p><img src="debug/s7.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>    
+&#x27;Sıkça Sorulan Sorular&#x27; -&gt; /sikca-sorulan-sorular/</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>(yok)</pre></div></details><details class="panel"><summary><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><b>İŞKUR Kurumdışı Kamu İşçi Alım İlanları</b> <small>sitede toplam: 110, okunan: 110 (haritada ilan bulunan il: 37, tekil PDF: 110)</small></summary><div class="panel-b"><p class="note"><b>Son URL:</b> https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/?idId=karabuk&amp;il=Karab%C3%BCk<br><b>Başlık:</b> Kurumdışı Kamu İşçi Alım İlanları - Türkiye İş Kurumu (İŞKUR)</p><img src="debug/s7.jpg" alt="ekran görüntüsü" loading="lazy"><h3>Sayfa metni (ilk 1500 karakter)</h3><pre>    
 TR EN
 KURUMSAL 
 İŞ ARAYAN 
@@ -1300,47 +1161,48 @@ Ana Sayfa
 İlanlar
 Kurumdışı Kamu İşçi Alım İlanları
 Kurumdışı Kamu İşçi Alım İlanları
-(3)
+(6)
+(2)
+(1)
+(16)
 (3)
 (2)
-(15)
 (3)
-(2)
 (1)
 (1)
 (1)
-(2)
 (4)
+(1)
+(7)
 (2)
-(9)
-(2)
-(1)
-(1)
-(3)
-(19)
-(3)
-(1)
 (2)
 (1)
+(1)
+(4)
+(22)
 (3)
 (1)
+(4)
+(1)
+(1)
+(2)
+(1)
 (3)
 (2)
 (1)
 (1)
-(2)
 (1)
 (2)
 (2)
+(2)
 (1)
 (1)
 (1)
-(1)
-Düzce iline ait İlanlar
+Karabük iline ait İlanlar
 İlanın Son Tarihi	İlanın Başlığı	İlanın Detayı
-02.12.2026 23:00
+03.12.2026 17:30
 (bugün sona eriyor)
-	ABİTAŞ ULAŞIM, NAKLİYE,İNŞAAT,TAAHHÜT SAN. VE TİC. A.Ş.	
+	Saf Bel Kültür Turizm Ticaret Anonim Şirketi Müdürlüğü	
 Kurumdışı Kamu İşçi Alım ...
 Kamu Memur Alım İlanları
 KURUMSAL
@@ -1444,17 +1306,17 @@ En çok okunanlar
 En çok yorumlananlar
 Bugüne ait ilanlar
  0532 540 0 590
-Dolar : 50.86 %0.07 
-Euro : 55.27 %0.05 
-Altın : 5914.63 %0.25 
-BIST : 11119.86 %-0.19 
-Brent : 95.96 %1.23 
-BTC: 60434 %-0.53 
+Dolar : 50.89 %0.08 
+Euro : 55.21 %0.09 
+Altın : 5976.58 %-0.17 
+BIST : 11149.94 %0.38 
+Brent : 94.53 %-0.84 
+BTC: 56068 %-6.7 
 Anasayfa \ Daimi İşçi İlanları
 Daimi İşçi İlanları
 İlanları filtrele
 Yayında olan ilanlarSüresi geçmiş ilanlarTüm ilanları göster
-00:55
+2 Aralık
 Et ve Kurumu 15 Engelli ve Eski Hükümlü İşçi Alacsk
 1 Aralık
 Erzurum Oltu Belediyesi 1 İşçi Alacak
@@ -1464,8 +1326,6 @@ Malatya Motaş 30 İşçi Alacak
 İstanbul Küçükçekmece İnşaat 1 İşçi Alacak
 1 Aralık
 Denizli Honaz Belediyesi 1 İşçi Alacak
-1 Aralık
-Bursa İzbel 4 İşçi Alacak
 1 Aralık
 Bilecik Bayırköy Belediyesi 1 İşçi Alacak
 1 Aralık
@@ -1494,7 +1354,10 @@ Antalya Felez Çevre Yönetim 1 İşçi Alacak
 Aydın Koçarlı Menderes Turizm 2 İşçi Alacak
 ÇOK OKUNANLAR
 ÇOK YORUMLANANLAR
-BUGÜNE AİT İLAN</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; //www.memurlar.net/
+BUGÜNE AİT İLANLAR
+Kategoriler
+4/B İlanları
+Aka</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt; //www.memurlar.net/
 &#x27;HABER&#x27; -&gt; //www.memurlar.net/default.aspx
 &#x27;FORUM&#x27; -&gt; //forum.memurlar.net/default.aspx
 &#x27;İLAN&#x27; -&gt; //ilan.memurlar.net/default.aspx
@@ -1523,54 +1386,54 @@ BUGÜNE AİT İLAN</pre><h3>Bulunan linkler (ilk 40)</h3><pre>&#x27;&#x27; -&gt;
 &#x27;0532 540 0 590&#x27; -&gt; https://api.whatsapp.com/send?phone=05325400590&amp;text=Merhaba memurlar.net
 &#x27;Anasayfa&#x27; -&gt; /default.aspx
 &#x27;Daimi İşçi İlanları&#x27; -&gt; /kategori/daimi-isci-ilanlari/
-&#x27;00:55\nEt ve Kurumu 15 Engelli ve Eski Hükümlü İşçi Alacsk&#x27; -&gt; /ilan/87148/et-ve-kurumu-15-engelli-ve-eski-hukumlu-isci-alacsk.html
+&#x27;2 Aralık\nEt ve Kurumu 15 Engelli ve Eski Hükümlü İşçi Alacsk&#x27; -&gt; /ilan/87148/et-ve-kurumu-15-engelli-ve-eski-hukumlu-isci-alacsk.html
 &#x27;1 Aralık\nErzurum Oltu Belediyesi 1 İşçi Alacak&#x27; -&gt; /ilan/87141/erzurum-oltu-belediyesi-1-isci-alacak.html
 &#x27;1 Aralık\nMalatya Motaş 30 İşçi Alacak&#x27; -&gt; /ilan/87139/malatya-motas-30-isci-alacak.html
 &#x27;1 Aralık\nİstanbul Küçükçekmece İnşaat 1 İşçi Alacak&#x27; -&gt; /ilan/87137/istanbul-kucukcekmece-insaat-1-isci-alacak.html
 &#x27;1 Aralık\nDenizli Honaz Belediyesi 1 İşçi Alacak&#x27; -&gt; /ilan/87136/denizli-honaz-belediyesi-1-isci-alacak.html
-&#x27;1 Aralık\nBursa İzbel 4 İşçi Alacak&#x27; -&gt; /ilan/87133/bursa-izbel-4-isci-alacak.html
 &#x27;1 Aralık\nBilecik Bayırköy Belediyesi 1 İşçi Alacak&#x27; -&gt; /ilan/87132/bilecik-bayirkoy-belediyesi-1-isci-alacak.html
 &#x27;1 Aralık\nAydın Kuşadası Belediyesi 1 İşçi Alacak&#x27; -&gt; /ilan/87131/aydin-kusadasi-belediyesi-1-isci-alacak.html
 &#x27;1 Aralık\nTürkiye Bilimler Akademisi Başkanlığı 5 İşçi Alacak&#x27; -&gt; /ilan/87126/turkiye-bilimler-akademisi-baskanligi-5-isci-alacak.html
 &#x27;1 Aralık\nTÜRASAŞ Genel Müdürlüğü 10 İşçi Alacak&#x27; -&gt; /ilan/87122/turasas-genel-mudurlugu-10-isci-alacak.html
-&#x27;30 Kasım\nEti Maden İşletmesi Genel Müdürlüğü 13 Engelli ve Eski Hüküml&#x27; -&gt; /ilan/87121/eti-maden-isletmesi-genel-mudurlugu-13-engelli-ve-eski-hukumlu-isci-alacak.html</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>GET 200 https://ilan.memurlar.net/global/v2/js/external/para.aspx
-POST 200 https://ilan.memurlar.net/cdn-cgi/challenge-platform/h/b/jsd/oneshot/ea9f21c91213/0.9154885284594181:1796196618:8VxeoO9U8im4bFhvjREKQ6DTaKd9YSBDukNrGKShOik/a638ece3ab01dcbb
-   gövde: jd8WWmZjrBdcQezLogd73S$eaMj9EUT0uBLHUGifYPrY06fUZY0KdfbqVld4Q$Ayn7Q0$ItYS5p6TwCiSu3tvSSZrK2ilufLK2Bj6gIqDeZ+wo0aZSPDu6qnPVTWeg1AeoxWxqNnVPdk-qjYWa$KcVp$cXGl45XH$ijWEt0nfEDA1+THXtlxC87hYuwxijeU-K6h4VNA
+&#x27;30 Kasım\nEti Maden İşletmesi Genel Müdürlüğü 13 Engelli ve Eski Hüküml&#x27; -&gt; /ilan/87121/eti-maden-isletmesi-genel-mudurlugu-13-engelli-ve-eski-hukumlu-isci-alacak.html
+&#x27;23 Kasım\nOndokuz Mayıs Üniversitesi 21 İşçi Alacak&#x27; -&gt; /ilan/87062/ondokuz-mayis-universitesi-21-isci-alacak.html</pre><h3>Arka plan (XHR/fetch) istekleri</h3><pre>GET 200 https://ilan.memurlar.net/global/v2/js/external/para.aspx
+POST 200 https://ilan.memurlar.net/cdn-cgi/challenge-platform/h/b/jsd/oneshot/ea9f21c91213/0.6805832410761338:1796283324:FklgL6C3XFwrmhy7zDrP9oUKSWPAkNv8gHpOlTXZeec/a64159113bfa72df
+   gövde: 9kpQd2hCej4mtX0wqh18BXIEm6vXHxyqyfCRsvlXhUqTfmf9MgGRwfCwr2ZDny3u+uQ4skaJTOjZw1BAofbaP5$-bN6nifIj8rXRB-1PPOFCMz-f+E1Z5hDoFPUZUobTTJrkeQ07K16GAkg5bCV0HZV1hp-YMDF1-s$7N05k7adXPKI4YOZHHmfXYuzMMzoJK$BmAnca
 GET 200 https://notifpush.com/script_parameters/p_b8e72b05be557f1a.json
    yanıt: {&quot;nadz&quot;:[{&quot;setPk&quot;:&quot;BC-DmRgxa1ZyioyLcfTjZRNgHD8RjF9fuyiHvE-H6L8eSpmlKbrLPmTZbMP-EmCrr9DoGWHnD6QlIqIkr2f9Qc8&quot;},{&quot;setDomain&quot;:&quot;notifpush.com&quot;},{&quot;setNativDomain&quot;:true},{&quot;setSubscriptionNotif&quot;:false},{&quot;setAdvertiserId&quot;:3344},{&quot;setTestPublicKey&quot;:true},{&quot;setAllowedWebsite&quot;:&quot;memurlar.net&quot;},{&quot;setEventsTrackin
+GET 200 https://mc.yandex.com/watch/99592041?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2F&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv%3D%22130%22%2C%22Not%3FA_Bran
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;microdata&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-10-20 16:53:10&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;crx8YfQSmazfZggci3Zs+psNAqZRWBrlSt5RcdSlhIhDP6HI0yU01e8/xjY+kpM6&quot;, 
+GET 200 https://mc.yandex.com/watch/103595238?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2F&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv%3D%22130%22%2C%22Not%3FA_Bra
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:0,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;json_ld&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-09-05 00:08:31&quot;,&quot;forms&quot;:0,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;zfhMxyR4UNip6IjWZL7rxgJh85Q/otT/NPhTzS0q6KsDaOr1JL5hVlv39a4CT6F2&quot;, &quot;b
 GET 499 https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js
-POST 200 https://www.google.com/measurement/conversion?random=1796199763591&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796199763591&amp;fmt=8&amp;en=page_view&amp;gtm=45je6bi1v874625949za208xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_exp=11561698
-POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6bi1v874625949za208xf1&amp;_p=1796199762695&amp;_gaz=1&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGAC&amp;_prs=ok&amp;are=1&amp;cid=1721097911.1796199763&amp;frm
-POST 200 https://www.google.com/measurement/conversion?random=1796199763591&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796199763591&amp;fmt=8&amp;en=session_start&amp;gtm=45je6bi1v874625949za208xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_exp=1156
-POST 200 https://www.google.com/measurement/conversion?random=1796199763591&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796199763591&amp;fmt=8&amp;en=first_visit&amp;gtm=45je6bi1v874625949za208xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_exp=115616
+POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6c11v874625949za208zd874625949xf1&amp;_p=1796288080832&amp;_gaz=1&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGAC&amp;_prs=ok&amp;are=1&amp;cid=1191489589.179
+POST 200 https://www.google.com/measurement/conversion?random=1796288081577&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796288081577&amp;fmt=8&amp;en=session_start&amp;gtm=45je6c11v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;t
+POST 200 https://www.google.com/measurement/conversion?random=1796288081577&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796288081577&amp;fmt=8&amp;en=first_visit&amp;gtm=45je6c11v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag
+POST 200 https://www.google.com/measurement/conversion?random=1796288081577&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796288081577&amp;fmt=8&amp;en=page_view&amp;gtm=45je6c11v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_e
 POST 200 https://events.newsroom.bi/ingest.php
    yanıt: {&quot;strategy&quot;:[{&quot;tick&quot;:200,&quot;delay&quot;:20000}],&quot;ads&quot;:-1,&quot;mirror&quot;:{&quot;active&quot;:false,&quot;replicas&quot;:1}}
 POST 200 https://events.newsroom.bi/data/rfv.php
    yanıt: {&quot;rfv&quot;:1,&quot;r&quot;:0,&quot;f&quot;:0,&quot;v&quot;:0}
-GET 200 https://mc.yandex.com/watch/99592041?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2F&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv%3D%22130%22%2C%22Not%3FA_Bran
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;microdata&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-10-20 16:53:10&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;NZ81EP1QFGqjOolnb0x1F4hN7d+TLMTRj/6JMqv8oH9kUHbp4LvL7Sz7dgnap4PW&quot;, 
-GET 200 https://mc.yandex.com/watch/103595238?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2F&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22HeadlessChrome%22%3Bv%3D%22130%22%2C%22Not%3FA_Bra
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:0,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;json_ld&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-09-05 00:08:31&quot;,&quot;forms&quot;:0,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;5I2iz2gv9p7d/iaSdSFYYX45CNIcQTR2PIIPNoZgyF4sL2w81bN2PrXDMKLh50X/&quot;, &quot;b
 POST 200 https://events.newsroom.bi/ingest.php
    yanıt: {}
-GET 200 https://ilan.memurlar.net/global/v2/js/external/para.aspx
-POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6bi1v874625949za208zd874625949xf1&amp;_p=1796199788416&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGQC&amp;_prs=ok&amp;are=1&amp;cid=1721097911.1796199763
-POST 200 https://www.google.com/measurement/conversion?random=1796199788550&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796199788550&amp;fmt=8&amp;en=page_view&amp;gtm=45je6bi1v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_e
 GET 200 https://notifpush.com/script_parameters/p_b8e72b05be557f1a.json
    yanıt: {&quot;nadz&quot;:[{&quot;setPk&quot;:&quot;BC-DmRgxa1ZyioyLcfTjZRNgHD8RjF9fuyiHvE-H6L8eSpmlKbrLPmTZbMP-EmCrr9DoGWHnD6QlIqIkr2f9Qc8&quot;},{&quot;setDomain&quot;:&quot;notifpush.com&quot;},{&quot;setNativDomain&quot;:true},{&quot;setSubscriptionNotif&quot;:false},{&quot;setAdvertiserId&quot;:3344},{&quot;setTestPublicKey&quot;:true},{&quot;setAllowedWebsite&quot;:&quot;memurlar.net&quot;},{&quot;setEventsTrackin
+POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6c11v874625949za208zd874625949xf1&amp;_p=1796288103796&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGQC&amp;_prs=ok&amp;are=1&amp;cid=1191489589.1796288082
+POST 200 https://www.google.com/measurement/conversion?random=1796288103905&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796288103905&amp;fmt=8&amp;en=page_view&amp;gtm=45je6c11v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_e
+GET 200 https://ilan.memurlar.net/global/v2/js/external/para.aspx
+GET 200 https://mc.yandex.com/watch/99592041?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2Fkategori%2Fengelli-ilanlari%2F%3FExpire%3Dfalse&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22Head
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;microdata&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-10-20 16:53:10&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;FiWTE3SM58VH3E8oNcIcmM5+F8AWbM4r6B4qxIra5vo91WuJZxowr0HVk86e74Tx&quot;, 
 POST 200 https://events.newsroom.bi/ingest.php
    yanıt: {&quot;strategy&quot;:[{&quot;tick&quot;:200,&quot;delay&quot;:20000}],&quot;ads&quot;:-1,&quot;mirror&quot;:{&quot;active&quot;:false,&quot;replicas&quot;:1}}
-GET 200 https://mc.yandex.com/watch/99592041?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2Fkategori%2Fkpss-b-ilanlari%2F%3FExpire%3Dfalse&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22Headl
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:1,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;microdata&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-10-20 16:53:10&quot;,&quot;forms&quot;:1,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;EA7z6aYun22hneZL9R2iwsLuASGxEeQJYIGyre+pzB3FNK9RmY4MOEzxUstTtuhO&quot;, 
-GET 200 https://mc.yandex.com/watch/103595238?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2Fkategori%2Fkpss-b-ilanlari%2F%3FExpire%3Dfalse&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22Head
-   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:0,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;json_ld&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-09-05 00:08:31&quot;,&quot;forms&quot;:0,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;IJx7XS2K/mdVIZIBoxbWda/NdsWG5sSUsH5BBAFKA5K+985R5hhoUQScq9xcVdEF&quot;, &quot;b
+GET 200 https://mc.yandex.com/watch/103595238?wmode=7&amp;page-url=https%3A%2F%2Filan.memurlar.net%2Fkategori%2Fengelli-ilanlari%2F%3FExpire%3Dfalse&amp;charset=utf-8&amp;uah=chu%0A%22Chromium%22%3Bv%3D%22130%22%2C%22Hea
+   yanıt: {&quot;settings&quot;:{&quot;auto_goals&quot;:0,&quot;button_goals&quot;:0,&quot;c_recp&quot;:&quot;1.00000&quot;,&quot;form_goals&quot;:1,&quot;pcs&quot;:&quot;1&quot;,&quot;publisher&quot;:{&quot;schema&quot;:&quot;json_ld&quot;},&quot;webvisor&quot;:{&quot;ad_recp&quot;:&quot;0&quot;,&quot;arch_type&quot;:&quot;none&quot;,&quot;date&quot;:&quot;2026-09-05 00:08:31&quot;,&quot;forms&quot;:0,&quot;recp&quot;:&quot;0&quot;},&quot;sbp&quot;: {&quot;a&quot;:&quot;6Pe/H+9V1nNclCGnl6FpvOmSt97HMkcSf+8dpci9x+HwJeDPkQwfx5SwnNV5m7G3&quot;, &quot;b
 POST 200 https://events.newsroom.bi/ingest.php
    yanıt: {}
 GET 200 https://ilan.memurlar.net/global/v2/js/external/para.aspx
-POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6bi1v874625949za208zd874625949xf1&amp;_p=1796199810850&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGQC&amp;_prs=ok&amp;are=1&amp;cid=1721097911.1796199763
-POST 200 https://www.google.com/measurement/conversion?random=1796199810950&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796199810950&amp;fmt=8&amp;en=page_view&amp;gtm=45je6bi1v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_e
-POST 200 https://events.newsroom.bi/ingest.php
-   yanıt: {&quot;strategy&quot;:[{&quot;tick&quot;:200,&quot;delay&quot;:20000}],&quot;ads&quot;:-1,&quot;mirror&quot;:{&quot;active&quot;:false,&quot;replicas&quot;:1}}</pre></div></details><footer>Son güncelleme: 02.12.2026 11:17. Veriler resmî kaynaklardan otomatik toplanır; başvurmadan önce ilanın aslını doğrulayın.</footer></main><button class="iconbtn" id="up" aria-label="Yukarı çık" title="Yukarı"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button><script>
+GET 200 https://notifpush.com/script_parameters/p_b8e72b05be557f1a.json
+   yanıt: {&quot;nadz&quot;:[{&quot;setPk&quot;:&quot;BC-DmRgxa1ZyioyLcfTjZRNgHD8RjF9fuyiHvE-H6L8eSpmlKbrLPmTZbMP-EmCrr9DoGWHnD6QlIqIkr2f9Qc8&quot;},{&quot;setDomain&quot;:&quot;notifpush.com&quot;},{&quot;setNativDomain&quot;:true},{&quot;setSubscriptionNotif&quot;:false},{&quot;setAdvertiserId&quot;:3344},{&quot;setTestPublicKey&quot;:true},{&quot;setAllowedWebsite&quot;:&quot;memurlar.net&quot;},{&quot;setEventsTrackin
+POST 204 https://analytics.google.com/g/collect?v=2&amp;tid=G-N3X12CCW34&amp;gtm=45je6c11v874625949za208zd874625949xf1&amp;_p=1796288125890&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;dma=0&amp;_eu=AAAAAGQC&amp;_prs=ok&amp;are=1&amp;cid=1191489589.1796288082
+POST 200 https://www.google.com/measurement/conversion?random=1796288125958&amp;cv=11&amp;tid=G-N3X12CCW34&amp;fst=1796288125958&amp;fmt=8&amp;en=page_view&amp;gtm=45je6c11v874625949za208zd874625949xecxf1&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_e</pre></div></details><footer>Son güncelleme: 03.12.2026 11:47. Veriler resmî kaynaklardan otomatik toplanır; başvurmadan önce ilanın aslını doğrulayın.</footer></main><button class="iconbtn" id="up" aria-label="Yukarı çık" title="Yukarı"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button><script>
 (function(){
   var root=document.documentElement;
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
