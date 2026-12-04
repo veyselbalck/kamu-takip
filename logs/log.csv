@@ -999,3 +999,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-03,23:33:59,İŞKUR Kamu Memur Alım İlanları,41,41,11,OK,"sitede toplam: 41, okunan: 41 (haritada ilan bulunan il: 18, tekil PDF: 41)"
 2026-12-03,23:44:07,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,116,114,6,ŞÜPHELİ (eksik okundu),"sitede toplam: 116, okunan: 114 (haritada ilan bulunan il: 36, tekil PDF: 114) — EKSİK: Yozgat: bağlantı kesildi; Şırnak: bağlantı kesildi"
 2026-12-03,00:03:49,Memurlar.net İlan,61,44,19,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-04,10:33:47,İlan.gov.tr,164,157,15,ŞÜPHELİ (eksik okundu),"sitede toplam: 165, okunan: 164, sayfalama: currentPage (EKSİK!)"
+2026-12-04,10:34:41,Resmî Gazete,27,12,1,ŞÜPHELİ (eksik okundu),"sitede toplam: 27, okunan: 26, personel ilanı: 12, PDF bulma: dizin linkleri — taranmış PDF Gemini ile okundu: 3 — okunamayan PDF: 1 (taranmış görüntü olabilir; elle kontrol listesinde)"
+2026-12-04,10:37:45,Kariyer Kapısı,32,32,9,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 32, okunan: 32, harici siteye giden (İlana Git): 2"
+2026-12-04,10:37:57,SBB Kamu İlan,172,144,31,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 130, okunan: 172 (ham bağlantı: 172, tekrarlar elendi) — detay metni okunan: 9/157 — veritabanından tekrar kullanılan: 146 (+15 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277542 bayt ×1; pdf; application/pdf; charset=utf-8; 277556 bayt ×1"
+2026-12-04,10:38:26,ÇŞB Yerel Yönetimler,42,14,0,OK,"sitede toplam: 42, okunan: 42 (yalnız ilan/alım başlıklı duyurular; 4 sayfa gezildi)"
+2026-12-04,10:38:45,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-04,10:38:58,İŞKUR Kamu Memur Alım İlanları,41,41,11,OK,"sitede toplam: 41, okunan: 41 (haritada ilan bulunan il: 18, tekil PDF: 41)"
+2026-12-04,10:39:36,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,119,119,6,OK,"sitede toplam: 119, okunan: 119 (haritada ilan bulunan il: 41, tekil PDF: 119)"
+2026-12-04,10:42:20,Memurlar.net İlan,65,48,20,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
