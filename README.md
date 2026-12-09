@@ -60,7 +60,7 @@ yapay zekâ okumasından geçer (`analiz_akademik`, kategori `ARS_GOR`) ve ana r
 Bir çalıştırmada en çok `ARSGOR_MAX_ANALIZ` akademik ilan analiz edilir. Akademik ilan metinleri uzun tablolar
 olduğu için 8.000 yerine 40.000 karaktere kadar saklanır.
 
-`data/profiles.json` içindeki `ales` ve `yds` alanları doldurulursa (ör. `"ales": 78, "yds": 62`) taban puanı bunları
+`data/profiles.json` içindeki `ales` ve `yds` alanları doldurulursa (şu an V için `yds: 41`, `ales` sonuç bekleniyor) (ör. `"ales": 78, "yds": 62`) taban puanı bunları
 aşan akademik kadrolar "Profilinle uyuşmadığı için gizlenen ilanlar" paneline taşınır; `null` bırakılırsa hiçbiri
 gizlenmez. Genel (akademik olmayan) ilanlarda ALES veya YDS istenmesi eleme nedeni değildir; bu puanlar KPSS taban
 puanı olarak okunmaz.
@@ -139,6 +139,9 @@ Kurulum (bir kez):
 
 ### Uygun değil, başvurulanlar ve arşiv
 
+- **Uygun değil**e basınca önce "Neden uygun değil?" penceresi açılır (hazır nedenler + serbest yazı; neden boş
+  geçilemez). Neden `notlar` alanına kaydedilir ve "Uygun değil" sekmesindeki kartın en üstünde, Başvurularım
+  sayfasında da kartın üstünde büyük kırmızı şeritte yazar; şeritteki **Nedeni değiştir** ile düzenlenir.
 - Kartlardaki **Uygun değil** düğmesi ilanı "Uygun değil" sekmesine, **Başvurdum** ise "Başvurduklarım" sekmesine
   taşır. Bu sekmeler "Tümü" görünümünde gizlidir; arama yapınca ya da sekmesi seçilince görünür. **Geri al** ilanı
   eski yerine döndürür. Bu işaretler `supabase/002_uygunsuz.sql` çalıştırılmış olmasını gerektirir.

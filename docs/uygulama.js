@@ -116,6 +116,18 @@
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kr{background:hsl(var(--kr-h) 35% 21%);color:hsl(var(--kr-h) 80% 80%)}}',
     ':root[data-theme="dark"] .kr{background:hsl(var(--kr-h) 35% 21%);color:hsl(var(--kr-h) 80% 80%)}',
     '.flag.basliyor{background:var(--warn-soft);color:var(--warn)}',
+    '.uyg-neden{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;',
+    ' background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:12px 14px;margin:0 0 12px}',
+    '.uyg-neden .etiket{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--bad);margin-bottom:3px}',
+    '.uyg-neden .metin{display:block;font-size:clamp(17px,2.4vw,20px);font-weight:700;line-height:1.3;color:var(--text);white-space:pre-line;overflow-wrap:anywhere}',
+    '.uyg-neden.bos .metin{font-weight:600;color:var(--muted)}',
+    '.uyg-neden .btn{flex:none}',
+    '.neden-hizli{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}',
+    '.neden-hizli button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface2);color:var(--text);',
+    ' border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer}',
+    '.neden-hizli button[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink);font-weight:600}',
+    '.neden-hizli button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}',
+    '.dlg-ilan{grid-column:1/-1;margin:-6px 0 0;color:var(--muted);font-size:14px}',
     '@media print{.hesap,.basv-dugmeler,.hatirlat,.basv .actions{display:none!important}}'
   ].join('\n');
   (function () { var s = document.createElement('style'); s.id = 'kamu-uygulama-css'; s.textContent = CSS; document.head.appendChild(s); })();
@@ -382,6 +394,72 @@
     f.kurum.value ? (f.sonuc_tarihi.focus()) : f.kurum.focus();
   }
 
+  /* ---------- "Uygun değil" nedeni (dialog + kartın üstündeki büyük şerit) ---------- */
+  var HIZLI_NEDENLER = ['Puanım yetmiyor', 'Bölümüm uymuyor', 'YDS / ALES puanım yetmiyor', 'Yaş sınırını aşıyorum',
+    'Tecrübe istiyor', 'Yüksek lisans / belge istiyor', 'Yer çok uzak', 'İlgilenmiyorum'];
+  // v: yeni işaret için kartVerisi(...) (id yok), var olan kayıt için kaydın kendisi.
+  function nedenSor(v, tamam) {
+    var d = document.createElement('dialog');
+    d.className = 'basv-dlg';
+    d.setAttribute('aria-labelledby', 'neden-baslik');
+    d.innerHTML = '<form novalidate>' +
+      '<h2 id="neden-baslik">Neden uygun değil?</h2>' +
+      '<p class="dlg-ilan">' + esc(v.kurum) + (v.pozisyon && v.pozisyon !== v.kurum ? ' · ' + esc(v.pozisyon) : '') + '</p>' +
+      '<div class="neden-hizli" role="group" aria-label="Hazır nedenler">' + HIZLI_NEDENLER.map(function (n) {
+        return '<button type="button" aria-pressed="false">' + esc(n) + '</button>';
+      }).join('') + '</div>' +
+      '<label class="alan tam">Neden *<textarea name="neden" maxlength="4000" required ' +
+      'placeholder="ör. YDS 50 istiyor, benimki 41 · Sadece Ankara’da ikamet edenler">' + esc(v.notlar) + '</textarea>' +
+      '<small>Bu yazı “Uygun değil” sekmesinde ilanın en üstünde büyük harflerle görünür.</small></label>' +
+      '<p class="hata" role="alert"></p>' +
+      '<div class="dlg-alt"><button type="button" class="btn sade" data-kapat>Vazgeç</button>' +
+      '<button type="submit" class="btn dolu">' + ik('carpi') + (v.id ? 'Nedeni kaydet' : 'Uygun değil olarak kaydet') + '</button></div></form>';
+    document.body.appendChild(d);
+    var f = d.querySelector('form'), ta = f.neden, hata = d.querySelector('.hata'), gonder = f.querySelector('[type=submit]');
+    var hizli = [].slice.call(d.querySelectorAll('.neden-hizli button'));
+    function secimleriGuncelle() {
+      var satirlar = ta.value.split(/\n|\s·\s/).map(function (s) { return s.trim(); });
+      hizli.forEach(function (b) { b.setAttribute('aria-pressed', satirlar.indexOf(b.textContent) > -1 ? 'true' : 'false'); });
+    }
+    hizli.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.textContent, satirlar = ta.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+        var i = satirlar.indexOf(n);
+        if (i > -1) satirlar.splice(i, 1); else satirlar.push(n);
+        ta.value = satirlar.join('\n');
+        secimleriGuncelle(); ta.focus();
+      });
+    });
+    ta.addEventListener('input', secimleriGuncelle);
+    secimleriGuncelle();
+    d.addEventListener('close', function () { d.remove(); });
+    d.querySelector('[data-kapat]').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hata.textContent = '';
+      var neden = ta.value.trim();
+      if (!neden) { hata.textContent = 'Bir neden seç ya da yaz; sonra neden elediğini hatırlarsın.'; ta.focus(); return; }
+      gonder.disabled = true;
+      var is = v.id ? kaydetKayit(v.id, { notlar: neden })
+        : kaydetKayit(null, { kurum: v.kurum, pozisyon: v.pozisyon, ilan_link: v.ilan_link,
+          basvuru_tarihi: v.basvuru_tarihi || bugunISO(), durum: 'uygunsuz', notlar: neden });
+      is.then(function (k) {
+        d.close();
+        toast(v.id ? 'Neden güncellendi.' : '“Uygun değil” bölümüne taşındı. Nedeni ilanın üstünde yazıyor.');
+        if (tamam) tamam(k);
+      }, function (err) { gonder.disabled = false; hata.textContent = 'Kaydedilemedi: ' + err.message; });
+    });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    ta.focus();
+  }
+  function nedenSeridi(k) {
+    var var_ = !!(k.notlar && k.notlar.trim());
+    return '<div class="uyg-neden' + (var_ ? '' : ' bos') + '"><div><span class="etiket">' + ik('carpi') + 'Neden uygun değil</span>' +
+      '<span class="metin">' + (var_ ? esc(k.notlar.trim()) : 'Neden yazılmamış') + '</span></div>' +
+      '<button type="button" class="btn kucuk sade" data-is="neden">' + ik('kalem') + (var_ ? 'Nedeni değiştir' : 'Neden ekle') + '</button></div>';
+  }
+
   /* ---------- her sayfada: hesap, sekme, hatırlatma, kart düğmeleri ---------- */
   function hesapCiz() {
     var bar = document.querySelector('.topbar .in'), tema = document.getElementById('tema');
@@ -560,7 +638,7 @@
       kutu.innerHTML = '<button type="button" class="btn sade" data-is="basvur" title="Bu ilana başvurduğunu kaydet">' + ik('arti') + 'Başvurdum</button>' +
         '<button type="button" class="btn sade" data-is="uygunsuz" title="Başvuramıyorsun ya da ilgilenmiyorsun: ayrı bölüme taşınır">' + ik('carpi') + 'Uygun değil</button>';
     } else if (k.durum === 'uygunsuz') {
-      kutu.innerHTML = '<span class="durum muted" style="margin:0">Uygun değil' + (k.notlar ? ': ' + esc(k.notlar) : '') + '</span>' +
+      kutu.innerHTML = '<span class="durum muted" style="margin:0">Uygun değil</span>' +
         '<button type="button" class="btn sade" data-is="geri">' + ik('geri') + 'Geri al</button>';
     } else {
       var d = DURUM[k.durum] || DURUM.bekliyor;
@@ -577,13 +655,12 @@
       formAc(v);
       return;
     }
+    if (is === 'uygunsuz') { nedenSor(kartVerisi(c, ttl, 'uygunsuz')); return; }
+    if (is === 'neden' && k) { nedenSor(k); return; }
+    if (is !== 'geri' || !k) return;
     if (b) b.disabled = true;
-    var is_ = is === 'uygunsuz' ? kaydetKayit(null, kartVerisi(c, ttl, 'uygunsuz'))
-      : is === 'geri' && k ? silKayit(k.id) : null;
-    if (!is_) return;
-    is_.then(function () {
-      toast(is === 'uygunsuz' ? '“Uygun değil” bölümüne taşındı. Aramada ya da sekmesinde yine görünür.' : 'İlan eski yerine döndü.');
-    }, function (err) { if (b) b.disabled = false; toast('Kaydedilemedi: ' + err.message); });
+    silKayit(k.id).then(function () { toast('İlan eski yerine döndü.'); },
+      function (err) { if (b) b.disabled = false; toast('Kaydedilemedi: ' + err.message); });
   }
   function kartDugmeleri() {
     var kartlar = [].slice.call(document.querySelectorAll('article.card:not(.basv)'));
@@ -606,6 +683,17 @@
       }
       var k = kayitlar ? kartKaydi(c) : null;
       dugmeleriCiz(c, kutu, k);
+      var serit = c.querySelector(':scope > .uyg-neden-kap');
+      if (k && k.durum === 'uygunsuz') {
+        if (!serit) {
+          serit = document.createElement('div'); serit.className = 'uyg-neden-kap';
+          c.insertBefore(serit, c.firstChild);
+          serit.addEventListener('click', function (e) {
+            var b = e.target.closest('button[data-is]'); if (b) kartIslem(c, ttl, b.getAttribute('data-is'), b);
+          });
+        }
+        serit.innerHTML = nedenSeridi(k);
+      } else if (serit) serit.remove();
       kurumRengi(c, kartKurum(c));
       var bas = baslamadiMi(c) ? kartBaslangic(c) : '';
       if (bas && !c.querySelector('.flag.basliyor')) {
@@ -656,14 +744,15 @@
           : '')
       : '<button type="button" class="btn kucuk sade" data-is="geri">' + ik('geri') + 'Sonucu geri al</button>';
     return '<article class="card basv" id="b-' + esc(k.id) + '" data-urg="' + (acik ? aciliyet(g) : 'none') + '">' +
+      (disarida ? nedenSeridi(k) : '') +
       '<div class="top"><div class="main"><span class="durum ' + d.ton + '">' + esc(d.ad) + '</span>' + baslik +
       (k.pozisyon ? '<div class="kurum"><span>' + esc(k.pozisyon) + '</span></div>' : '') + '</div>' + due + '</div>' +
       (disarida ? '' : '<dl class="facts"><div><dt>Başvuru tarihi</dt><dd>' + trTarih(k.basvuru_tarihi) + '</dd></div>' +
       '<div><dt>Sonuç / sınav tarihi</dt><dd>' + (k.sonuc_tarihi ? trTarih(k.sonuc_tarihi) : 'Girilmedi') + '</dd></div>' +
       (k.sonuclandi_tarihi ? '<div><dt>Sonuçlandığı gün</dt><dd>' + trTarih(k.sonuclandi_tarihi) + '</dd></div>' : '') + '</dl>') +
-      (k.notlar ? '<p class="sum">' + esc(k.notlar).replace(/\n/g, '<br>') + '</p>' : '') +
+      (k.notlar && !disarida ? '<p class="sum">' + esc(k.notlar).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div class="actions">' + dugmeler +
-      '<button type="button" class="btn kucuk sade" data-is="duzenle">' + ik('kalem') + (disarida ? 'Neden ekle / düzenle' : 'Düzenle') + '</button>' +
+      '<button type="button" class="btn kucuk sade" data-is="duzenle">' + ik('kalem') + 'Düzenle</button>' +
       (disarida ? '' : '<button type="button" class="btn kucuk sade" data-is="sil" aria-label="Sil">' + ik('cop') + 'Sil</button>') + '</div></article>';
   }
   function bolumHtml(id, baslik, liste, bos) {
@@ -704,6 +793,7 @@
       var k = (kayitlar || []).filter(function (x) { return x.id === id; })[0]; if (!k) return;
       var is = b.getAttribute('data-is');
       if (is === 'duzenle') { formAc(k); return; }
+      if (is === 'neden') { nedenSor(k); return; }
       if (is === 'ics') { takvimIndir(k); return; }
       if (is === 'sil-geri') {
         b.disabled = true;
