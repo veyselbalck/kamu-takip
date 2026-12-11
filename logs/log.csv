@@ -1101,3 +1101,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-10,17:39:36,İŞKUR Kamu Memur Alım İlanları,40,40,11,OK,"sitede toplam: 40, okunan: 40 (haritada ilan bulunan il: 17, tekil PDF: 40)"
 2026-12-10,17:39:58,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,110,108,7,ŞÜPHELİ (eksik okundu),"sitede toplam: 110, okunan: 108 (haritada ilan bulunan il: 31, tekil PDF: 108) — EKSİK: Antalya: haritada 5, PDF 4; Düzce: haritada 1, PDF 0"
 2026-12-10,17:41:37,Memurlar.net İlan,69,52,20,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-11,11:53:56,İlan.gov.tr,160,158,16,OK,"sitede toplam: 160, okunan: 160, sayfalama: currentPage"
+2026-12-11,11:54:46,Resmî Gazete,22,9,0,ŞÜPHELİ (eksik okundu),"sitede toplam: 22, okunan: 20, personel ilanı: 9, PDF bulma: dizin linkleri — taranmış PDF Gemini ile okundu: 2 — okunamayan PDF: 2 (taranmış görüntü olabilir; elle kontrol listesinde)"
+2026-12-11,11:57:34,Kariyer Kapısı,32,32,8,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 32, okunan: 32, harici siteye giden (İlana Git): 4"
+2026-12-11,11:57:44,SBB Kamu İlan,155,135,26,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 115, okunan: 155 (ham bağlantı: 155, tekrarlar elendi) — detay metni okunan: 7/141 — veritabanından tekrar kullanılan: 132 (+14 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277546 bayt ×1; pdf; application/pdf; charset=utf-8; 277552 bayt ×1"
+2026-12-11,11:58:25,ÇŞB Yerel Yönetimler,34,15,0,OK,"sitede toplam: 34, okunan: 34 (yalnız ilan/alım başlıklı duyurular; 3 sayfa gezildi)"
+2026-12-11,11:58:39,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-11,11:58:50,İŞKUR Kamu Memur Alım İlanları,42,42,12,OK,"sitede toplam: 42, okunan: 42 (haritada ilan bulunan il: 17, tekil PDF: 42)"
+2026-12-11,12:01:28,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,111,105,7,ŞÜPHELİ (eksik okundu),"sitede toplam: 111, okunan: 105 (haritada ilan bulunan il: 37, tekil PDF: 105) — EKSİK: Tekirdağ: bağlantı kesildi; Van: bağlantı kesildi; Zonguldak: bağlantı kesildi; Bartın: bağlantı kesildi"
+2026-12-11,12:05:36,Memurlar.net İlan,70,55,19,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
