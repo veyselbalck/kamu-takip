@@ -1119,3 +1119,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-12,12:26:11,İŞKUR Kamu Memur Alım İlanları,39,39,10,OK,"sitede toplam: 39, okunan: 39 (haritada ilan bulunan il: 15, tekil PDF: 39)"
 2026-12-12,12:26:41,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,68,68,9,OK,"sitede toplam: 68, okunan: 68 (haritada ilan bulunan il: 27, tekil PDF: 68)"
 2026-12-12,12:28:24,Memurlar.net İlan,67,56,15,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-13,01:57:38,İlan.gov.tr,150,150,15,OK,"sitede toplam: 150, okunan: 150, sayfalama: currentPage"
+2026-12-13,01:58:24,Resmî Gazete,4,2,0,OK,"sitede toplam: 4, okunan: 4, personel ilanı: 2, PDF bulma: dizin linkleri"
+2026-12-13,01:58:27,Kariyer Kapısı,35,35,8,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 35, okunan: 35, harici siteye giden (İlana Git): 4"
+2026-12-13,01:58:37,SBB Kamu İlan,149,132,22,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 109, okunan: 149 (ham bağlantı: 149, tekrarlar elendi) — detay metni okunan: 0/135 — veritabanından tekrar kullanılan: 133 (+14 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277558 bayt ×1; pdf; application/pdf; charset=utf-8; 277550 bayt ×1"
+2026-12-13,01:58:57,ÇŞB Yerel Yönetimler,34,15,0,OK,"sitede toplam: 34, okunan: 34 (yalnız ilan/alım başlıklı duyurular; 3 sayfa gezildi)"
+2026-12-13,01:59:11,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-13,01:59:22,İŞKUR Kamu Memur Alım İlanları,39,39,10,OK,"sitede toplam: 39, okunan: 39 (haritada ilan bulunan il: 15, tekil PDF: 39)"
+2026-12-13,01:59:51,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,59,59,7,OK,"sitede toplam: 59, okunan: 59 (haritada ilan bulunan il: 23, tekil PDF: 59)"
+2026-12-13,02:01:17,Memurlar.net İlan,70,59,17,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
