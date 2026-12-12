@@ -1110,3 +1110,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-11,11:58:50,İŞKUR Kamu Memur Alım İlanları,42,42,12,OK,"sitede toplam: 42, okunan: 42 (haritada ilan bulunan il: 17, tekil PDF: 42)"
 2026-12-11,12:01:28,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,111,105,7,ŞÜPHELİ (eksik okundu),"sitede toplam: 111, okunan: 105 (haritada ilan bulunan il: 37, tekil PDF: 105) — EKSİK: Tekirdağ: bağlantı kesildi; Van: bağlantı kesildi; Zonguldak: bağlantı kesildi; Bartın: bağlantı kesildi"
 2026-12-11,12:05:36,Memurlar.net İlan,70,55,19,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-12,12:24:16,İlan.gov.tr,153,152,15,OK,"sitede toplam: 153, okunan: 153, sayfalama: currentPage"
+2026-12-12,12:25:03,Resmî Gazete,9,6,0,OK,"sitede toplam: 9, okunan: 9, personel ilanı: 6, PDF bulma: dizin linkleri"
+2026-12-12,12:25:10,Kariyer Kapısı,35,35,9,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 35, okunan: 35, harici siteye giden (İlana Git): 4"
+2026-12-12,12:25:19,SBB Kamu İlan,149,132,22,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 109, okunan: 149 (ham bağlantı: 149, tekrarlar elendi) — detay metni okunan: 5/135 — veritabanından tekrar kullanılan: 128 (+14 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277544 bayt ×1; pdf; application/pdf; charset=utf-8; 277556 bayt ×1"
+2026-12-12,12:25:45,ÇŞB Yerel Yönetimler,34,15,0,OK,"sitede toplam: 34, okunan: 34 (yalnız ilan/alım başlıklı duyurular; 3 sayfa gezildi)"
+2026-12-12,12:25:59,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-12,12:26:11,İŞKUR Kamu Memur Alım İlanları,39,39,10,OK,"sitede toplam: 39, okunan: 39 (haritada ilan bulunan il: 15, tekil PDF: 39)"
+2026-12-12,12:26:41,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,68,68,9,OK,"sitede toplam: 68, okunan: 68 (haritada ilan bulunan il: 27, tekil PDF: 68)"
+2026-12-12,12:28:24,Memurlar.net İlan,67,56,15,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
