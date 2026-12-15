@@ -1146,3 +1146,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-14,19:16:34,İŞKUR Kamu Memur Alım İlanları,41,41,11,OK,"sitede toplam: 41, okunan: 41 (haritada ilan bulunan il: 16, tekil PDF: 41)"
 2026-12-14,19:16:56,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,81,80,7,ŞÜPHELİ (eksik okundu),"sitede toplam: 81, okunan: 80 (haritada ilan bulunan il: 30, tekil PDF: 80) — EKSİK: Ankara: haritada 16, PDF 15"
 2026-12-14,19:18:37,Memurlar.net İlan,63,51,12,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-15,09:34:51,İlan.gov.tr,142,142,15,OK,"sitede toplam: 142, okunan: 142, sayfalama: currentPage"
+2026-12-15,09:35:32,Resmî Gazete,18,10,2,OK,"sitede toplam: 18, okunan: 18, personel ilanı: 10, PDF bulma: dizin linkleri — taranmış PDF Gemini ile okundu: 2"
+2026-12-15,09:35:55,Kariyer Kapısı,37,37,8,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 37, okunan: 37, harici siteye giden (İlana Git): 6"
+2026-12-15,09:36:04,SBB Kamu İlan,146,129,20,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 104, okunan: 146 (ham bağlantı: 146, tekrarlar elendi) — detay metni okunan: 6/132 — veritabanından tekrar kullanılan: 124 (+14 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 277560 bayt ×1; pdf; application/pdf; charset=utf-8; 277554 bayt ×1"
+2026-12-15,09:36:50,ÇŞB Yerel Yönetimler,34,15,0,OK,"sitede toplam: 34, okunan: 34 (yalnız ilan/alım başlıklı duyurular; 3 sayfa gezildi)"
+2026-12-15,09:37:05,İŞKUR (e-şube),15,15,3,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-15,09:37:15,İŞKUR Kamu Memur Alım İlanları,37,37,11,OK,"sitede toplam: 37, okunan: 37 (haritada ilan bulunan il: 15, tekil PDF: 37)"
+2026-12-15,09:37:38,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,75,75,6,OK,"sitede toplam: 75, okunan: 75 (haritada ilan bulunan il: 29, tekil PDF: 75)"
+2026-12-15,09:39:16,Memurlar.net İlan,66,54,14,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
