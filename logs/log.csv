@@ -1191,3 +1191,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-18,00:04:27,İŞKUR Kamu Memur Alım İlanları,41,41,14,OK,"sitede toplam: 41, okunan: 41 (haritada ilan bulunan il: 15, tekil PDF: 41)"
 2026-12-18,00:04:38,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,91,91,5,OK,"sitede toplam: 91, okunan: 91 (haritada ilan bulunan il: 34, tekil PDF: 91)"
 2026-12-18,00:06:09,Memurlar.net İlan,75,64,20,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-18,17:18:20,İlan.gov.tr,160,160,18,OK,"sitede toplam: 160, okunan: 160, sayfalama: currentPage"
+2026-12-18,17:19:10,Resmî Gazete,16,10,0,OK,"sitede toplam: 16, okunan: 16, personel ilanı: 10, PDF bulma: dizin linkleri — taranmış PDF Gemini ile okundu: 1 — veritabanından tekrar kullanılan: 10"
+2026-12-18,17:19:47,Kariyer Kapısı,42,42,11,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 42, okunan: 42, harici siteye giden (İlana Git): 16"
+2026-12-18,17:19:57,SBB Kamu İlan,184,174,32,OK,"sitede toplam: 124, okunan: 184 (ham bağlantı: 184, tekrarlar elendi) — detay metni okunan: 6/175 — veritabanından tekrar kullanılan: 169 (+9 ilgisiz başlık atlandı)"
+2026-12-18,17:20:12,ÇŞB Yerel Yönetimler,43,20,0,OK,"sitede toplam: 43, okunan: 43 (yalnız ilan/alım başlıklı duyurular; 4 sayfa gezildi)"
+2026-12-18,17:20:31,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-18,17:20:41,İŞKUR Kamu Memur Alım İlanları,41,41,13,OK,"sitede toplam: 41, okunan: 41 (haritada ilan bulunan il: 14, tekil PDF: 41)"
+2026-12-18,17:20:59,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,122,121,6,ŞÜPHELİ (eksik okundu),"sitede toplam: 122, okunan: 121 (haritada ilan bulunan il: 38, tekil PDF: 121) — EKSİK: Kocaeli: haritada 1, PDF 0"
+2026-12-18,17:23:22,Memurlar.net İlan,65,52,17,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
