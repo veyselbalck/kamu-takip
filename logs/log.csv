@@ -1280,3 +1280,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-26,22:27:27,İŞKUR Kamu Memur Alım İlanları,28,28,8,OK,"sitede toplam: 28, okunan: 28 (haritada ilan bulunan il: 13, tekil PDF: 28)"
 2026-12-26,22:27:49,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,127,127,14,OK,"sitede toplam: 127, okunan: 127 (haritada ilan bulunan il: 48, tekil PDF: 127)"
 2026-12-26,22:30:40,Memurlar.net İlan,42,42,1,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-28,20:41:03,İlan.gov.tr,167,167,17,OK,"sitede toplam: 167, okunan: 167, sayfalama: currentPage"
+2026-12-28,20:41:52,Resmî Gazete,8,7,1,ŞÜPHELİ (eksik okundu),"sitede toplam: 8, okunan: 7, personel ilanı: 7, PDF bulma: dizin linkleri — okunamayan PDF: 1 (taranmış görüntü olabilir; elle kontrol listesinde)"
+2026-12-28,20:46:06,Kariyer Kapısı,35,35,9,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 35, okunan: 35, harici siteye giden (İlana Git): 5"
+2026-12-28,20:46:16,SBB Kamu İlan,183,174,27,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 131, okunan: 183 (ham bağlantı: 185, tekrarlar elendi) — detay metni okunan: 23/176 — veritabanından tekrar kullanılan: 151 (+7 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 2050460 bayt ×1; pdf; application/pdf; charset=utf-8; 2050456 bayt ×1"
+2026-12-28,20:46:58,ÇŞB Yerel Yönetimler,47,24,0,OK,"sitede toplam: 47, okunan: 47 (yalnız ilan/alım başlıklı duyurular; 5 sayfa gezildi)"
+2026-12-28,20:47:18,İŞKUR (e-şube),15,9,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-28,20:47:28,İŞKUR Kamu Memur Alım İlanları,25,25,7,OK,"sitede toplam: 25, okunan: 25 (haritada ilan bulunan il: 13, tekil PDF: 25)"
+2026-12-28,20:47:45,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,133,131,12,ŞÜPHELİ (eksik okundu),"sitede toplam: 133, okunan: 131 (haritada ilan bulunan il: 44, tekil PDF: 131) — EKSİK: Çankırı: haritada 2, PDF 1; Kocaeli: haritada 3, PDF 2"
+2026-12-28,20:50:20,Memurlar.net İlan,35,35,0,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
