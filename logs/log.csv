@@ -1289,3 +1289,12 @@ navigating to ""https://kariyerkapisi.gov.tr/isealim"", waiting until ""dom"
 2026-12-28,20:47:28,İŞKUR Kamu Memur Alım İlanları,25,25,7,OK,"sitede toplam: 25, okunan: 25 (haritada ilan bulunan il: 13, tekil PDF: 25)"
 2026-12-28,20:47:45,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,133,131,12,ŞÜPHELİ (eksik okundu),"sitede toplam: 133, okunan: 131 (haritada ilan bulunan il: 44, tekil PDF: 131) — EKSİK: Çankırı: haritada 2, PDF 1; Kocaeli: haritada 3, PDF 2"
 2026-12-28,20:50:20,Memurlar.net İlan,35,35,0,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
+2026-12-29,18:48:27,İlan.gov.tr,173,173,17,OK,"sitede toplam: 173, okunan: 173, sayfalama: currentPage"
+2026-12-29,18:49:20,Resmî Gazete,23,16,0,OK,"sitede toplam: 23, okunan: 23, personel ilanı: 16, PDF bulma: dizin linkleri"
+2026-12-29,18:49:31,Kariyer Kapısı,34,34,8,OK,"IlanDetay linkleri doğrudan bulundu; sitede toplam: 34, okunan: 34, harici siteye giden (İlana Git): 4"
+2026-12-29,18:49:40,SBB Kamu İlan,184,174,28,KISMİ (bazı ilanların içeriği okunamadı),"sitede toplam: 139, okunan: 184 (ham bağlantı: 186, tekrarlar elendi) — detay metni okunan: 22/178 — veritabanından tekrar kullanılan: 152 (+6 ilgisiz başlık atlandı) — okunamayanlar: pdf; application/pdf; charset=utf-8; 860336 bayt ×2; pdf; application/pdf; charset=utf-8; 2050452 bayt ×1; pdf; application/pdf; charset=utf-8; 2050460 bayt ×1"
+2026-12-29,18:50:33,ÇŞB Yerel Yönetimler,48,25,0,OK,"sitede toplam: 48, okunan: 48 (yalnız ilan/alım başlıklı duyurular; 5 sayfa gezildi)"
+2026-12-29,18:50:52,İŞKUR (e-şube),15,15,0,OK,"sitede toplam: 15, okunan: 15 (Kamu seçilerek arandı; 1 sayfa gezildi, sonraki sayfa yok)"
+2026-12-29,18:51:03,İŞKUR Kamu Memur Alım İlanları,24,24,7,OK,"sitede toplam: 24, okunan: 24 (haritada ilan bulunan il: 13, tekil PDF: 24)"
+2026-12-29,18:51:26,İŞKUR Kurumdışı Kamu İşçi Alım İlanları,134,132,10,ŞÜPHELİ (eksik okundu),"sitede toplam: 134, okunan: 132 (haritada ilan bulunan il: 49, tekil PDF: 132) — EKSİK: Çankırı: haritada 1, PDF 0; Kocaeli: haritada 3, PDF 2"
+2026-12-29,18:54:16,Memurlar.net İlan,43,43,0,KISMİ (tamlık doğrulanmadı),8/8 kategori sayfası gezildi (tam ilan metni); sitede toplam sayısı bilinmiyor (yapı doğrulanmadı)
